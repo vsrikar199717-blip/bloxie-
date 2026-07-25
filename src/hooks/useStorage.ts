@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import type {
   AppStorage,
+  ChildAge,
   ChildProfile,
   YearGroup,
   PhonicsPhase,
@@ -119,6 +120,7 @@ function getDefaultStorage(): AppStorage {
 
 export interface AddProfileParams {
   name: string;
+  age?: ChildAge;
   yearGroup: YearGroup;
   phonicsPhase: PhonicsPhase;
   includedPhases: PhonicsPhase[];
@@ -142,10 +144,11 @@ export function useStorage() {
   }, []);
 
   const addProfile = useCallback(
-    ({ name, yearGroup, phonicsPhase, includedPhases }: AddProfileParams): ChildProfile => {
+    ({ name, age, yearGroup, phonicsPhase, includedPhases }: AddProfileParams): ChildProfile => {
       const profile: ChildProfile = {
         id: generateUUID(),
         name: name.trim(),
+        age,
         yearGroup,
         phonicsPhase,
         includedPhases,

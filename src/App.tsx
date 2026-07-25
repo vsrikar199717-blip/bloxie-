@@ -20,7 +20,7 @@ import { SessionScreen } from './components/SessionScreen';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ColorPicker } from './components/ColorPicker';
 import { LabSessionPreview } from './components/LabSessionPreview';
-import type { Theme, YearGroup, PhonicsPhase } from './types/profile';
+import type { ChildAge, Theme, YearGroup, PhonicsPhase } from './types/profile';
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -57,6 +57,7 @@ function AppRoutes() {
 
   const handleAddChild = (profileData: {
     name: string;
+    age: ChildAge;
     yearGroup: YearGroup;
     phonicsPhase: PhonicsPhase;
     includedPhases: PhonicsPhase[];
