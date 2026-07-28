@@ -26,11 +26,20 @@ export interface CaptureOptions {
    * looking tiny and off-centre no matter where it's placed.
    */
   trim?: boolean;
+  /**
+   * Include the themed scenery behind the build. Defaults to true, which is
+   * what a saved photo wants — the creature standing in its world.
+   *
+   * A sticker wants the opposite: just the thing the child made. The backdrop
+   * is a full-bleed image, so leaving it in also defeats `trim` — the bounds
+   * come out as the entire canvas every time.
+   */
+  includeBackdrop?: boolean;
 }
 
 export async function captureElement(
   element: HTMLElement,
-  { background = '#FFFFFF', trim = false }: CaptureOptions = {},
+  { background = '#FFFFFF', trim = false, includeBackdrop = true }: CaptureOptions = {},
 ): Promise<string | null> {
   try {
     const rect = element.getBoundingClientRect();
@@ -43,6 +52,8 @@ export async function captureElement(
 
     partContainers.forEach((container) => {
       const containerEl = container as HTMLElement;
+      if (!includeBackdrop && containerEl.dataset.backdrop) return;
+
       const img = containerEl.querySelector('img');
       if (!img) return;
 

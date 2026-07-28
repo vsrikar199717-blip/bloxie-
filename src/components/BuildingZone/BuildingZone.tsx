@@ -89,6 +89,7 @@ export function BuildingZone({
     const dataUrl = await captureElement(buildAreaRef.current, {
       background: null,
       trim: true,
+      includeBackdrop: false,
     });
     setIsOpeningStudio(false);
     if (dataUrl) setStickerDataUrl(dataUrl);
