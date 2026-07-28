@@ -423,17 +423,29 @@ export function BuildingZone({
       )}
 
       {/* Sticker studio — the end-of-session unlock.
-          Deliberately gated on the session being finished rather than on parts
-          placed: it's the thing you get for reaching the end, and showing it
-          mid-session would turn it into another button competing with reading.
-          It still needs something to stick, hence the parts check. */}
-      {isSessionComplete && placedParts.length > 0 && (
+          Gated on the session being finished rather than on parts placed: it's
+          the thing you get for reaching the end, and showing it mid-session
+          would turn it into another button competing with reading.
+
+          It appears even with an empty canvas, explaining what's missing rather
+          than staying hidden. A button that isn't there reads as a feature that
+          doesn't exist — the first person to test this finished a session with
+          every part still in the tray and concluded the studio was broken. */}
+      {isSessionComplete && (
         <button
           onClick={openStudio}
-          disabled={isOpeningStudio}
-          className="mt-1 md:mt-2 w-full py-2.5 px-3 md:py-3 md:px-4 rounded-xl font-bold text-base md:text-lg bg-[#7C4DFF] text-white shadow-[0_6px_16px_rgba(124,77,255,0.32)] transition-all duration-300 hover:bg-[#6b3ff0] active:scale-95 disabled:opacity-60"
+          disabled={isOpeningStudio || placedParts.length === 0}
+          className={`mt-1 md:mt-2 w-full py-2.5 px-3 md:py-3 md:px-4 rounded-xl font-bold text-base md:text-lg transition-all duration-300 ${
+            placedParts.length === 0
+              ? 'bg-[#EDE7FB] text-[#8A7FB0] cursor-not-allowed'
+              : 'bg-[#7C4DFF] text-white shadow-[0_6px_16px_rgba(124,77,255,0.32)] hover:bg-[#6b3ff0] active:scale-95 disabled:opacity-60'
+          }`}
         >
-          {isOpeningStudio ? '✨ Getting it ready…' : '✨ Sticker studio — unlocked!'}
+          {placedParts.length === 0
+            ? '✨ Drag a part onto the canvas to unlock'
+            : isOpeningStudio
+              ? '✨ Getting it ready…'
+              : '✨ Sticker studio — unlocked!'}
         </button>
       )}
 
