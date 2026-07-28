@@ -51,6 +51,7 @@ export function LabWordPanel({
   readingAids,
   visualPhonemeMarking,
   onCorrect,
+  onSkip,
   onEndSession,
   onUpdateReadingAids,
   onTogglePhonemeMarking,
@@ -417,7 +418,7 @@ export function LabWordPanel({
         {/* Sound it out, on its own. The ‹ › word-nav circles that used to flank
             it are gone: the panel reads calmer with a single obvious action, and
             the "how did it go" pills are what move the session along. */}
-        <div className="mt-7 md:mt-9 flex items-center justify-center">
+        <div className="mt-7 md:mt-9 flex flex-col items-center gap-3">
           <button
             onClick={soundOut}
             data-tour="soundout"
@@ -425,6 +426,25 @@ export function LabWordPanel({
           >
             <SpeakerIcon className="w-4 h-4" />
             Sound it out
+          </button>
+
+          {/* Move on without this word.
+              This control existed only in a component nothing imported, so in
+              the evaluated build there was no way to pass on a word at all —
+              the feedback that it "wasn't very obvious" was generous.
+
+              It sits under the word, where a grown-up looks when the reading
+              has stalled, and it is quieter than "Sound it out": passing is
+              the second thing to reach for, after trying the sounds. The
+              wording is the shared one, so a word skipped here appears in the
+              recap under exactly the same heading. */}
+          <button
+            onClick={onSkip}
+            data-tour="skip"
+            className="flex items-center gap-1.5 rounded-full border-2 border-[#2B2A32]/15 bg-white/70 text-[#6B6675] px-4 py-2 text-sm font-semibold transition hover:border-[#2B2A32]/30 hover:text-[#2B2A32] active:scale-95"
+          >
+            <span aria-hidden="true">{STATUS_LABELS.skipped.icon}</span>
+            {STATUS_LABELS.skipped.label}
           </button>
         </div>
       </div>

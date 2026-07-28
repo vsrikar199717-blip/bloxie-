@@ -66,7 +66,12 @@ export interface SessionState {
  * How the parent marked the child's reading of a word.
  * - independent: child read the word without help
  * - support: child read the word with parent help
- * - practice: child struggled; flag word for future practice
+ * - practice: child had a little help; flag word for future practice
+ *
+ * The wording matters even here. An earlier version described this as the
+ * child "struggling", and language that starts in a code comment ends up on
+ * screen — which is how "needed a little help" reached a six-year-old who
+ * found it embarrassing.
  * All three award a monster part. Skip is a separate action and awards none.
  */
 export type WordStatus = 'independent' | 'support' | 'practice';

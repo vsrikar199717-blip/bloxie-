@@ -29,10 +29,16 @@ export const STATUS_LABELS: Record<
   },
   practice: {
     icon: '💡',
-    label: '{name} needed a little help',
-    recapLabel: 'Needed a little help',
+    // "had" not "needed".
+    //
+    // Henry (age 6) told his mum that "needed" was embarrassing. "Had help" is
+    // the wording his school already uses, so it arrives as normal rather than
+    // as a verdict: "needed" says something was lacking in the child, "had"
+    // says something was available to them.
+    label: '{name} had a little help',
+    recapLabel: 'Had a little help',
     color: '#4C9BF5',
-    empty: 'Nothing needed a hand.',
+    empty: 'Nothing here yet.',
   },
   support: {
     icon: '🤝',

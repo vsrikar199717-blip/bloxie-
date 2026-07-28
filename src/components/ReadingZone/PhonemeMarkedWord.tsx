@@ -31,6 +31,21 @@ export function PhonemeMarkedWord({
   const dims = CONSTANTS.phonemeMarks[size];
   const emphasisClass = emphasis === 'subtle' ? ' phoneme-marks-subtle' : '';
 
+  /**
+   * Cancel the trailing letter-space at the end of each segment.
+   *
+   * CSS letter-spacing adds its gap after *every* character, including the
+   * last one, so a segment's box is one gap wider on the right than the
+   * glyphs inside it. The marks are centred on that box and the underline is
+   * width:100% of it — so every dot sat half a gap right of its grapheme, and
+   * every underline ran a full gap long. Small, systematic, and exactly the
+   * "not completely in the right place" a parent noticed.
+   *
+   * Taken from the same constant the surrounding text uses, so the two cannot
+   * drift apart.
+   */
+  const trailingSpaceFix = { marginInlineEnd: `-${CONSTANTS.typography.letterSpacing}` };
+
   const units = buildRenderUnits(word, segments);
 
   return (
@@ -42,12 +57,15 @@ export function PhonemeMarkedWord({
           return (
             <span key={idx} className="phoneme-segment phoneme-split-group" style={{ paddingTop: dims.curveHeight }}>
               <span className="phoneme-curve-container" style={{ height: dims.curveHeight }}>
-                <SplitCurve dims={dims} numSubSegments={unit.subSegments.length} />
+                <SplitCurve
+                  dims={dims}
+                  subLengths={unit.subSegments.map((s) => s.chars.length)}
+                />
               </span>
               <span className="phoneme-chars">
                 {unit.subSegments.map((sub, si) => (
                   <span key={si} className="phoneme-split-sub">
-                    <span className="phoneme-sub-chars">
+                    <span className="phoneme-sub-chars" style={trailingSpaceFix}>
                       {sub.chars.split('').map((ch, ci) => (
                         <span key={ci}>{ch}</span>
                       ))}
@@ -77,7 +95,7 @@ export function PhonemeMarkedWord({
         // Regular segment (single, digraph, trigraph)
         return (
           <span key={idx} className="phoneme-segment">
-            <span className="phoneme-chars">
+            <span className="phoneme-chars" style={trailingSpaceFix}>
               {unit.chars.split('').map((ch, ci) => (
                 <span key={ci}>{ch}</span>
               ))}
@@ -180,18 +198,39 @@ function buildRenderUnits(word: string, segments: WordSegment[]): RenderUnit[] {
   return units;
 }
 
-/** SVG quadratic bezier arch (∩) for split digraphs — endpoints at centre of each vowel character */
+/**
+ * SVG arch (∩) for split digraphs, landing on the two vowels it links.
+ *
+ * The endpoints used to be derived from the *number* of sub-segments, on the
+ * assumption that each one is the same width. That holds for "gate" (a·t·e)
+ * and breaks the moment a sub-segment is more than one letter — in "change"
+ * the group is a·ng·e, four letters across three sub-segments, so the arch
+ * landed short of the 'a' and past the 'e'. This is the misalignment Harriet
+ * reported.
+ *
+ * Positions now come from character counts, so a two-letter sub-segment takes
+ * twice the space of a one-letter one. Still an approximation — real glyphs
+ * differ in width — but it is right for the common case instead of wrong for
+ * every word with a digraph inside the split.
+ */
 function SplitCurve({
   dims,
-  numSubSegments,
+  subLengths,
 }: {
   dims: typeof CONSTANTS.phonemeMarks[keyof typeof CONSTANTS.phonemeMarks];
-  numSubSegments: number;
+  /** Character count of each sub-segment, left to right. */
+  subLengths: number[];
 }) {
   const vh = dims.curveHeight;
-  // Place endpoints at the horizontal centre of the first and last sub-segment
-  // characters so the arch spans 'a'→'e' rather than edge-to-edge.
-  const inset = 100 / (2 * numSubSegments); // e.g. 16.7 for N=3 (gate, late, use…)
+
+  const total = subLengths.reduce((sum, n) => sum + n, 0) || 1;
+  const firstLen = subLengths[0] ?? 1;
+  const lastLen = subLengths[subLengths.length - 1] ?? 1;
+
+  // Centre of the first character group, and centre of the last.
+  const start = ((firstLen / 2) / total) * 100;
+  const end = ((total - lastLen / 2) / total) * 100;
+  const apex = (start + end) / 2;
 
   return (
     <svg
@@ -201,7 +240,7 @@ function SplitCurve({
       preserveAspectRatio="none"
     >
       <path
-        d={`M ${inset} ${vh} Q 50 0 ${100 - inset} ${vh}`}
+        d={`M ${start} ${vh} Q ${apex} 0 ${end} ${vh}`}
         fill="none"
         stroke="#F5851F"
         strokeWidth={dims.underlineHeight}

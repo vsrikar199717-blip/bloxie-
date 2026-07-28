@@ -37,6 +37,7 @@ const TOUR_STEPS: TourStep[] = [
   { target: 'word', title: 'The word', body: 'Your child reads this out loud. Sounds are underlined so tricky pairs like “sh” stay together.' },
   { target: 'hear', title: 'Hear it', body: 'Not sure how it sounds? Tap the speaker to hear the whole word.' },
   { target: 'soundout', title: 'Sound it out', body: 'Lights up and says each sound in turn — perfect when your child gets stuck.' },
+  { target: 'skip', title: 'Come back to it later', body: 'Some words are for another day. Tap this to move on — it still counts as reading, and the word comes back in the practice round.' },
   { target: 'bloxie', title: 'Ask Bloxie', body: 'Tap Bloxie whenever you need a hand — he breaks the word down for grown-ups, switches worlds, pauses, and opens settings.' },
   { target: 'marks', title: 'How did it go?', body: 'Grown-up: tap one after each word. Every word earns a building part — nothing is ever “wrong”.' },
   { target: 'build', title: 'Build your character!', body: 'Parts you earn appear in the tray on the right. Drag them here to build — that’s the reward for reading.' },
