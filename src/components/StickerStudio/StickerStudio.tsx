@@ -264,8 +264,18 @@ export function StickerStudio({
           </button>
         </div>
 
-        {/* The object */}
-        <div className="flex-1 min-h-0 relative bg-[#F7F2E4]">
+        {/* The object, floating in a sky.
+            A plain flat panel read as "object sitting on a page". A soft
+            vertical gradient gives it somewhere to be, without any of the busy
+            detail that lost a reader in testing — no clouds, no pattern, just
+            depth. */}
+        <div
+          className="flex-1 min-h-0 relative"
+          style={{
+            background:
+              'linear-gradient(180deg, #BFE3F5 0%, #DDF0FA 42%, #FBF3E2 100%)',
+          }}
+        >
           <canvas
             ref={canvasRef}
             onPointerDown={onCanvasPointerDown}

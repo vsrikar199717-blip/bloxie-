@@ -35,15 +35,27 @@ export interface CaptureOptions {
    * come out as the entire canvas every time.
    */
   includeBackdrop?: boolean;
+  /**
+   * Resolution multiplier. 2 is plenty for a saved photo, which is viewed at
+   * roughly the size it was captured.
+   *
+   * A sticker is not: it gets stretched across a 3D surface and inspected up
+   * close, so it needs to start with far more detail than it was drawn with.
+   */
+  scale?: number;
 }
 
 export async function captureElement(
   element: HTMLElement,
-  { background = '#FFFFFF', trim = false, includeBackdrop = true }: CaptureOptions = {},
+  {
+    background = '#FFFFFF',
+    trim = false,
+    includeBackdrop = true,
+    scale = 2,
+  }: CaptureOptions = {},
 ): Promise<string | null> {
   try {
     const rect = element.getBoundingClientRect();
-    const scale = 2; // Higher resolution
 
     // Find all draggable part containers (the outer div with position/transform)
     // These are direct children with 'absolute' positioning

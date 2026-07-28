@@ -110,7 +110,7 @@ function mugProfile(): THREE.Vector2[] {
 interface RegisteredSticker {
   image: HTMLImageElement;
   texture: THREE.Texture;
-  material: THREE.MeshPhysicalMaterial;
+  material: THREE.MeshStandardMaterial;
 }
 
 export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
@@ -123,12 +123,16 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
     preserveDrawingBuffer: true,
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  // Filmic response curve: highlights roll off instead of clipping to flat
-  // white, which is most of why untonemapped WebGL looks harsh.
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  /**
+   * Neutral rather than ACES filmic.
+   *
+   * ACES is built for film and desaturates saturated colour hard on its way to
+   * white — it turned a child's bright dragon into pastel. Neutral keeps hues
+   * where they were put while still rolling highlights off gently, which is
+   * what you want when the artwork is the point.
+   */
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.0;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
@@ -145,33 +149,47 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
   const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = envRT.texture;
 
-  // A key light on top of the environment, purely so there's a directional
-  // shadow to anchor the object to the ground.
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  // A key light on top of the environment, for a little directional shape.
+  const key = new THREE.DirectionalLight(0xffffff, 1.2);
   key.position.set(3, 6, 4);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 4;
-  key.shadow.bias = -0.0015;
-  const shadowCam = key.shadow.camera;
-  shadowCam.left = -4;
-  shadowCam.right = 4;
-  shadowCam.top = 4;
-  shadowCam.bottom = -4;
-  shadowCam.near = 0.5;
-  shadowCam.far = 20;
   scene.add(key);
 
-  // Contact shadow. ShadowMaterial renders only what's shadowed, so the plane
-  // itself stays invisible and the object appears to sit on the page.
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(24, 24),
-    new THREE.ShadowMaterial({ opacity: 0.22 }),
+  /**
+   * A painted blob shadow rather than a real shadow map.
+   *
+   * The object floats, so there is no contact to render — a projected shadow
+   * would just look like a mistake. A soft ellipse that shrinks and fades as
+   * the object rises is what actually sells "hovering", and it costs one
+   * transparent quad instead of a shadow pass every frame.
+   */
+  function blobTexture(): THREE.CanvasTexture {
+    const size = 256;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const g = c.getContext('2d')!;
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, 'rgba(90,70,40,0.42)');
+    grad.addColorStop(0.55, 'rgba(90,70,40,0.16)');
+    grad.addColorStop(1, 'rgba(90,70,40,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const blobMap = blobTexture();
+  const shadowBlob = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.6, 3.6),
+    new THREE.MeshBasicMaterial({
+      map: blobMap,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    }),
   );
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = GROUND_Y;
-  ground.receiveShadow = true;
-  scene.add(ground);
+  shadowBlob.rotation.x = -Math.PI / 2;
+  shadowBlob.position.y = GROUND_Y;
+  scene.add(shadowBlob);
 
   // --- Camera orbit ----------------------------------------------------------
   /**
@@ -205,6 +223,16 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
   }
 
   // --- The object ------------------------------------------------------------
+  /**
+   * Everything that hovers: the object, its trimmings, and every sticker on it.
+   *
+   * Stickers have to be in here too. Decal geometry is baked in world space, so
+   * a decal left in the scene root would stay behind while the object bobbed
+   * away from underneath it.
+   */
+  const floatGroup = new THREE.Group();
+  scene.add(floatGroup);
+
   /** The sticker target. Only this mesh is raycast against. */
   let body: THREE.Mesh = new THREE.Mesh(new THREE.SphereGeometry(1));
   /** Decoration that is part of the object but not a sticker surface. */
@@ -275,17 +303,29 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
 
     const texture = new THREE.Texture(image);
     texture.colorSpace = THREE.SRGBColorSpace;
+    // Stickers are viewed at a slant across a curved surface, which is exactly
+    // the case bilinear filtering smears. Anisotropy keeps the edges of a face
+    // or a letter readable when the object is turned away from the camera.
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     texture.needsUpdate = true;
 
-    const material = new THREE.MeshPhysicalMaterial({
+    /**
+     * Stickers are lit far more softly than the object they sit on.
+     *
+     * They were MeshPhysicalMaterial with clearcoat — literally glazed like
+     * ceramic — so the environment washed a bright dragon out to pastel. Most
+     * of a sticker's colour now comes through as emissive, which is its own
+     * colour rather than the room's, and the clearcoat is gone. It still takes
+     * a little shading so it doesn't look pasted on top of the render.
+     */
+    const material = new THREE.MeshStandardMaterial({
       map: texture,
+      emissive: 0xffffff,
+      emissiveMap: texture,
+      emissiveIntensity: 0.72,
       transparent: true,
-      roughness: 0.45,
+      roughness: 0.85,
       metalness: 0,
-      // Printed-on-glaze look, so the sticker belongs to the surface rather
-      // than hovering above it.
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.25,
       depthTest: true,
       depthWrite: false,
       polygonOffset: true,
@@ -296,15 +336,15 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
   }
 
   function removeDecal(decal: THREE.Mesh) {
-    scene.remove(decal);
+    floatGroup.remove(decal);
     decal.geometry.dispose();
   }
 
   function setObject(kind: ObjectKind) {
-    scene.remove(body);
+    floatGroup.remove(body);
     body.geometry.dispose();
     extras.forEach((e) => {
-      scene.remove(e);
+      floatGroup.remove(e);
       if (e instanceof THREE.Mesh) e.geometry.dispose();
     });
     bodyMaterial.dispose();
@@ -314,14 +354,13 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
     extras = built.extras;
     bodyMaterial = body.material as THREE.MeshPhysicalMaterial;
 
-    body.castShadow = true;
     body.position.y = centreY(kind);
-    scene.add(body);
+    floatGroup.add(body);
 
     // Extras ride with the body, so they shift together when it is seated.
     extras.forEach((e) => {
       e.position.y += centreY(kind);
-      scene.add(e);
+      floatGroup.add(e);
     });
 
     // Stickers are welded to the surface they were placed on, so they can't
@@ -364,15 +403,44 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
       new DecalGeometry(body, hit.point, orienter.rotation, size),
       sticker.material,
     );
-    scene.add(decal);
+    /**
+     * The decal joins the floating group, but its geometry is already in world
+     * space — which includes however far the object had bobbed at this instant.
+     * Adding it as-is would apply that offset a second time, so it is cancelled
+     * out here. The correction is a constant, so the sticker then rides the bob
+     * exactly like the surface it was stuck to.
+     */
+    decal.position.y = -floatGroup.position.y;
+    floatGroup.add(decal);
     decals.push(decal);
     return true;
   }
 
   // --- Frame loop ------------------------------------------------------------
+  /**
+   * A slow hover, and a shadow that answers it.
+   *
+   * The bob is small and slow on purpose — it should read as "floating",
+   * not as an animation demanding attention. The shadow tightening and darkening
+   * as the object sinks is what makes the height legible; without it the object
+   * just slides up and down on a flat backdrop.
+   */
+  const FLOAT_HEIGHT = 0.16;
+  const FLOAT_PERIOD_MS = 4200;
+
   let frame = 0;
   function tick() {
     frame = requestAnimationFrame(tick);
+
+    const t = performance.now() / FLOAT_PERIOD_MS;
+    const lift = Math.sin(t * Math.PI * 2); // -1 .. 1
+    floatGroup.position.y = lift * FLOAT_HEIGHT;
+
+    // Higher object → larger, softer, fainter shadow.
+    const spread = 1 + lift * 0.09;
+    shadowBlob.scale.set(spread, spread, 1);
+    (shadowBlob.material as THREE.MeshBasicMaterial).opacity = 0.95 - lift * 0.18;
+
     renderer.render(scene, camera);
   }
 
@@ -429,8 +497,9 @@ export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
         s.material.dispose();
       });
       registry.clear();
-      ground.geometry.dispose();
-      (ground.material as THREE.Material).dispose();
+      shadowBlob.geometry.dispose();
+      (shadowBlob.material as THREE.Material).dispose();
+      blobMap.dispose();
       envRT.texture.dispose();
       pmrem.dispose();
       renderer.dispose();

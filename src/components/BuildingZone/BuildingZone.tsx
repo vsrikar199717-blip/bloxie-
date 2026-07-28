@@ -93,6 +93,9 @@ export function BuildingZone({
       background: null,
       trim: true,
       includeBackdrop: false,
+      // Stickers get stretched across a 3D surface and looked at closely, so
+      // they need much more detail than the on-screen build actually has.
+      scale: 5,
     });
     setIsOpeningStudio(false);
     if (dataUrl) setStickerDataUrl(dataUrl);
