@@ -570,6 +570,8 @@ export function SessionScreen({
           upcomingParts={getUpcomingForCurrentFamily()}
           stars={gameStats.stars}
           streak={gameStats.streak}
+          isSessionComplete={isSessionComplete}
+          childName={profileName}
         />
       </div>
 

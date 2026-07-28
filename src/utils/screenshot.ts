@@ -8,20 +8,33 @@ interface PartInfo {
   transform: string;
 }
 
-export async function captureElement(element: HTMLElement): Promise<string | null> {
+export interface CaptureOptions {
+  /**
+   * Background behind the parts. Defaults to white, which is what a saved
+   * photo wants.
+   *
+   * Pass null to keep it transparent — a sticker has to be the creature and
+   * nothing else. Filling white here would stick a white rectangle onto the 3D
+   * object instead of the monster.
+   */
+  background?: string | null;
+  /**
+   * Crop to the parts themselves rather than the whole build area.
+   *
+   * A creature usually occupies a fraction of the canvas it was built on.
+   * Untrimmed, a sticker is mostly empty space, so it lands on the 3D object
+   * looking tiny and off-centre no matter where it's placed.
+   */
+  trim?: boolean;
+}
+
+export async function captureElement(
+  element: HTMLElement,
+  { background = '#FFFFFF', trim = false }: CaptureOptions = {},
+): Promise<string | null> {
   try {
     const rect = element.getBoundingClientRect();
     const scale = 2; // Higher resolution
-    const canvas = document.createElement('canvas');
-    canvas.width = rect.width * scale;
-    canvas.height = rect.height * scale;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-
-    // Fill white background
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(scale, scale);
 
     // Find all draggable part containers (the outer div with position/transform)
     // These are direct children with 'absolute' positioning
@@ -57,6 +70,46 @@ export async function captureElement(element: HTMLElement): Promise<string | nul
 
     // Sort by zIndex so lower items are drawn first (painter's algorithm)
     parts.sort((a, b) => a.zIndex - b.zIndex);
+
+    /**
+     * The area to capture, in build-area coordinates.
+     *
+     * Trimming pads the bounds a little because parts can be rotated: the
+     * container box is axis-aligned, so a rotated part draws slightly outside
+     * it, and a tight crop would clip a corner off an arm or an ear.
+     */
+    let originX = 0;
+    let originY = 0;
+    let captureWidth = rect.width;
+    let captureHeight = rect.height;
+
+    if (trim && parts.length > 0) {
+      const PAD = 24;
+      const minX = Math.min(...parts.map((p) => p.x));
+      const minY = Math.min(...parts.map((p) => p.y));
+      const maxX = Math.max(...parts.map((p) => p.x + p.width));
+      const maxY = Math.max(...parts.map((p) => p.y + p.height));
+
+      originX = minX - PAD;
+      originY = minY - PAD;
+      captureWidth = maxX - minX + PAD * 2;
+      captureHeight = maxY - minY + PAD * 2;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, captureWidth * scale);
+    canvas.height = Math.max(1, captureHeight * scale);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    if (background) {
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.scale(scale, scale);
+    // Shift the world so the trimmed region starts at 0,0. Every part below
+    // still draws at its original coordinates.
+    ctx.translate(-originX, -originY);
 
     // Load and draw each part
     for (const part of parts) {
