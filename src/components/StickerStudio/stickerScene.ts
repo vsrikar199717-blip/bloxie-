@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /**
  * The 3D half of the sticker studio, kept out of React.
@@ -8,6 +10,12 @@ import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js';
  * state and re-render. Trying to make components the source of truth for a
  * scene means rebuilding meshes on every render, so the scene lives here as a
  * plain object with an imperative API and the component just drives it.
+ *
+ * What makes these read as products rather than geometry lessons is mostly not
+ * the shapes: it's image-based lighting, physically-based materials with real
+ * surface finishes, a soft contact shadow, and filmic tone mapping. A bare
+ * cylinder under a directional light looks like a tutorial; the same cylinder
+ * with a studio environment and a ceramic finish looks like a mug.
  */
 
 export type ObjectKind = 'mug' | 'ball' | 'box';
@@ -18,10 +26,10 @@ export const OBJECT_KINDS: { kind: ObjectKind; label: string; emoji: string }[] 
   { kind: 'box', label: 'Box', emoji: '🎁' },
 ];
 
-/** Warm off-white, matching the app's paper rather than a stark 3D grey. */
-const BASE_COLOR = '#F1EADA';
+/** Everything sits on this plane, so each object needs its own centre offset. */
+const GROUND_Y = -1.2;
 
-/** Sticker width in world units. The objects are all roughly 2–2.7 across. */
+/** Sticker width in world units. The objects are all roughly 2–2.4 across. */
 const STICKER_WIDTH = 1.1;
 
 export interface StickerScene {
@@ -43,6 +51,58 @@ export interface StickerScene {
   dispose(): void;
 }
 
+/**
+ * Surface finishes. Each object gets a material that behaves like the thing it
+ * is — glazed ceramic bounces a sharp highlight, a rubber ball scatters it, and
+ * cardboard barely reflects at all. This is most of the difference between
+ * "3D shape" and "object".
+ */
+const FINISHES: Record<ObjectKind, THREE.MeshPhysicalMaterialParameters> = {
+  mug: {
+    color: '#FBF7EE',
+    roughness: 0.28,
+    metalness: 0,
+    // Glaze: a thin reflective layer over the ceramic body.
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.12,
+  },
+  ball: {
+    color: '#F3E4D0',
+    roughness: 0.72,
+    metalness: 0,
+    clearcoat: 0.15,
+    clearcoatRoughness: 0.5,
+  },
+  box: {
+    color: '#E8D6BA',
+    roughness: 0.92,
+    metalness: 0,
+    // Kraft card is fibrous — a faint sheen at grazing angles, nothing more.
+    sheen: 0.35,
+    sheenColor: new THREE.Color('#C9A97E'),
+  },
+};
+
+/** The mug's silhouette, revolved into a hollow vessel with a real rim. */
+function mugProfile(): THREE.Vector2[] {
+  return [
+    new THREE.Vector2(0.0, -1.2),
+    new THREE.Vector2(0.72, -1.2),
+    new THREE.Vector2(0.8, -1.14),
+    new THREE.Vector2(0.83, -1.02),
+    new THREE.Vector2(0.86, -0.2),
+    new THREE.Vector2(0.9, 0.8),
+    new THREE.Vector2(0.91, 1.14),
+    // Over the rim and back down the inside, so the mug reads as hollow
+    // rather than as a solid post with a lid.
+    new THREE.Vector2(0.87, 1.2),
+    new THREE.Vector2(0.82, 1.14),
+    new THREE.Vector2(0.79, 0.7),
+    new THREE.Vector2(0.75, -0.95),
+    new THREE.Vector2(0.0, -1.02),
+  ];
+}
+
 export function createStickerScene(
   canvas: HTMLCanvasElement,
   stickerImage: HTMLImageElement,
@@ -56,19 +116,55 @@ export function createStickerScene(
     preserveDrawingBuffer: true,
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Filmic response curve: highlights roll off instead of clipping to flat
+  // white, which is most of why untonemapped WebGL looks harsh.
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
 
-  // Soft, even light. A single harsh light makes one side of the object
-  // unreadable, and the sticker has to be legible from wherever it's spun to.
-  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-  const key = new THREE.DirectionalLight(0xffffff, 0.8);
-  key.position.set(2, 3, 4);
+  /**
+   * Image-based lighting from a procedural room.
+   *
+   * Real products are lit by their surroundings, not by point lights: the soft
+   * gradient across a mug's side is the room reflected in it. RoomEnvironment
+   * builds a small box-lit studio in code, so there's no HDRI to download and
+   * no extra asset to ship.
+   */
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  scene.environment = envRT.texture;
+
+  // A key light on top of the environment, purely so there's a directional
+  // shadow to anchor the object to the ground.
+  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  key.position.set(3, 6, 4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 4;
+  key.shadow.bias = -0.0015;
+  const cam = key.shadow.camera;
+  cam.left = -4;
+  cam.right = 4;
+  cam.top = 4;
+  cam.bottom = -4;
+  cam.near = 0.5;
+  cam.far = 20;
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.3);
-  fill.position.set(-3, -1, -2);
-  scene.add(fill);
+
+  // Contact shadow. ShadowMaterial renders only what's shadowed, so the plane
+  // itself stays invisible and the object appears to sit on the page.
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 24),
+    new THREE.ShadowMaterial({ opacity: 0.22 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = GROUND_Y;
+  ground.receiveShadow = true;
+  scene.add(ground);
 
   // --- Camera orbit ----------------------------------------------------------
   /**
@@ -79,44 +175,80 @@ export function createStickerScene(
    * the camera instead keeps the world fixed, which means stickers stay welded
    * exactly where they were put no matter how much the object gets spun.
    */
-  const orbit = { theta: 0, phi: Math.PI / 2, radius: 6 };
+  const orbit = { theta: 0.5, phi: 1.35, radius: 7.5 };
+  const target = new THREE.Vector3(0, -0.1, 0);
 
   function applyCamera() {
     const { theta, phi, radius } = orbit;
     camera.position.set(
-      radius * Math.sin(phi) * Math.sin(theta),
-      radius * Math.cos(phi),
-      radius * Math.sin(phi) * Math.cos(theta),
+      target.x + radius * Math.sin(phi) * Math.sin(theta),
+      target.y + radius * Math.cos(phi),
+      target.z + radius * Math.sin(phi) * Math.cos(theta),
     );
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(target);
   }
 
   function rotate(dx: number, dy: number) {
     orbit.theta -= dx * 0.008;
     // Clamped short of the poles: at exactly vertical the up-vector flips and
     // the object appears to spin on its own, which is disorienting when a child
-    // is trying to aim.
-    orbit.phi = THREE.MathUtils.clamp(orbit.phi - dy * 0.008, 0.25, Math.PI - 0.25);
+    // is trying to aim. The lower bound also keeps it above the ground plane.
+    orbit.phi = THREE.MathUtils.clamp(orbit.phi - dy * 0.008, 0.35, 1.62);
     applyCamera();
   }
 
   // --- The object ------------------------------------------------------------
-  const bodyMaterial = new THREE.MeshStandardMaterial({
-    color: BASE_COLOR,
-    roughness: 0.6,
-    metalness: 0.05,
-  });
+  /** The sticker target. Only this mesh is raycast against. */
+  let body: THREE.Mesh = new THREE.Mesh(new THREE.SphereGeometry(1));
+  /** Decoration that is part of the object but not a sticker surface. */
+  let extras: THREE.Object3D[] = [];
+  let bodyMaterial: THREE.MeshPhysicalMaterial = new THREE.MeshPhysicalMaterial();
 
-  let mesh: THREE.Mesh = new THREE.Mesh(new THREE.BoxGeometry(), bodyMaterial);
+  function buildObject(kind: ObjectKind): { body: THREE.Mesh; extras: THREE.Object3D[] } {
+    const material = new THREE.MeshPhysicalMaterial(FINISHES[kind]);
 
-  function geometryFor(kind: ObjectKind): THREE.BufferGeometry {
+    switch (kind) {
+      case 'mug': {
+        // Lathe rather than a cylinder: the taper, the foot and the rim are
+        // what the eye reads as "mug" long before the handle registers.
+        const mesh = new THREE.Mesh(
+          new THREE.LatheGeometry(mugProfile(), 96),
+          material,
+        );
+        mesh.material.side = THREE.DoubleSide;
+
+        const handle = new THREE.Mesh(
+          new THREE.TorusGeometry(0.42, 0.1, 20, 48, Math.PI * 1.25),
+          material,
+        );
+        handle.position.set(0.86, 0.05, 0);
+        handle.rotation.z = -Math.PI * 0.12;
+        handle.castShadow = true;
+
+        return { body: mesh, extras: [handle] };
+      }
+
+      case 'ball':
+        return { body: new THREE.Mesh(new THREE.SphereGeometry(1.2, 96, 64), material), extras: [] };
+
+      case 'box': {
+        // Rounded edges catch the light along every corner. A hard-edged cube
+        // reads as a primitive no matter how good the material is.
+        const mesh = new THREE.Mesh(new RoundedBoxGeometry(2.1, 2.1, 2.1, 6, 0.14), material);
+        return { body: mesh, extras: [] };
+      }
+    }
+  }
+
+  /** Lift each shape so it rests on the ground plane rather than floating. */
+  function centreY(kind: ObjectKind): number {
     switch (kind) {
       case 'mug':
-        return new THREE.CylinderGeometry(1, 1, 2.4, 64);
+        return 0; // the lathe profile already spans GROUND_Y upward
       case 'ball':
-        return new THREE.SphereGeometry(1.35, 64, 48);
+        return GROUND_Y + 1.2;
       case 'box':
-        return new THREE.BoxGeometry(2, 2, 2);
+        return GROUND_Y + 1.05;
     }
   }
 
@@ -125,13 +257,15 @@ export function createStickerScene(
   stickerTexture.colorSpace = THREE.SRGBColorSpace;
   stickerTexture.needsUpdate = true;
 
-  const stickerMaterial = new THREE.MeshStandardMaterial({
+  const stickerMaterial = new THREE.MeshPhysicalMaterial({
     map: stickerTexture,
     transparent: true,
-    roughness: 0.6,
+    roughness: 0.45,
     metalness: 0,
-    // A decal sits exactly on the surface it was projected onto, so without a
-    // depth offset it fights with that surface and flickers.
+    // Printed-on-glaze look, so the sticker belongs to the surface rather than
+    // hovering above it.
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.25,
     depthTest: true,
     depthWrite: false,
     polygonOffset: true,
@@ -146,11 +280,28 @@ export function createStickerScene(
   }
 
   function setObject(kind: ObjectKind) {
-    scene.remove(mesh);
-    mesh.geometry.dispose();
+    scene.remove(body);
+    body.geometry.dispose();
+    extras.forEach((e) => {
+      scene.remove(e);
+      if (e instanceof THREE.Mesh) e.geometry.dispose();
+    });
+    bodyMaterial.dispose();
 
-    mesh = new THREE.Mesh(geometryFor(kind), bodyMaterial);
-    scene.add(mesh);
+    const built = buildObject(kind);
+    body = built.body;
+    extras = built.extras;
+    bodyMaterial = body.material as THREE.MeshPhysicalMaterial;
+
+    body.castShadow = true;
+    body.position.y = centreY(kind);
+    scene.add(body);
+
+    // Extras ride with the body, so they shift together when it is seated.
+    extras.forEach((e) => {
+      e.position.y += centreY(kind);
+      scene.add(e);
+    });
 
     // Stickers are welded to the surface they were placed on, so they can't
     // survive a change of shape. Swapping starts a clean object.
@@ -168,11 +319,11 @@ export function createStickerScene(
     pointer.y = -(y / rect.height) * 2 + 1;
 
     raycaster.setFromCamera(pointer, camera);
-    const hit = raycaster.intersectObject(mesh, false)[0];
+    const hit = raycaster.intersectObject(body, false)[0];
     if (!hit || !hit.face) return false;
 
     // Face the decal along the surface normal at the point that was tapped.
-    const normal = hit.face.normal.clone().transformDirection(mesh.matrixWorld);
+    const normal = hit.face.normal.clone().transformDirection(body.matrixWorld);
     orienter.position.copy(hit.point);
     orienter.lookAt(hit.point.clone().add(normal));
 
@@ -182,11 +333,11 @@ export function createStickerScene(
       STICKER_WIDTH * aspect,
       // Projection depth. Too shallow and the sticker gets clipped on a curved
       // surface; too deep and it bleeds through to the far side of the object.
-      Math.max(STICKER_WIDTH, 1) * 1.2,
+      1.2,
     );
 
     const decal = new THREE.Mesh(
-      new DecalGeometry(mesh, hit.point, orienter.rotation, size),
+      new DecalGeometry(body, hit.point, orienter.rotation, size),
       stickerMaterial,
     );
     scene.add(decal);
@@ -239,10 +390,17 @@ export function createStickerScene(
     dispose() {
       cancelAnimationFrame(frame);
       decals.forEach(removeDecal);
-      mesh.geometry.dispose();
+      body.geometry.dispose();
+      extras.forEach((e) => {
+        if (e instanceof THREE.Mesh) e.geometry.dispose();
+      });
       bodyMaterial.dispose();
       stickerMaterial.dispose();
       stickerTexture.dispose();
+      ground.geometry.dispose();
+      (ground.material as THREE.Material).dispose();
+      envRT.texture.dispose();
+      pmrem.dispose();
       renderer.dispose();
     },
   };
