@@ -25,6 +25,10 @@ interface BuildingZoneProps {
   stars?: number;
   /** Current run of words read without needing the compass. */
   streak?: number;
+  /** How parts were turned and sized in an earlier session, keyed by part id. */
+  initialTransforms?: Record<string, PartTransform>;
+  /** Reports transform changes upward so the build can be saved between sessions. */
+  onTransformsChange?: (transforms: Record<string, PartTransform>) => void;
 }
 
 /** Encouragement that reacts to how the session is actually going. */
@@ -49,13 +53,30 @@ export function BuildingZone({
   upcomingParts = [],
   stars = 0,
   streak = 0,
+  initialTransforms,
+  onTransformsChange,
 }: BuildingZoneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const buildAreaRef = useRef<HTMLDivElement>(null);
   const trayRef = useRef<HTMLDivElement>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
-  const [partTransforms, setPartTransforms] = useState<Map<string, PartTransform>>(new Map());
+  const [partTransforms, setPartTransforms] = useState<Map<string, PartTransform>>(
+    () => new Map(Object.entries(initialTransforms ?? {})),
+  );
+
+  /**
+   * Hand the transforms up so they can be saved with the build.
+   *
+   * Called from the handlers that change them rather than from an effect,
+   * so a parent state update is never triggered during render.
+   */
+  const publishTransforms = useCallback(
+    (next: Map<string, PartTransform>) => {
+      onTransformsChange?.(Object.fromEntries(next));
+    },
+    [onTransformsChange],
+  );
   const [draggingFromTray, setDraggingFromTray] = useState<AwardedPart | null>(null);
   const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
   const [isDancing, setIsDancing] = useState(false);
@@ -96,9 +117,10 @@ export function BuildingZone({
         merged.scale = clampScale(update.scale, centerX, centerY);
       }
       newMap.set(id, merged);
+      publishTransforms(newMap);
       return newMap;
     });
-  }, [clampScale, parts]);
+  }, [clampScale, parts, publishTransforms]);
 
   // Control bar actions
   const handleRotate = useCallback(() => {
@@ -157,9 +179,10 @@ export function BuildingZone({
     setPartTransforms(prev => {
       const newMap = new Map(prev);
       newMap.delete(selectedPartId);
+      publishTransforms(newMap);
       return newMap;
     });
-  }, [selectedPartId, onPartUnplace]);
+  }, [selectedPartId, onPartUnplace, publishTransforms]);
 
   // Handle drag from tray
   const handleTrayDragStart = useCallback((part: AwardedPart, startX: number, startY: number) => {

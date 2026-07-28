@@ -7,7 +7,7 @@ import { PauseOverlay, ResumePrompt } from './ui/SessionModals';
 import { useSession } from '../hooks/useSession';
 import { useSpeech } from '../hooks/useSpeech';
 import { useSound } from '../hooks/useSound';
-import { usePartSystem, type WordPosition } from '../hooks/usePartSystem';
+import { usePartSystem, type PartTransform, type WordPosition } from '../hooks/usePartSystem';
 import type { WordSet, WordStatus } from '../types';
 import type { ChildProfile, PhonicsPhase, ReadingAids, Theme, WordAttempt } from '../types/profile';
 import { getDefaultReadingAids } from '../types/profile';
@@ -18,6 +18,7 @@ import {
   loadSnapshot,
   saveSnapshot,
 } from '../utils/sessionPersistence';
+import { clearBuild, loadBuild, saveBuild } from '../utils/buildPersistence';
 import wordSetsData from '../data/wordSets.json';
 
 interface SessionScreenProps {
@@ -224,12 +225,35 @@ export function SessionScreen({
   const [snapshot] = useState(() =>
     activeProfile ? loadSnapshot(activeProfile.id) : null
   );
+
+  /**
+   * The build from previous sessions, read once for the same reason as the
+   * snapshot: it has to be in place before usePartSystem initialises.
+   *
+   * An interrupted session wins when both exist — its parts are the same build
+   * plus whatever was earned before the interruption.
+   */
+  const [storedBuild] = useState(() =>
+    activeProfile ? loadBuild(activeProfile.id) : null
+  );
+
+  /**
+   * How each part is turned and sized. Owned here rather than in the building
+   * zone so it can be saved with the rest of the build — the zone reports
+   * changes up as they happen.
+   */
+  const [partTransforms, setPartTransforms] = useState<Record<string, PartTransform>>(
+    () => storedBuild?.transforms ?? {}
+  );
   const [showResumePrompt, setShowResumePrompt] = useState(!!snapshot);
   const [discardedSnapshot, setDiscardedSnapshot] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
+  // Parts belong to a character world, so the saved build's theme has to win
+  // over the profile preference — otherwise a restored build's parts would be
+  // dropped into a world they don't come from.
   const [currentTheme, setCurrentTheme] = useState<Theme>(
-    snapshot?.theme ?? activeProfile?.preferredTheme ?? 'robot'
+    snapshot?.theme ?? storedBuild?.theme ?? activeProfile?.preferredTheme ?? 'robot'
   );
   const {
     awardedParts,
@@ -242,7 +266,7 @@ export function SessionScreen({
     resetPartSystem,
     getUpcomingForCurrentFamily,
     partsSnapshot,
-  } = usePartSystem(currentTheme, snapshot?.parts);
+  } = usePartSystem(currentTheme, snapshot?.parts ?? storedBuild?.parts);
 
   // First-run walkthrough over the real dashboard (replaces the old guide screen)
   const [tourDone, setTourDone] = useState(false);
@@ -316,18 +340,38 @@ export function SessionScreen({
     sessionStartTime,
   ]);
 
+  /**
+   * Keep the build saved as it changes.
+   *
+   * Runs on every parts change rather than only at the end, because "log back
+   * in and it's still there" has to survive the app being killed, not just a
+   * tidy sign-out. Unlike the session snapshot this is never cleared on
+   * finishing — the creation outlives the session that earned it.
+   */
+  useEffect(() => {
+    if (!activeProfile || showResumePrompt) return;
+    if (partsSnapshot.awardedParts.length === 0) return;
+    saveBuild(activeProfile.id, currentTheme, partsSnapshot, partTransforms);
+  }, [activeProfile, showResumePrompt, partsSnapshot, currentTheme, partTransforms]);
+
   const handleResumeSession = useCallback(() => {
     setShowResumePrompt(false);
   }, []);
 
-  /** Throw away the interrupted session and start a brand new one. */
+  /**
+   * Throw away the interrupted session and start a brand new one.
+   *
+   * The build deliberately survives. Declining to resume is a statement about
+   * the reading — "we'll start today's words again" — not a decision to bin a
+   * creation the child may have spent several sessions on. Starting over is
+   * what the Start again button is for, and it says so.
+   */
   const handleStartFresh = useCallback(() => {
     clearSnapshot();
     setDiscardedSnapshot(true);
     setShowResumePrompt(false);
     setSessionStartTime(Date.now());
-    resetPartSystem();
-  }, [resetPartSystem]);
+  }, []);
 
   // Note: bonus transition is now triggered synchronously in the reducer
   // when MARK_WORD/MARK_SKIPPED advances to the bonus word position.
@@ -420,13 +464,25 @@ export function SessionScreen({
     handleEndSession();
   }, [handleEndSession]);
 
+  /**
+   * "Start again" — the one place a build is meant to be destroyed. The child
+   * asked for a new character, so the saved one goes with it; leaving it on
+   * disk would resurrect the old build on the next visit.
+   */
   const handleResetModel = useCallback(() => {
     resetPartSystem();
-  }, [resetPartSystem]);
+    setPartTransforms({});
+    if (activeProfile) clearBuild(activeProfile.id);
+  }, [resetPartSystem, activeProfile]);
 
   const handleChangeTheme = useCallback((newTheme: Theme) => {
     setCurrentTheme(newTheme);
     clearParts(); // Clear building zone when switching themes
+    setPartTransforms({}); // transforms belong to parts that are going away
+    // Parts are specific to a world, so the saved build cannot come along.
+    // Clearing explicitly matters: the save effect skips empty builds, so
+    // without this the previous world's build would sit there and reappear.
+    if (activeProfile) clearBuild(activeProfile.id);
     if (activeProfile && onUpdateTheme) {
       onUpdateTheme(activeProfile.id, newTheme);
     }
@@ -571,6 +627,8 @@ export function SessionScreen({
           upcomingParts={getUpcomingForCurrentFamily()}
           stars={gameStats.stars}
           streak={gameStats.streak}
+          initialTransforms={partTransforms}
+          onTransformsChange={setPartTransforms}
         />
       </div>
 
