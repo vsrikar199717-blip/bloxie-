@@ -39,6 +39,8 @@ interface BuildingZoneProps {
   isSessionComplete?: boolean;
   /** Used to name the saved photo. */
   childName?: string;
+  /** Words read this session — offered as ready-made stickers in the studio. */
+  sessionWords?: string[];
 }
 
 /** Encouragement that reacts to how the session is actually going. */
@@ -65,6 +67,7 @@ export function BuildingZone({
   streak = 0,
   isSessionComplete = false,
   childName = 'my',
+  sessionWords = [],
 }: BuildingZoneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const buildAreaRef = useRef<HTMLDivElement>(null);
@@ -455,6 +458,7 @@ export function BuildingZone({
           <StickerStudio
             stickerDataUrl={stickerDataUrl}
             childName={childName}
+            sessionWords={sessionWords}
             onClose={() => setStickerDataUrl(null)}
           />
         </Suspense>

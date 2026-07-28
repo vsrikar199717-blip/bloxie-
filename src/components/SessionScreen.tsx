@@ -481,6 +481,19 @@ export function SessionScreen({
     return { stars: sessionAttempts.length, streak };
   }, [sessionAttempts]);
 
+  /**
+   * Words offered as stickers in the studio.
+   *
+   * Words read alone come first: a mug carrying a word your child cracked
+   * without help is the one worth keeping. Deduped, because the same word
+   * appearing three times in the tray is clutter, not choice.
+   */
+  const stickerWords = useMemo(() => {
+    const independent = sessionAttempts.filter(a => a.status === 'independent').map(a => a.word);
+    const rest = sessionAttempts.filter(a => a.status !== 'independent').map(a => a.word);
+    return [...new Set([...independent, ...rest])];
+  }, [sessionAttempts]);
+
   // Update a specific WordAttempt status by id (for tap-to-cycle correction)
   const handleUpdateWordStatus = useCallback((attemptId: string, newStatus: WordAttempt['status']) => {
     if (!activeProfile) return;
@@ -572,6 +585,7 @@ export function SessionScreen({
           streak={gameStats.streak}
           isSessionComplete={isSessionComplete}
           childName={profileName}
+          sessionWords={stickerWords}
         />
       </div>
 

@@ -34,14 +34,18 @@ const STICKER_WIDTH = 1.1;
 
 export interface StickerScene {
   setObject(kind: ObjectKind): void;
+  /** Recolour the object itself, keeping its surface finish. */
+  setColor(hex: string): void;
+  /** Make an image available to place. Safe to call again with the same id. */
+  registerSticker(id: string, image: HTMLImageElement): void;
   /** Orbit the camera. Deltas are in screen pixels. */
   rotate(dx: number, dy: number): void;
   /**
-   * Try to place a sticker under a pointer position given in CSS pixels
-   * relative to the canvas. Returns false when the tap missed the object, so
+   * Drop a registered sticker at a pointer position given in CSS pixels
+   * relative to the canvas. Returns false when the point missed the object, so
    * the caller can tell "missed" apart from "placed".
    */
-  placeStickerAt(x: number, y: number): boolean;
+  placeSticker(id: string, x: number, y: number): boolean;
   undo(): void;
   clear(): void;
   stickerCount(): number;
@@ -56,10 +60,12 @@ export interface StickerScene {
  * is — glazed ceramic bounces a sharp highlight, a rubber ball scatters it, and
  * cardboard barely reflects at all. This is most of the difference between
  * "3D shape" and "object".
+ *
+ * Colour is deliberately absent: the child picks that, and it is applied on top
+ * without disturbing the finish.
  */
 const FINISHES: Record<ObjectKind, THREE.MeshPhysicalMaterialParameters> = {
   mug: {
-    color: '#FBF7EE',
     roughness: 0.28,
     metalness: 0,
     // Glaze: a thin reflective layer over the ceramic body.
@@ -67,14 +73,12 @@ const FINISHES: Record<ObjectKind, THREE.MeshPhysicalMaterialParameters> = {
     clearcoatRoughness: 0.12,
   },
   ball: {
-    color: '#F3E4D0',
     roughness: 0.72,
     metalness: 0,
     clearcoat: 0.15,
     clearcoatRoughness: 0.5,
   },
   box: {
-    color: '#E8D6BA',
     roughness: 0.92,
     metalness: 0,
     // Kraft card is fibrous — a faint sheen at grazing angles, nothing more.
@@ -103,10 +107,13 @@ function mugProfile(): THREE.Vector2[] {
   ];
 }
 
-export function createStickerScene(
-  canvas: HTMLCanvasElement,
-  stickerImage: HTMLImageElement,
-): StickerScene {
+interface RegisteredSticker {
+  image: HTMLImageElement;
+  texture: THREE.Texture;
+  material: THREE.MeshPhysicalMaterial;
+}
+
+export function createStickerScene(canvas: HTMLCanvasElement): StickerScene {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -146,13 +153,13 @@ export function createStickerScene(
   key.shadow.mapSize.set(1024, 1024);
   key.shadow.radius = 4;
   key.shadow.bias = -0.0015;
-  const cam = key.shadow.camera;
-  cam.left = -4;
-  cam.right = 4;
-  cam.top = 4;
-  cam.bottom = -4;
-  cam.near = 0.5;
-  cam.far = 20;
+  const shadowCam = key.shadow.camera;
+  shadowCam.left = -4;
+  shadowCam.right = 4;
+  shadowCam.top = 4;
+  shadowCam.bottom = -4;
+  shadowCam.near = 0.5;
+  shadowCam.far = 20;
   scene.add(key);
 
   // Contact shadow. ShadowMaterial renders only what's shadowed, so the plane
@@ -202,20 +209,21 @@ export function createStickerScene(
   let body: THREE.Mesh = new THREE.Mesh(new THREE.SphereGeometry(1));
   /** Decoration that is part of the object but not a sticker surface. */
   let extras: THREE.Object3D[] = [];
-  let bodyMaterial: THREE.MeshPhysicalMaterial = new THREE.MeshPhysicalMaterial();
+  let bodyMaterial = new THREE.MeshPhysicalMaterial();
+  let bodyColor = '#FBF7EE';
 
   function buildObject(kind: ObjectKind): { body: THREE.Mesh; extras: THREE.Object3D[] } {
-    const material = new THREE.MeshPhysicalMaterial(FINISHES[kind]);
+    const material = new THREE.MeshPhysicalMaterial({
+      ...FINISHES[kind],
+      color: new THREE.Color(bodyColor),
+    });
 
     switch (kind) {
       case 'mug': {
         // Lathe rather than a cylinder: the taper, the foot and the rim are
         // what the eye reads as "mug" long before the handle registers.
-        const mesh = new THREE.Mesh(
-          new THREE.LatheGeometry(mugProfile(), 96),
-          material,
-        );
-        mesh.material.side = THREE.DoubleSide;
+        const mesh = new THREE.Mesh(new THREE.LatheGeometry(mugProfile(), 96), material);
+        material.side = THREE.DoubleSide;
 
         const handle = new THREE.Mesh(
           new THREE.TorusGeometry(0.42, 0.1, 20, 48, Math.PI * 1.25),
@@ -229,13 +237,18 @@ export function createStickerScene(
       }
 
       case 'ball':
-        return { body: new THREE.Mesh(new THREE.SphereGeometry(1.2, 96, 64), material), extras: [] };
+        return {
+          body: new THREE.Mesh(new THREE.SphereGeometry(1.2, 96, 64), material),
+          extras: [],
+        };
 
       case 'box': {
         // Rounded edges catch the light along every corner. A hard-edged cube
         // reads as a primitive no matter how good the material is.
-        const mesh = new THREE.Mesh(new RoundedBoxGeometry(2.1, 2.1, 2.1, 6, 0.14), material);
-        return { body: mesh, extras: [] };
+        return {
+          body: new THREE.Mesh(new RoundedBoxGeometry(2.1, 2.1, 2.1, 6, 0.14), material),
+          extras: [],
+        };
       }
     }
   }
@@ -253,26 +266,34 @@ export function createStickerScene(
   }
 
   // --- Stickers --------------------------------------------------------------
-  const stickerTexture = new THREE.Texture(stickerImage);
-  stickerTexture.colorSpace = THREE.SRGBColorSpace;
-  stickerTexture.needsUpdate = true;
-
-  const stickerMaterial = new THREE.MeshPhysicalMaterial({
-    map: stickerTexture,
-    transparent: true,
-    roughness: 0.45,
-    metalness: 0,
-    // Printed-on-glaze look, so the sticker belongs to the surface rather than
-    // hovering above it.
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.25,
-    depthTest: true,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -4,
-  });
-
+  const registry = new Map<string, RegisteredSticker>();
   const decals: THREE.Mesh[] = [];
+
+  function registerSticker(id: string, image: HTMLImageElement) {
+    registry.get(id)?.texture.dispose();
+    registry.get(id)?.material.dispose();
+
+    const texture = new THREE.Texture(image);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.needsUpdate = true;
+
+    const material = new THREE.MeshPhysicalMaterial({
+      map: texture,
+      transparent: true,
+      roughness: 0.45,
+      metalness: 0,
+      // Printed-on-glaze look, so the sticker belongs to the surface rather
+      // than hovering above it.
+      clearcoat: 0.6,
+      clearcoatRoughness: 0.25,
+      depthTest: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+    });
+
+    registry.set(id, { image, texture, material });
+  }
 
   function removeDecal(decal: THREE.Mesh) {
     scene.remove(decal);
@@ -313,7 +334,10 @@ export function createStickerScene(
   const pointer = new THREE.Vector2();
   const orienter = new THREE.Object3D();
 
-  function placeStickerAt(x: number, y: number): boolean {
+  function placeSticker(id: string, x: number, y: number): boolean {
+    const sticker = registry.get(id);
+    if (!sticker) return false;
+
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = (x / rect.width) * 2 - 1;
     pointer.y = -(y / rect.height) * 2 + 1;
@@ -322,12 +346,12 @@ export function createStickerScene(
     const hit = raycaster.intersectObject(body, false)[0];
     if (!hit || !hit.face) return false;
 
-    // Face the decal along the surface normal at the point that was tapped.
+    // Face the decal along the surface normal at the point it was dropped.
     const normal = hit.face.normal.clone().transformDirection(body.matrixWorld);
     orienter.position.copy(hit.point);
     orienter.lookAt(hit.point.clone().add(normal));
 
-    const aspect = stickerImage.naturalHeight / stickerImage.naturalWidth || 1;
+    const aspect = sticker.image.naturalHeight / sticker.image.naturalWidth || 1;
     const size = new THREE.Vector3(
       STICKER_WIDTH,
       STICKER_WIDTH * aspect,
@@ -338,7 +362,7 @@ export function createStickerScene(
 
     const decal = new THREE.Mesh(
       new DecalGeometry(body, hit.point, orienter.rotation, size),
-      stickerMaterial,
+      sticker.material,
     );
     scene.add(decal);
     decals.push(decal);
@@ -369,8 +393,13 @@ export function createStickerScene(
 
   return {
     setObject,
+    setColor(hex: string) {
+      bodyColor = hex;
+      bodyMaterial.color.set(hex);
+    },
+    registerSticker,
     rotate,
-    placeStickerAt,
+    placeSticker,
     undo() {
       const last = decals.pop();
       if (last) removeDecal(last);
@@ -395,8 +424,11 @@ export function createStickerScene(
         if (e instanceof THREE.Mesh) e.geometry.dispose();
       });
       bodyMaterial.dispose();
-      stickerMaterial.dispose();
-      stickerTexture.dispose();
+      registry.forEach((s) => {
+        s.texture.dispose();
+        s.material.dispose();
+      });
+      registry.clear();
       ground.geometry.dispose();
       (ground.material as THREE.Material).dispose();
       envRT.texture.dispose();
