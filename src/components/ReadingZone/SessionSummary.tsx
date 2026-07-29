@@ -115,7 +115,19 @@ export function SessionSummary({
     }
   }, [latestAttempts]);
 
+  /**
+   * Shown when a word that needed help earlier is read alone now.
+   *
+   * Every word in this round is one that was tricky the first time, so
+   * marking it "did it alone" here is by definition a comeback — no need to
+   * re-check the history. The bonus part is awarded upstream; this is the
+   * child being told why it arrived, since a reward with no explanation is
+   * just confusing.
+   */
+  const [showComeback, setShowComeback] = useState(false);
+
   const handlePracticeAssess = useCallback((status: WordStatus) => {
+    setShowComeback(status === 'independent');
     const word = practiceWords[practiceIndex];
     // Persist new attempt
     onPersistPracticeAttempt(word.word, status, word.setId, word.phase);
@@ -171,6 +183,11 @@ export function SessionSummary({
           <p className="practice-progress">
             Word {practiceIndex + 1} of {practiceWords.length}
           </p>
+          {showComeback && (
+            <p className="practice-comeback">
+              ⭐ You came back and got it — bonus parts!
+            </p>
+          )}
         </div>
 
         <div className="practice-word">

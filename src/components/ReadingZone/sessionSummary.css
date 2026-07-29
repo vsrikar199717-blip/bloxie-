@@ -299,3 +299,11 @@
   flex: 1;
   min-width: 0;
 }
+
+/* Comeback banner — a word that needed help earlier, read alone now. */
+.practice-comeback {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #D96B0D;
+}

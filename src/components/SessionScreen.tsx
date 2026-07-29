@@ -593,7 +593,41 @@ export function SessionScreen({
     };
     const existing = activeProfile.wordHistory ?? [];
     onUpdateProfile(activeProfile.id, { wordHistory: [...existing, attempt] });
-  }, [activeProfile, onUpdateProfile]);
+
+    /**
+     * The comeback bonus.
+     *
+     * Ahmed's point stands: if every outcome pays the same, there is no reason
+     * to reach for the harder, unaided read. His proposed fix — pay less when
+     * a child had help — was not built, for three reasons. The parent does the
+     * marking, so tying the reward to the mark gives them a reason to report
+     * "did it alone" when it wasn't, and parent reports are the only data this
+     * app has. It also contradicts Harriet in the same round, where a
+     * six-year-old already finds needing help embarrassing. And it argues
+     * against the Zone of Proximal Development, which says the assisted read
+     * is where the learning happens.
+     *
+     * So the extra reward goes to *growth* rather than status: a word that
+     * needed help earlier and is read alone now pays a bonus. It rewards
+     * exactly the behaviour Ahmed wants — pushing for the unaided read — and
+     * no child is ever paid less for having been helped.
+     */
+    const cameBack =
+      status === 'independent' &&
+      existing.some(
+        a =>
+          a.word === word &&
+          a.timestamp >= sessionStartTime &&
+          (a.status === 'practice' || a.status === 'skipped'),
+      );
+
+    if (cameBack) {
+      const paths = awardParts('bonus');
+      paths.forEach((_, i) => {
+        setTimeout(() => playObjectDrop(), i * CONSTANTS.session.objectDropDelayMs);
+      });
+    }
+  }, [activeProfile, onUpdateProfile, sessionStartTime, awardParts, playObjectDrop]);
 
   return (
     // pb-24 on mobile keeps content clear of the floating pill tab bar
