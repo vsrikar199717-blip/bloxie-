@@ -266,3 +266,36 @@
     flex-direction: row;
   }
 }
+
+/* ===== Sentences =====
+   Amy's addition: how the same words went in context. Styled as a quiet block
+   rather than a fourth coloured group — it answers a different question from
+   the word groups above and shouldn't compete with them for attention. */
+.recap-sentences {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(43, 42, 50, 0.08);
+  border-radius: 16px;
+}
+
+.recap-sentence-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.recap-sentence-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #2B2A32;
+}
+
+.recap-sentence-text {
+  flex: 1;
+  min-width: 0;
+}

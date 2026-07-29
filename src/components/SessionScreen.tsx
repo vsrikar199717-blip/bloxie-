@@ -9,7 +9,14 @@ import { useSpeech } from '../hooks/useSpeech';
 import { useSound } from '../hooks/useSound';
 import { usePartSystem, type PartTransform, type WordPosition } from '../hooks/usePartSystem';
 import type { WordSet, WordStatus } from '../types';
-import type { ChildProfile, PhonicsPhase, ReadingAids, Theme, WordAttempt } from '../types/profile';
+import type {
+  ChildProfile,
+  PhonicsPhase,
+  ReadingAids,
+  SentenceAttempt,
+  Theme,
+  WordAttempt,
+} from '../types/profile';
 import { getDefaultReadingAids } from '../types/profile';
 import { CONSTANTS } from '../utils/constants';
 import {
@@ -397,6 +404,27 @@ export function SessionScreen({
     }
   }, [activeProfile, currentWordSet, currentWord, onUpdateProfile]);
 
+  /**
+   * Record how a sentence went, alongside the word-level history.
+   *
+   * Kept in its own list rather than folded into wordHistory: a sentence is
+   * not a word, and mixing them would quietly corrupt every count the recap
+   * makes ("4 of 4 words read alone") the moment sentences started arriving.
+   */
+  const handleMarkSentence = useCallback((sentence: string, status: WordStatus) => {
+    if (!activeProfile || !currentWordSet) return;
+    const attempt: SentenceAttempt = {
+      id: crypto.randomUUID(),
+      sentence,
+      status,
+      setId: currentWordSet.id,
+      phase: currentWordSet.phase,
+      timestamp: Date.now(),
+    };
+    const existing = activeProfile.sentenceHistory ?? [];
+    onUpdateProfile(activeProfile.id, { sentenceHistory: [...existing, attempt] });
+  }, [activeProfile, currentWordSet, onUpdateProfile]);
+
   // Mark set complete if this is the last word
   const maybeMarkSetComplete = useCallback(() => {
     const totalWords = (currentWordSet?.phonicsWords.length ?? CONSTANTS.session.phonicsWordsPerSet) + CONSTANTS.session.bonusWordsPerSet;
@@ -523,6 +551,11 @@ export function SessionScreen({
     return (activeProfile?.wordHistory ?? []).filter(a => a.timestamp >= sessionStartTime);
   }, [activeProfile?.wordHistory, sessionStartTime]);
 
+  /** Sentences marked this session — the recap reports them separately. */
+  const sessionSentences = useMemo(() => {
+    return (activeProfile?.sentenceHistory ?? []).filter(a => a.timestamp >= sessionStartTime);
+  }, [activeProfile?.sentenceHistory, sessionStartTime]);
+
   // Light gamification, derived from real attempts — never invented numbers.
   //  · Stars  = every word read this session. Nothing is ever "wrong", so every
   //             attempt earns one, including the ones still finding the way.
@@ -592,11 +625,13 @@ export function SessionScreen({
           onCompleteStory={handleCompleteStory}
           onEndPreBonusBreak={endPreBonusBreak}
           onDismissBonusTransition={dismissBonusTransition}
+          onMarkSentence={handleMarkSentence}
           onSpeak={speak}
           onSpeakStoryWithHighlight={speakStoryWithHighlight}
           onStopStory={stop}
           profileName={profileName}
           sessionAttempts={sessionAttempts}
+          sessionSentences={sessionSentences}
           wordSets={state.wordSets}
           onExitSession={handleFinish}
           onUpdateWordStatus={handleUpdateWordStatus}

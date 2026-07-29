@@ -459,6 +459,20 @@ export function LabWordPanel({
             as disabled against the warm panel. Wording and order stay as the
             help ladder: on my own · a clue · together. */}
         <div data-tour="marks" className="flex flex-col items-start gap-2">
+          {/* In-context guidance for the grown-up.
+              Ahmed's point: the parent's only job was to judge at the end. The
+              advice for helping with this exact word already existed — it was
+              just buried two taps inside Bloxie's menu, where nobody looks
+              mid-read. Surfaced here, next to the pills, because that is the
+              grown-up's corner of the screen; putting it near the word would
+              add exactly the clutter that lost a reader in testing. */}
+          {teachingTip && (
+            <p className="max-w-[300px] text-[12px] leading-snug text-[#8A8378]">
+              <span className="font-bold text-[#6B6675]">Try this: </span>
+              {teachingTip}
+            </p>
+          )}
+
           {MARK_ORDER.map((status) => (
             <button
               key={status}

@@ -30,6 +30,27 @@ export interface WordAttempt {
   timestamp: number;
 }
 
+/**
+ * How a sentence went, as judged by the grown-up.
+ *
+ * Amy's observation: Jake reads individual words fine but "finds it hard when
+ * they're in a sentence". Until now the app only ever assessed isolated words
+ * and simply displayed the story — so it was measuring the skill he already
+ * had and recording nothing about the one he was struggling with.
+ *
+ * Same three marks as words, deliberately. A child reading in context is doing
+ * the same thing with more load, not a different activity, and one vocabulary
+ * keeps the recap speaking a single language.
+ */
+export interface SentenceAttempt {
+  id: string;
+  sentence: string;
+  status: WordStatus;
+  setId: string;
+  phase: number;
+  timestamp: number;
+}
+
 export interface ChildProfile {
   id: string;
   name: string;
@@ -63,6 +84,9 @@ export interface ChildProfile {
 
   // Word-level assessment history
   wordHistory?: WordAttempt[];
+
+  /** Sentence-level assessment — how the same words went in context. */
+  sentenceHistory?: SentenceAttempt[];
 
   // WORKSTREAM A: Reading aids
   readingAids: ReadingAids;

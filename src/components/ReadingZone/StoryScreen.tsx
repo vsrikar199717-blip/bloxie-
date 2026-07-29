@@ -1,7 +1,9 @@
 import { useState, useMemo } from 'react';
 import { StoryDisplayLightbox } from './StoryDisplayLightbox';
 import { StoryWithRuler } from './StoryWithRuler';
-import type { PhonicsWord, WordSegment } from '../../types';
+import { MARK_ORDER, STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
+import { splitSentences } from '../../utils/sentences';
+import type { PhonicsWord, WordSegment, WordStatus } from '../../types';
 import type { ReadingAids } from '../../types/profile';
 import './storyScreen.css';
 
@@ -22,6 +24,9 @@ interface StoryScreenProps {
   onStopStory: () => void;
   readingAids: ReadingAids;
   visualPhonemeMarking: boolean;
+  /** Record how a sentence went. Amy's ask: assess the words in context. */
+  onMarkSentence: (sentence: string, status: WordStatus) => void;
+  profileName: string;
   /** The child's chosen reading colour, same as every other reading panel. */
   bgColor?: string;
 }
@@ -68,10 +73,32 @@ export function StoryScreen({
   onStopStory,
   readingAids,
   visualPhonemeMarking,
+  onMarkSentence,
+  profileName,
   bgColor,
 }: StoryScreenProps) {
   const [hasPlayed, setHasPlayed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  /**
+   * Sentence marking — Amy's request, and the gap it fills.
+   *
+   * The app assessed isolated words and then simply showed the story, so it
+   * was collecting data on the skill Jake already had and none on the one he
+   * was struggling with. Reading in context is where his difficulty lives.
+   *
+   * Kept to a strip under the story rather than a screen of its own: stories
+   * here run one to four sentences, and the grown-up is already sitting with
+   * the child. Marks live locally because a set's story is read once — moving
+   * on unmounts this, and the marks are already persisted upward by then.
+   */
+  const sentences = useMemo(() => splitSentences(story), [story]);
+  const [sentenceMarks, setSentenceMarks] = useState<Record<number, WordStatus>>({});
+
+  const markSentence = (index: number, status: WordStatus) => {
+    setSentenceMarks((prev) => ({ ...prev, [index]: status }));
+    onMarkSentence(sentences[index], status);
+  };
 
   // Build segment lookup map from phonics words only (not bonus/tricky)
   const segmentLookup = useMemo((): Map<string, WordSegment[]> => {
@@ -135,6 +162,49 @@ export function StoryScreen({
       <div className="flex-1 min-h-0 overflow-y-auto">
         <div className="flex items-center justify-start min-h-full py-2">
           {renderStoryDisplay()}
+        </div>
+      </div>
+
+      {/* ---- How did the sentences go? ----
+           Sits under the story, where the grown-up already is. One row per
+           sentence, and stories here run one to four — so this stays a strip
+           rather than becoming a screen. Icons only, because the wording is
+           the same ladder as the word pills and repeating it three times per
+           sentence would bury the story above it. */}
+      <div className="flex-shrink-0 pt-2">
+        <p className="text-[13px] font-bold text-[#8A8378] mb-1.5">
+          How did {profileName} get on with each sentence?
+        </p>
+        <div className="flex flex-col gap-1.5">
+          {sentences.map((sentence, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-2 rounded-xl bg-white/70 border border-[#EFE6D8] px-3 py-1.5"
+            >
+              <span className="flex-1 min-w-0 truncate text-sm text-[#2B2A32]">{sentence}</span>
+              <div className="flex items-center gap-1 flex-shrink-0">
+                {MARK_ORDER.map((status) => {
+                  const chosen = sentenceMarks[i] === status;
+                  return (
+                    <button
+                      key={status}
+                      onClick={() => markSentence(i, status)}
+                      aria-pressed={chosen}
+                      title={markLabel(status, profileName)}
+                      aria-label={`${sentence} — ${markLabel(status, profileName)}`}
+                      className={`w-9 h-9 rounded-full grid place-items-center text-base transition active:scale-90 ${
+                        chosen
+                          ? 'ring-[2.5px] ring-[#2B2A32] bg-[#F1E6A2]'
+                          : 'bg-white border border-[#EFE6D8] hover:border-[#F5851F]/50'
+                      }`}
+                    >
+                      <span aria-hidden="true">{STATUS_LABELS[status].icon}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
