@@ -426,7 +426,7 @@ export function BuildingZone({
           <span className="font-bold text-[#2B2A32]">{stars}</span>
         </div>
 
-        <span className="ml-auto text-sm font-semibold text-[#6C5CE7]">
+        <span className="ml-auto text-sm font-semibold text-[#B4651A]">
           {encouragement(stars, streak)}
         </span>
       </div>

@@ -159,7 +159,7 @@ export function StoryScreen({
 
       {/* Outer: scroll container — min-h-0 lets flex-1 shrink, overflow-y-auto enables scrolling */}
       {/* Inner: left-aligned wrapper — min-h-full so short stories stay vertically centred */}
-      <div className="flex-1 min-h-0 overflow-y-auto">
+      <div className="story-scroll flex-1 min-h-0 overflow-y-auto">
         <div className="flex items-center justify-start min-h-full py-2">
           {renderStoryDisplay()}
         </div>
@@ -175,11 +175,16 @@ export function StoryScreen({
         <p className="text-[13px] font-bold text-[#8A8378] mb-1.5">
           How did {profileName} get on with each sentence?
         </p>
+        {/* Frosted, not white. Flat white panels sat on the warm background as
+            hard rectangles competing with the story above them — the kind of
+            density that lost an ADHD reader in testing. A translucent blur lets
+            the reading colour through, so the strip reads as part of the same
+            screen rather than pasted onto it. */}
         <div className="flex flex-col gap-1.5">
           {sentences.map((sentence, i) => (
             <div
               key={i}
-              className="flex items-center gap-2 rounded-xl bg-white/70 border border-[#EFE6D8] px-3 py-1.5"
+              className="flex items-center gap-2 rounded-xl bg-white/40 backdrop-blur-md border border-white/50 shadow-[0_1px_3px_rgba(90,70,40,.06)] px-3 py-1.5"
             >
               <span className="flex-1 min-w-0 truncate text-sm text-[#2B2A32]">{sentence}</span>
               <div className="flex items-center gap-1 flex-shrink-0">
@@ -195,7 +200,7 @@ export function StoryScreen({
                       className={`w-9 h-9 rounded-full grid place-items-center text-base transition active:scale-90 ${
                         chosen
                           ? 'ring-[2.5px] ring-[#2B2A32] bg-[#F1E6A2]'
-                          : 'bg-white border border-[#EFE6D8] hover:border-[#F5851F]/50'
+                          : 'bg-white/55 backdrop-blur-sm border border-white/60 hover:border-[#F5851F]/50'
                       }`}
                     >
                       <span aria-hidden="true">{STATUS_LABELS[status].icon}</span>
@@ -223,7 +228,7 @@ export function StoryScreen({
 
           <button
             onClick={isPlaying ? handleStop : handlePlay}
-            className="flex items-center gap-2 rounded-full bg-[#6C5CE7] text-white px-5 py-2.5 text-sm md:text-base font-semibold shadow-[0_8px_20px_rgba(108,92,231,.30)] transition hover:bg-[#5c4cd6] active:scale-95"
+            className="flex items-center gap-2 rounded-full bg-[#F5851F] text-white px-5 py-2.5 text-sm md:text-base font-semibold shadow-[0_8px_20px_rgba(245,133,31,.30)] transition hover:bg-[#e0761a] active:scale-95"
           >
             {isPlaying ? (
               <>
@@ -250,9 +255,14 @@ export function StoryScreen({
           </IconButton>
         </div>
 
+        {/* Quieter than "Listen to the story" now that both are warm.
+            Listening is the action this screen exists for; ending the session is
+            the way out, and two equally loud orange pills made them compete —
+            with the destructive-ish one shouting hardest. Frosted to match the
+            sentence strip. */}
         <button
           onClick={() => { onStopStory(); onEndSession(); }}
-          className="flex items-center gap-1.5 pl-5 pr-4 py-2.5 rounded-full bg-[#F5851F] text-white font-bold text-sm shadow-[0_6px_16px_rgba(245,133,31,0.32)] transition hover:bg-[#e0761a] active:scale-95"
+          className="flex items-center gap-1.5 pl-5 pr-4 py-2.5 rounded-full bg-white/55 backdrop-blur-md border-2 border-[#F5851F]/35 text-[#B4651A] font-bold text-sm transition hover:bg-white/75 hover:border-[#F5851F]/60 active:scale-95"
         >
           End session
           <svg {...iconProps} className="w-4 h-4">

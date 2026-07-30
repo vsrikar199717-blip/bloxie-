@@ -31,7 +31,7 @@ export function StoryDisplay({ story, onComplete, onSpeak }: StoryDisplayProps) 
 
       {/* Action buttons */}
       <div className="flex flex-col gap-4">
-        <ActionButton onClick={onSpeak} color="blue">
+        <ActionButton onClick={onSpeak} color="secondary">
           🔊 Read story aloud
         </ActionButton>
         <ActionButton onClick={onComplete} color="primary">
