@@ -21,14 +21,17 @@ export const STATUS_LABELS: Record<
   { icon: string; label: string; recapLabel: string; color: string; empty: string }
 > = {
   independent: {
-    icon: '🌟',
+    // Icons carry the energy the words can't. A rocket for going it alone, a
+    // star for getting there in the end, hands up for doing it as a pair —
+    // three kinds of win rather than a scale from good to less good.
+    icon: '🚀',
     label: '{name} did it!',
     recapLabel: 'Did it alone',
     color: '#22C55E',
     empty: 'Words land here as they click.',
   },
   practice: {
-    icon: '💡',
+    icon: '⭐',
     // "had" not "needed".
     //
     // Henry (age 6) told his mum that "needed" was embarrassing. "Had help" is
@@ -41,8 +44,8 @@ export const STATUS_LABELS: Record<
     empty: 'Nothing here yet.',
   },
   support: {
-    icon: '🤝',
-    label: 'We did it together',
+    icon: '🙌',
+    label: 'We did it together!',
     recapLabel: 'Did it together',
     color: '#F97316',
     empty: 'Nothing here.',

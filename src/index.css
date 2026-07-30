@@ -231,6 +231,23 @@ body {
   50% { transform: translateX(3px); }
 }
 
+/* Bloxie crossing the panel to stand by the word when help mode opens.
+   He starts down and to the right — where his corner is — so the movement
+   reads as him walking over rather than fading in from nowhere. */
+@keyframes bloxie-arrive {
+  0% {
+    opacity: 0;
+    transform: translate(28px, 22px) scale(0.82);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
 @keyframes joint-spin {
   0%, 100% { transform: translateY(0) translateX(0); }
   25% { transform: translateY(-3px) translateX(3px); }

@@ -439,7 +439,8 @@ export function SessionScreen({
   const handleCorrect = useCallback((status: WordStatus) => {
     stop(); // Cancel any in-progress speech
     const position = getWordPosition();
-    const paths = awardParts(position);
+    // Reaching for the unaided read pays more; nothing pays zero.
+    const paths = awardParts(position, CONSTANTS.session.partsByStatus[status] ?? 1);
 
     // Play sound for each part dropped
     paths.forEach((_, i) => {
@@ -650,7 +651,7 @@ export function SessionScreen({
     <div className="h-screen flex flex-col pb-24 md:pb-0 md:flex-row md:gap-2 md:p-2">
       {/* Reading Zone */}
       <div
-        className={`min-h-0 min-w-0 md:flex-[45] md:rounded-[36px] md:overflow-hidden ${activeTab === 'reading' ? 'flex-1' : 'hidden md:block'}`}
+        className={`min-h-0 min-w-0 md:flex-[55] md:rounded-[36px] md:overflow-hidden ${activeTab === 'reading' ? 'flex-1' : 'hidden md:block'}`}
         style={{ background: bgColor }}
       >
         <ReadingZone
@@ -698,7 +699,11 @@ export function SessionScreen({
       </div>
 
       {/* Building Zone */}
-      <div className={`min-h-0 min-w-0 md:flex-[55] md:rounded-[19px] bg-[#F2F2F2] ${activeTab === 'building' ? 'flex-1' : 'hidden md:block'}`}>
+      {/* 55/45 in the reading panel's favour, matching CONSTANTS.layout — the
+          split was the other way round, which is why long words like "mushroom"
+          ran out of room first. The build scene loses least from being narrower;
+          the word can't shrink much before it stops being readable. */}
+      <div className={`min-h-0 min-w-0 md:flex-[45] md:rounded-[19px] bg-[#F2F2F2] ${activeTab === 'building' ? 'flex-1' : 'hidden md:block'}`}>
         <BuildingZone
           theme={currentTheme}
           parts={awardedParts}

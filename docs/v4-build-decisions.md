@@ -144,6 +144,37 @@ bonus arrived — an unexplained reward is noise.
 show a conflict identified between two participants' feedback and resolved on
 data-integrity and stigma grounds, citing Vygotsky.*
 
+#### Revisited — tiering adopted at 3 / 2 / 1
+
+**Superseded in part.** Tiering was reconsidered and is now built, on
+`experiment/help-mode`. What changed was not the argument but the thing the
+argument rested on.
+
+The objection above was that the reward would hang on a **free judgement**: the
+grown-up could tap any of three pills at any moment, so tying parts to the tap
+gave them a reason to over-report. That objection dies once the mark is
+*earned by the route taken* rather than chosen from a menu. The panel now asks
+before it marks — **Read it!** or **Wants a hand** — and taking the hand is what
+unlocks the two helped outcomes. A parent cannot quietly claim "did it alone"
+after asking for help; the app watched it happen.
+
+With the marks trustworthy, the tiers follow: **3 / 2 / 1**.
+
+What did *not* change is the refusal of the zero. Paying nothing for a helped
+read is a failure state wearing a different hat, and this app has none by
+design. Harriet's finding is the sharp end of it — Henry already finds needing
+help embarrassing, and paying him less would make that materially true rather
+than merely worded badly. Ahmed's actual goal is *a reason to reach*, and a gap
+supplies that without anyone ever coming away empty-handed.
+
+The comeback bonus stays on top, unchanged. It rewards growth; the tiers reward
+reaching. They are not the same incentive and the app can carry both.
+
+**Origin:** proposed by the product owner while testing this round, not by a
+participant. Worth flagging in the write-up as a decision that came from
+re-examining a rejection rather than from new evidence — and therefore one that
+still needs a child in front of it before it merges.
+
 ---
 
 ## Deferred
