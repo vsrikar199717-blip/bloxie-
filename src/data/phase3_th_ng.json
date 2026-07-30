@@ -9,36 +9,72 @@
         "word": "thin",
         "teachingTip": "th-i-n → The letters 'th' make one sound /th/. Blend: th-i-n → thin",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "i", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "thick",
         "teachingTip": "th-i-ck → The letters 'th' make one sound /th/. Blend: th-i-ck → thick",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ck", "type": "digraph" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ck",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "thin",
         "teachingTip": "th-i-n → The letters 'th' make one sound /th/. Blend: th-i-n → thin",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "i", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "thud",
         "teachingTip": "th-u-d → The letters 'th' make one sound /th/. Blend: th-u-d → thud",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "u", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -58,36 +94,72 @@
         "word": "moth",
         "teachingTip": "m-o-th → The letters 'th' make one sound /th/ at the end. Blend: m-o-th → moth",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "math",
         "teachingTip": "m-a-th → The letters 'th' make one sound /th/ at the end. Blend: m-a-th → math",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "path",
         "teachingTip": "p-a-th → The letters 'th' make one sound /th/ at the end. Blend: p-a-th → path",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "moth",
         "teachingTip": "m-o-th → The letters 'th' make one sound /th/ at the end. Blend: m-o-th → moth",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -107,36 +179,72 @@
         "word": "bath",
         "teachingTip": "b-a-th → The letters 'th' make one sound /th/ at the end. Blend: b-a-th → bath",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "path",
         "teachingTip": "p-a-th → The letters 'th' make one sound /th/ at the end. Blend: p-a-th → path",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "bath",
         "teachingTip": "b-a-th → The letters 'th' make one sound /th/ at the end. Blend: b-a-th → bath",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "math",
         "teachingTip": "m-a-th → The letters 'th' make one sound /th/ at the end. Blend: m-a-th → math",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -156,36 +264,72 @@
         "word": "this",
         "teachingTip": "th-i-s → The letters 'th' make the buzzy /th/ sound. Blend: th-i-s → this",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "i", "type": "single" },
-          { "chars": "s", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "that",
         "teachingTip": "th-a-t → The letters 'th' make the buzzy /th/ sound. Blend: th-a-t → that",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "a", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "them",
         "teachingTip": "th-e-m → The letters 'th' make the buzzy /th/ sound. Blend: th-e-m → them",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "e", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "this",
         "teachingTip": "th-i-s → The letters 'th' make the buzzy /th/ sound. Blend: th-i-s → this",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "i", "type": "single" },
-          { "chars": "s", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -205,36 +349,72 @@
         "word": "then",
         "teachingTip": "th-e-n → The letters 'th' make the buzzy /th/ sound. Blend: th-e-n → then",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "e", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "than",
         "teachingTip": "th-a-n → The letters 'th' make the buzzy /th/ sound. Blend: th-a-n → than",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "with",
         "teachingTip": "w-i-th → The letters 'th' make one sound /th/ at the end. Blend: w-i-th → with",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "then",
         "teachingTip": "th-e-n → The letters 'th' make the buzzy /th/ sound. Blend: th-e-n → then",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "e", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -254,36 +434,72 @@
         "word": "ring",
         "teachingTip": "r-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: r-i-ng → ring",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "sing",
         "teachingTip": "s-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: s-i-ng → sing",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "king",
         "teachingTip": "k-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: k-i-ng → king",
         "segments": [
-          { "chars": "k", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "k",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "ring",
         "teachingTip": "r-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: r-i-ng → ring",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -303,36 +519,72 @@
         "word": "long",
         "teachingTip": "l-o-ng → The letters 'ng' make one sound /ng/ at the end. Blend: l-o-ng → long",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "song",
         "teachingTip": "s-o-ng → The letters 'ng' make one sound /ng/ at the end. Blend: s-o-ng → song",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "long",
         "teachingTip": "l-o-ng → The letters 'ng' make one sound /ng/ at the end. Blend: l-o-ng → long",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "song",
         "teachingTip": "s-o-ng → The letters 'ng' make one sound /ng/ at the end. Blend: s-o-ng → song",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -352,36 +604,72 @@
         "word": "bang",
         "teachingTip": "b-a-ng → The letters 'ng' make one sound /ng/ at the end. Blend: b-a-ng → bang",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "gang",
         "teachingTip": "g-a-ng → The letters 'ng' make one sound /ng/ at the end. Blend: g-a-ng → gang",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "hang",
         "teachingTip": "h-a-ng → The letters 'ng' make one sound /ng/ at the end. Blend: h-a-ng → hang",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "bang",
         "teachingTip": "b-a-ng → The letters 'ng' make one sound /ng/ at the end. Blend: b-a-ng → bang",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -401,36 +689,72 @@
         "word": "lung",
         "teachingTip": "l-u-ng → The letters 'ng' make one sound /ng/ at the end. Blend: l-u-ng → lung",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "sung",
         "teachingTip": "s-u-ng → The letters 'ng' make one sound /ng/ at the end. Blend: s-u-ng → sung",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "ping",
         "teachingTip": "p-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: p-i-ng → ping",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "pong",
         "teachingTip": "p-o-ng → The letters 'ng' make one sound /ng/ at the end. Blend: p-o-ng → pong",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -448,39 +772,78 @@
     "phonicsWords": [
       {
         "word": "thing",
-        "teachingTip": "th-i-ng → Two digraphs in one word! 'th' at the start and 'ng' at the end. Blend: th-i-ng → thing",
+        "teachingTip": "th-i-ng → Two sounds here are made of two letters! 'th' at the start and 'ng' at the end. Blend: th-i-ng → thing",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "bring",
         "teachingTip": "b-r-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: b-r-i-ng → bring",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "thing",
-        "teachingTip": "th-i-ng → Two digraphs in one word! 'th' at the start and 'ng' at the end. Blend: th-i-ng → thing",
+        "teachingTip": "th-i-ng → Two sounds here are made of two letters! 'th' at the start and 'ng' at the end. Blend: th-i-ng → thing",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "wing",
         "teachingTip": "w-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: w-i-ng → wing",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -500,40 +863,88 @@
         "word": "string",
         "teachingTip": "s-t-r-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: s-t-r-i-ng → string",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "t", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "wing",
         "teachingTip": "w-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: w-i-ng → wing",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "string",
         "teachingTip": "s-t-r-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: s-t-r-i-ng → string",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "t", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "king",
         "teachingTip": "k-i-ng → The letters 'ng' make one sound /ng/ at the end. Blend: k-i-ng → king",
         "segments": [
-          { "chars": "k", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "k",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       }
     ],

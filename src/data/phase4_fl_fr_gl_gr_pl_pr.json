@@ -3,46 +3,94 @@
     "id": "p4-fl-001",
     "phase": 4,
     "pattern": "fl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /fl/. Two consonant sounds sit next to each other at the start: f then l. Help them blend through: f-l-a-g → flag. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: f then l. Help them say it straight through: f-l-a-g → flag. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "flag",
-        "teachingTip": "f-l-a-g → Blend the opening cluster: fl-a-g → flag",
+        "teachingTip": "f-l-a-g → Say the first sounds together: fl-a-g → flag",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "g", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "g",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "flat",
-        "teachingTip": "f-l-a-t → Blend the opening cluster: fl-a-t → flat",
+        "teachingTip": "f-l-a-t → Say the first sounds together: fl-a-t → flat",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "flap",
         "teachingTip": "f-l-a-p → Say each sound: /f/-/l/-/a/-/p/. Blend: flap",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "flip",
         "teachingTip": "f-l-i-p → Say each sound: /f/-/l/-/i/-/p/. Blend: flip",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -56,46 +104,94 @@
     "id": "p4-fl-002",
     "phase": 4,
     "pattern": "fl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /fl/. Two consonant sounds sit next to each other at the start: f then l. Help them blend through: f-l-o-ck → flock. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: f then l. Help them say it straight through: f-l-o-ck → flock. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "flock",
         "teachingTip": "f-l-o-ck → The 'ck' makes one sound at the end. Blend: flock",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ck", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ck",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "flog",
         "teachingTip": "f-l-o-g → Say each sound: /f/-/l/-/o/-/g/. Blend: flog",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "g", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "g",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "flung",
         "teachingTip": "f-l-u-ng → The 'ng' makes one sound at the end. Blend: flung",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "flash",
         "teachingTip": "f-l-a-sh → The 'sh' makes one sound at the end. Blend: flash",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "sh", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "sh",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -109,46 +205,94 @@
     "id": "p4-fl-003",
     "phase": 4,
     "pattern": "fl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /fl/. Two consonant sounds sit next to each other at the start: f then l. Help them blend through: f-l-e-sh → flesh. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: f then l. Help them say it straight through: f-l-e-sh → flesh. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "flesh",
         "teachingTip": "f-l-e-sh → The 'sh' makes one sound at the end. Blend: flesh",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "sh", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "sh",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "floss",
         "teachingTip": "f-l-o-ss → The 'ss' makes one sound at the end. Blend: floss",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ss", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ss",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "fling",
         "teachingTip": "f-l-i-ng → The 'ng' makes one sound at the end. Blend: fling",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "flit",
         "teachingTip": "f-l-i-t → Say each sound: /f/-/l/-/i/-/t/. Blend: flit",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -162,46 +306,94 @@
     "id": "p4-fr-001",
     "phase": 4,
     "pattern": "fr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /fr/. Two consonant sounds sit next to each other at the start: f then r. Help them blend through: f-r-o-g → frog. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: f then r. Help them say it straight through: f-r-o-g → frog. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "frog",
-        "teachingTip": "f-r-o-g → Blend the opening cluster: fr-o-g → frog",
+        "teachingTip": "f-r-o-g → Say the first sounds together: fr-o-g → frog",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "g", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "g",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "from",
-        "teachingTip": "f-r-o-m → Blend the opening cluster: fr-o-m → from",
+        "teachingTip": "f-r-o-m → Say the first sounds together: fr-o-m → from",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "fret",
         "teachingTip": "f-r-e-t → Say each sound: /f/-/r/-/e/-/t/. Blend: fret",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "frill",
         "teachingTip": "f-r-i-ll → The 'll' makes one sound at the end. Blend: frill",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ll", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ll",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -215,48 +407,102 @@
     "id": "p4-fr-002",
     "phase": 4,
     "pattern": "fr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /fr/. Two consonant sounds sit next to each other at the start: f then r. Help them blend through: f-r-e-sh → fresh. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: f then r. Help them say it straight through: f-r-e-sh → fresh. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "fresh",
         "teachingTip": "f-r-e-sh → The 'sh' makes one sound at the end. Blend: fresh",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "sh", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "sh",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "front",
         "teachingTip": "f-r-o-n-t → Five sounds! Blend: fr-o-n-t → front",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "frost",
         "teachingTip": "f-r-o-s-t → Five sounds! Blend: fr-o-s-t → frost",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "s", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "frizz",
         "teachingTip": "f-r-i-zz → The 'zz' makes one sound at the end. Blend: frizz",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "zz", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "zz",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -270,49 +516,106 @@
     "id": "p4-fr-003",
     "phase": 4,
     "pattern": "fr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /fr/. Two consonant sounds sit next to each other at the start: f then r. Help them blend through: f-r-a-n-k → frank. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: f then r. Help them say it straight through: f-r-a-n-k → frank. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "frank",
         "teachingTip": "f-r-a-n-k → Five sounds! Blend: fr-a-n-k → frank",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "k", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "frisk",
         "teachingTip": "f-r-i-s-k → Five sounds! Blend: fr-i-s-k → frisk",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "s", "type": "single" },
-          { "chars": "k", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "frown",
         "teachingTip": "f-r-o-w-n → Five sounds! Blend: fr-o-w-n → frown",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "w", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "frog",
         "teachingTip": "f-r-o-g → Say each sound: /f/-/r/-/o/-/g/. Blend: frog",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "g", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "g",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -326,46 +629,94 @@
     "id": "p4-gl-001",
     "phase": 4,
     "pattern": "gl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /gl/. Two consonant sounds sit next to each other at the start: g then l. Help them blend through: g-l-a-d → glad. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: g then l. Help them say it straight through: g-l-a-d → glad. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "glad",
-        "teachingTip": "g-l-a-d → Blend the opening cluster: gl-a-d → glad",
+        "teachingTip": "g-l-a-d → Say the first sounds together: gl-a-d → glad",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "glen",
-        "teachingTip": "g-l-e-n → Blend the opening cluster: gl-e-n → glen",
+        "teachingTip": "g-l-e-n → Say the first sounds together: gl-e-n → glen",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "glib",
         "teachingTip": "g-l-i-b → Say each sound: /g/-/l/-/i/-/b/. Blend: glib",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "b", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "b",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "glob",
         "teachingTip": "g-l-o-b → Say each sound: /g/-/l/-/o/-/b/. Blend: glob",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "b", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "b",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -379,47 +730,98 @@
     "id": "p4-gl-002",
     "phase": 4,
     "pattern": "gl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /gl/. Two consonant sounds sit next to each other at the start: g then l. Help them blend through: g-l-o-ss → gloss. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: g then l. Help them say it straight through: g-l-o-ss → gloss. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "gloss",
         "teachingTip": "g-l-o-ss → The 'ss' makes one sound at the end. Blend: gloss",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ss", "type": "digraph" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ss",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "glum",
         "teachingTip": "g-l-u-m → Say each sound: /g/-/l/-/u/-/m/. Blend: glum",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "glass",
         "teachingTip": "g-l-a-ss → The 'ss' makes one sound at the end. Blend: glass",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "ss", "type": "digraph" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "ss",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "glint",
         "teachingTip": "g-l-i-n-t → Five sounds! Blend: gl-i-n-t → glint",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -433,49 +835,106 @@
     "id": "p4-gl-003",
     "phase": 4,
     "pattern": "gl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /gl/. Two consonant sounds sit next to each other at the start: g then l. Help them blend through: g-l-i-m-p-s-e → glimpse. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: g then l. Help them say it straight through: g-l-i-m-p-s-e → glimpse. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "glimpse",
         "teachingTip": "g-l-i-m-p-s-e → A longer word! Blend: gl-i-m-p-s → glimpse",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "m", "type": "single" },
-          { "chars": "p", "type": "single" },
-          { "chars": "s", "type": "single" },
-          { "chars": "e", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "glow",
         "teachingTip": "g-l-o-w → Say each sound: /g/-/l/-/o/-/w/. Blend: glow",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "w", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "w",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "glad",
         "teachingTip": "g-l-a-d → Say each sound: /g/-/l/-/a/-/d/. Blend: glad",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "glen",
         "teachingTip": "g-l-e-n → Say each sound: /g/-/l/-/e/-/n/. Blend: glen",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -489,46 +948,94 @@
     "id": "p4-gr-001",
     "phase": 4,
     "pattern": "gr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /gr/. Two consonant sounds sit next to each other at the start: g then r. Help them blend through: g-r-a-b → grab. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: g then r. Help them say it straight through: g-r-a-b → grab. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "grab",
-        "teachingTip": "g-r-a-b → Blend the opening cluster: gr-a-b → grab",
+        "teachingTip": "g-r-a-b → Say the first sounds together: gr-a-b → grab",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "b", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "b",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "gram",
-        "teachingTip": "g-r-a-m → Blend the opening cluster: gr-a-m → gram",
+        "teachingTip": "g-r-a-m → Say the first sounds together: gr-a-m → gram",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "grin",
         "teachingTip": "g-r-i-n → Say each sound: /g/-/r/-/i/-/n/. Blend: grin",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "grip",
         "teachingTip": "g-r-i-p → Say each sound: /g/-/r/-/i/-/p/. Blend: grip",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -542,46 +1049,94 @@
     "id": "p4-gr-002",
     "phase": 4,
     "pattern": "gr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /gr/. Two consonant sounds sit next to each other at the start: g then r. Help them blend through: g-r-i-t → grit. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: g then r. Help them say it straight through: g-r-i-t → grit. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "grit",
-        "teachingTip": "g-r-i-t → Blend the opening cluster: gr-i-t → grit",
+        "teachingTip": "g-r-i-t → Say the first sounds together: gr-i-t → grit",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "grog",
         "teachingTip": "g-r-o-g → Say each sound: /g/-/r/-/o/-/g/. Blend: grog",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "g", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "g",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "grub",
         "teachingTip": "g-r-u-b → Say each sound: /g/-/r/-/u/-/b/. Blend: grub",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "b", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "b",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "grill",
         "teachingTip": "g-r-i-ll → The 'll' makes one sound at the end. Blend: grill",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ll", "type": "digraph" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ll",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -595,49 +1150,106 @@
     "id": "p4-gr-003",
     "phase": 4,
     "pattern": "gr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /gr/. Two consonant sounds sit next to each other at the start: g then r. Help them blend through: g-r-a-n-d → grand. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: g then r. Help them say it straight through: g-r-a-n-d → grand. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "grand",
         "teachingTip": "g-r-a-n-d → Five sounds! Blend: gr-a-n-d → grand",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "grant",
         "teachingTip": "g-r-a-n-t → Five sounds! Blend: gr-a-n-t → grant",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "grasp",
         "teachingTip": "g-r-a-s-p → Five sounds! Blend: gr-a-s-p → grasp",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "s", "type": "single" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "green",
         "teachingTip": "g-r-ee-n → The 'ee' makes one long sound. Blend: gr-ee-n → green",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -651,46 +1263,94 @@
     "id": "p4-pl-001",
     "phase": 4,
     "pattern": "pl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /pl/. Two consonant sounds sit next to each other at the start: p then l. Help them blend through: p-l-a-n → plan. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: p then l. Help them say it straight through: p-l-a-n → plan. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "plan",
-        "teachingTip": "p-l-a-n → Blend the opening cluster: pl-a-n → plan",
+        "teachingTip": "p-l-a-n → Say the first sounds together: pl-a-n → plan",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "plod",
-        "teachingTip": "p-l-o-d → Blend the opening cluster: pl-o-d → plod",
+        "teachingTip": "p-l-o-d → Say the first sounds together: pl-o-d → plod",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "plop",
         "teachingTip": "p-l-o-p → Say each sound: /p/-/l/-/o/-/p/. Blend: plop",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "plot",
         "teachingTip": "p-l-o-t → Say each sound: /p/-/l/-/o/-/t/. Blend: plot",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -704,47 +1364,98 @@
     "id": "p4-pl-002",
     "phase": 4,
     "pattern": "pl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /pl/. Two consonant sounds sit next to each other at the start: p then l. Help them blend through: p-l-u-g → plug. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: p then l. Help them say it straight through: p-l-u-g → plug. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "plug",
-        "teachingTip": "p-l-u-g → Blend the opening cluster: pl-u-g → plug",
+        "teachingTip": "p-l-u-g → Say the first sounds together: pl-u-g → plug",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "g", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "g",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "plum",
         "teachingTip": "p-l-u-m → Say each sound: /p/-/l/-/u/-/m/. Blend: plum",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "pluck",
         "teachingTip": "p-l-u-ck → The 'ck' makes one sound at the end. Blend: pluck",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "ck", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "ck",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "plank",
         "teachingTip": "p-l-a-n-k → Five sounds! Blend: pl-a-n-k → plank",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "k", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -758,47 +1469,98 @@
     "id": "p4-pl-003",
     "phase": 4,
     "pattern": "pl",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /pl/. Two consonant sounds sit next to each other at the start: p then l. Help them blend through: p-l-u-m-p → plump. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: p then l. Help them say it straight through: p-l-u-m-p → plump. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "plump",
         "teachingTip": "p-l-u-m-p → Five sounds! Blend: pl-u-m-p → plump",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "m", "type": "single" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "plus",
         "teachingTip": "p-l-u-s → Say each sound: /p/-/l/-/u/-/s/. Blend: plus",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "s", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "plan",
         "teachingTip": "p-l-a-n → Say each sound: /p/-/l/-/a/-/n/. Blend: plan",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "plod",
         "teachingTip": "p-l-o-d → Say each sound: /p/-/l/-/o/-/d/. Blend: plod",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -812,46 +1574,94 @@
     "id": "p4-pr-001",
     "phase": 4,
     "pattern": "pr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /pr/. Two consonant sounds sit next to each other at the start: p then r. Help them blend through: p-r-a-m → pram. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: p then r. Help them say it straight through: p-r-a-m → pram. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "pram",
-        "teachingTip": "p-r-a-m → Blend the opening cluster: pr-a-m → pram",
+        "teachingTip": "p-r-a-m → Say the first sounds together: pr-a-m → pram",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "prick",
         "teachingTip": "p-r-i-ck → The 'ck' makes one sound at the end. Blend: prick",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ck", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ck",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "prod",
         "teachingTip": "p-r-o-d → Say each sound: /p/-/r/-/o/-/d/. Blend: prod",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "prop",
         "teachingTip": "p-r-o-p → Say each sound: /p/-/r/-/o/-/p/. Blend: prop",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -865,48 +1675,102 @@
     "id": "p4-pr-002",
     "phase": 4,
     "pattern": "pr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /pr/. Two consonant sounds sit next to each other at the start: p then r. Help them blend through: p-r-e-ss → press. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: p then r. Help them say it straight through: p-r-e-ss → press. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "press",
         "teachingTip": "p-r-e-ss → The 'ss' makes one sound at the end. Blend: press",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "ss", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "ss",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "print",
         "teachingTip": "p-r-i-n-t → Five sounds! Blend: pr-i-n-t → print",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "prank",
         "teachingTip": "p-r-a-n-k → Five sounds! Blend: pr-a-n-k → prank",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "k", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "prong",
         "teachingTip": "p-r-o-ng → The 'ng' makes one sound at the end. Blend: prong",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ng", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ng",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -920,47 +1784,98 @@
     "id": "p4-pr-003",
     "phase": 4,
     "pattern": "pr",
-    "teachingHint": "Your child is practising words starting with the consonant cluster /pr/. Two consonant sounds sit next to each other at the start: p then r. Help them blend through: p-r-i-s-m → prism. The underlined words are for your child to read — you can help with the rest!",
+    "teachingHint": "Your child is practising words starting with two sounds run together: p then r. Help them say it straight through: p-r-i-s-m → prism. The underlined words are for your child to read — you can help with the rest!",
     "phonicsWords": [
       {
         "word": "prism",
         "teachingTip": "p-r-i-s-m → Five sounds! Blend: pr-i-s-m → prism",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "s", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "prig",
         "teachingTip": "p-r-i-g → Say each sound: /p/-/r/-/i/-/g/. Blend: prig",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "g", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "g",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "pram",
         "teachingTip": "p-r-a-m → Say each sound: /p/-/r/-/a/-/m/. Blend: pram",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "prod",
         "teachingTip": "p-r-o-d → Say each sound: /p/-/r/-/o/-/d/. Blend: prod",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],

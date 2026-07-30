@@ -7,33 +7,54 @@
     "phonicsWords": [
       {
         "word": "fair",
-        "teachingTip": "f-air → Spot the 'air' trigraph. Blend: f-air → fair",
+        "teachingTip": "f-air → 'air' makes one sound. Blend: f-air → fair",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "pair",
-        "teachingTip": "p-air → Spot the 'air' trigraph. Blend: p-air → pair",
+        "teachingTip": "p-air → 'air' makes one sound. Blend: p-air → pair",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "hair",
-        "teachingTip": "h-air → Spot the 'air' trigraph. Blend: h-air → hair",
+        "teachingTip": "h-air → 'air' makes one sound. Blend: h-air → hair",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "air",
-        "teachingTip": "This word is just the 'air' trigraph — one sound!",
+        "teachingTip": "The whole word is just one sound!",
         "segments": [
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -51,34 +72,58 @@
     "phonicsWords": [
       {
         "word": "chair",
-        "teachingTip": "ch-air → Spot the 'ch' digraph and 'air' trigraph. Blend: ch-air → chair",
+        "teachingTip": "ch-air → 'ch' and 'air' each make one sound. Blend: ch-air → chair",
         "segments": [
-          { "chars": "ch", "type": "digraph" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "ch",
+            "type": "digraph"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "lair",
-        "teachingTip": "l-air → Spot the 'air' trigraph. Blend: l-air → lair",
+        "teachingTip": "l-air → 'air' makes one sound. Blend: l-air → lair",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "fair",
-        "teachingTip": "f-air → Spot the 'air' trigraph. Blend: f-air → fair",
+        "teachingTip": "f-air → 'air' makes one sound. Blend: f-air → fair",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "hair",
-        "teachingTip": "h-air → Spot the 'air' trigraph. Blend: h-air → hair",
+        "teachingTip": "h-air → 'air' makes one sound. Blend: h-air → hair",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -96,33 +141,54 @@
     "phonicsWords": [
       {
         "word": "pair",
-        "teachingTip": "p-air → Spot the 'air' trigraph. Blend: p-air → pair",
+        "teachingTip": "p-air → 'air' makes one sound. Blend: p-air → pair",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "air",
-        "teachingTip": "This word is just the 'air' trigraph — one sound!",
+        "teachingTip": "The whole word is just one sound!",
         "segments": [
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "chair",
-        "teachingTip": "ch-air → Spot the 'ch' digraph and 'air' trigraph. Blend: ch-air → chair",
+        "teachingTip": "ch-air → 'ch' and 'air' each make one sound. Blend: ch-air → chair",
         "segments": [
-          { "chars": "ch", "type": "digraph" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "ch",
+            "type": "digraph"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "lair",
-        "teachingTip": "l-air → Spot the 'air' trigraph. Blend: l-air → lair",
+        "teachingTip": "l-air → 'air' makes one sound. Blend: l-air → lair",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -140,34 +206,58 @@
     "phonicsWords": [
       {
         "word": "hair",
-        "teachingTip": "h-air → Spot the 'air' trigraph. Blend: h-air → hair",
+        "teachingTip": "h-air → 'air' makes one sound. Blend: h-air → hair",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "fair",
-        "teachingTip": "f-air → Spot the 'air' trigraph. Blend: f-air → fair",
+        "teachingTip": "f-air → 'air' makes one sound. Blend: f-air → fair",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "pair",
-        "teachingTip": "p-air → Spot the 'air' trigraph. Blend: p-air → pair",
+        "teachingTip": "p-air → 'air' makes one sound. Blend: p-air → pair",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "chair",
-        "teachingTip": "ch-air → Spot the 'ch' digraph and 'air' trigraph. Blend: ch-air → chair",
+        "teachingTip": "ch-air → 'ch' and 'air' each make one sound. Blend: ch-air → chair",
         "segments": [
-          { "chars": "ch", "type": "digraph" },
-          { "chars": "air", "type": "trigraph" }
+          {
+            "chars": "ch",
+            "type": "digraph"
+          },
+          {
+            "chars": "air",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -185,34 +275,58 @@
     "phonicsWords": [
       {
         "word": "sure",
-        "teachingTip": "s-ure → Spot the 'ure' trigraph. Blend: s-ure → sure",
+        "teachingTip": "s-ure → 'ure' makes one sound. Blend: s-ure → sure",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "pure",
-        "teachingTip": "p-ure → Spot the 'ure' trigraph. Blend: p-ure → pure",
+        "teachingTip": "p-ure → 'ure' makes one sound. Blend: p-ure → pure",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "cure",
-        "teachingTip": "c-ure → Spot the 'ure' trigraph. Blend: c-ure → cure",
+        "teachingTip": "c-ure → 'ure' makes one sound. Blend: c-ure → cure",
         "segments": [
-          { "chars": "c", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "lure",
-        "teachingTip": "l-ure → Spot the 'ure' trigraph. Blend: l-ure → lure",
+        "teachingTip": "l-ure → 'ure' makes one sound. Blend: l-ure → lure",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -230,34 +344,58 @@
     "phonicsWords": [
       {
         "word": "lure",
-        "teachingTip": "l-ure → Spot the 'ure' trigraph. Blend: l-ure → lure",
+        "teachingTip": "l-ure → 'ure' makes one sound. Blend: l-ure → lure",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "sure",
-        "teachingTip": "s-ure → Spot the 'ure' trigraph. Blend: s-ure → sure",
+        "teachingTip": "s-ure → 'ure' makes one sound. Blend: s-ure → sure",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "pure",
-        "teachingTip": "p-ure → Spot the 'ure' trigraph. Blend: p-ure → pure",
+        "teachingTip": "p-ure → 'ure' makes one sound. Blend: p-ure → pure",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "cure",
-        "teachingTip": "c-ure → Spot the 'ure' trigraph. Blend: c-ure → cure",
+        "teachingTip": "c-ure → 'ure' makes one sound. Blend: c-ure → cure",
         "segments": [
-          { "chars": "c", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -275,34 +413,58 @@
     "phonicsWords": [
       {
         "word": "cure",
-        "teachingTip": "c-ure → Spot the 'ure' trigraph. Blend: c-ure → cure",
+        "teachingTip": "c-ure → 'ure' makes one sound. Blend: c-ure → cure",
         "segments": [
-          { "chars": "c", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "lure",
-        "teachingTip": "l-ure → Spot the 'ure' trigraph. Blend: l-ure → lure",
+        "teachingTip": "l-ure → 'ure' makes one sound. Blend: l-ure → lure",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "sure",
-        "teachingTip": "s-ure → Spot the 'ure' trigraph. Blend: s-ure → sure",
+        "teachingTip": "s-ure → 'ure' makes one sound. Blend: s-ure → sure",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "pure",
-        "teachingTip": "p-ure → Spot the 'ure' trigraph. Blend: p-ure → pure",
+        "teachingTip": "p-ure → 'ure' makes one sound. Blend: p-ure → pure",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ure", "type": "trigraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ure",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -320,40 +482,82 @@
     "phonicsWords": [
       {
         "word": "dinner",
-        "teachingTip": "d-i-nn-er → Spot the 'nn' digraph and 'er' digraph. Blend: d-i-nn-er → dinner",
+        "teachingTip": "d-i-nn-er → 'nn' and 'er' each make one sound. Blend: d-i-nn-er → dinner",
         "segments": [
-          { "chars": "d", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "nn", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "d",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "nn",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "summer",
-        "teachingTip": "s-u-mm-er → Spot the 'mm' digraph and 'er' digraph. Blend: s-u-mm-er → summer",
+        "teachingTip": "s-u-mm-er → 'mm' and 'er' each make one sound. Blend: s-u-mm-er → summer",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "mm", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "mm",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "letter",
-        "teachingTip": "l-e-tt-er → Spot the 'tt' digraph and 'er' digraph. Blend: l-e-tt-er → letter",
+        "teachingTip": "l-e-tt-er → 'tt' and 'er' each make one sound. Blend: l-e-tt-er → letter",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "tt", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "tt",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "her",
-        "teachingTip": "h-er → Spot the 'er' digraph. Blend: h-er → her",
+        "teachingTip": "h-er → 'er' makes one sound. Blend: h-er → her",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -371,42 +575,90 @@
     "phonicsWords": [
       {
         "word": "better",
-        "teachingTip": "b-e-tt-er → Spot the 'tt' digraph and 'er' digraph. Blend: b-e-tt-er → better",
+        "teachingTip": "b-e-tt-er → 'tt' and 'er' each make one sound. Blend: b-e-tt-er → better",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "tt", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "tt",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "hammer",
-        "teachingTip": "h-a-mm-er → Spot the 'mm' digraph and 'er' digraph. Blend: h-a-mm-er → hammer",
+        "teachingTip": "h-a-mm-er → 'mm' and 'er' each make one sound. Blend: h-a-mm-er → hammer",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "mm", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "mm",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "matter",
-        "teachingTip": "m-a-tt-er → Spot the 'tt' digraph and 'er' digraph. Blend: m-a-tt-er → matter",
+        "teachingTip": "m-a-tt-er → 'tt' and 'er' each make one sound. Blend: m-a-tt-er → matter",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "tt", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "tt",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "bigger",
-        "teachingTip": "b-i-gg-er → Spot the 'gg' digraph and 'er' digraph. Blend: b-i-gg-er → bigger",
+        "teachingTip": "b-i-gg-er → 'gg' and 'er' each make one sound. Blend: b-i-gg-er → bigger",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "gg", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "gg",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -424,40 +676,82 @@
     "phonicsWords": [
       {
         "word": "runner",
-        "teachingTip": "r-u-nn-er → Spot the 'nn' digraph and 'er' digraph. Blend: r-u-nn-er → runner",
+        "teachingTip": "r-u-nn-er → 'nn' and 'er' each make one sound. Blend: r-u-nn-er → runner",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "nn", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "nn",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "dinner",
-        "teachingTip": "d-i-nn-er → Spot the 'nn' digraph and 'er' digraph. Blend: d-i-nn-er → dinner",
+        "teachingTip": "d-i-nn-er → 'nn' and 'er' each make one sound. Blend: d-i-nn-er → dinner",
         "segments": [
-          { "chars": "d", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "nn", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "d",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "nn",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "summer",
-        "teachingTip": "s-u-mm-er → Spot the 'mm' digraph and 'er' digraph. Blend: s-u-mm-er → summer",
+        "teachingTip": "s-u-mm-er → 'mm' and 'er' each make one sound. Blend: s-u-mm-er → summer",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "mm", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "mm",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "her",
-        "teachingTip": "h-er → Spot the 'er' digraph. Blend: h-er → her",
+        "teachingTip": "h-er → 'er' makes one sound. Blend: h-er → her",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -475,42 +769,90 @@
     "phonicsWords": [
       {
         "word": "letter",
-        "teachingTip": "l-e-tt-er → Spot the 'tt' digraph and 'er' digraph. Blend: l-e-tt-er → letter",
+        "teachingTip": "l-e-tt-er → 'tt' and 'er' each make one sound. Blend: l-e-tt-er → letter",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "tt", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "tt",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "better",
-        "teachingTip": "b-e-tt-er → Spot the 'tt' digraph and 'er' digraph. Blend: b-e-tt-er → better",
+        "teachingTip": "b-e-tt-er → 'tt' and 'er' each make one sound. Blend: b-e-tt-er → better",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "tt", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "tt",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "bigger",
-        "teachingTip": "b-i-gg-er → Spot the 'gg' digraph and 'er' digraph. Blend: b-i-gg-er → bigger",
+        "teachingTip": "b-i-gg-er → 'gg' and 'er' each make one sound. Blend: b-i-gg-er → bigger",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "gg", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "gg",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "hammer",
-        "teachingTip": "h-a-mm-er → Spot the 'mm' digraph and 'er' digraph. Blend: h-a-mm-er → hammer",
+        "teachingTip": "h-a-mm-er → 'mm' and 'er' each make one sound. Blend: h-a-mm-er → hammer",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "mm", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "mm",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -528,40 +870,82 @@
     "phonicsWords": [
       {
         "word": "matter",
-        "teachingTip": "m-a-tt-er → Spot the 'tt' digraph and 'er' digraph. Blend: m-a-tt-er → matter",
+        "teachingTip": "m-a-tt-er → 'tt' and 'er' each make one sound. Blend: m-a-tt-er → matter",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "tt", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "tt",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "runner",
-        "teachingTip": "r-u-nn-er → Spot the 'nn' digraph and 'er' digraph. Blend: r-u-nn-er → runner",
+        "teachingTip": "r-u-nn-er → 'nn' and 'er' each make one sound. Blend: r-u-nn-er → runner",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "nn", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "nn",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "her",
-        "teachingTip": "h-er → Spot the 'er' digraph. Blend: h-er → her",
+        "teachingTip": "h-er → 'er' makes one sound. Blend: h-er → her",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "dinner",
-        "teachingTip": "d-i-nn-er → Spot the 'nn' digraph and 'er' digraph. Blend: d-i-nn-er → dinner",
+        "teachingTip": "d-i-nn-er → 'nn' and 'er' each make one sound. Blend: d-i-nn-er → dinner",
         "segments": [
-          { "chars": "d", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "nn", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "d",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "nn",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       }
     ],

@@ -7,37 +7,70 @@
     "phonicsWords": [
       {
         "word": "rain",
-        "teachingTip": "r-ai-n → Spot the 'ai' digraph. Blend: r-ai-n → rain",
+        "teachingTip": "r-ai-n → 'ai' makes one sound. Blend: r-ai-n → rain",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "tail",
-        "teachingTip": "t-ai-l → Spot the 'ai' digraph. Blend: t-ai-l → tail",
+        "teachingTip": "t-ai-l → 'ai' makes one sound. Blend: t-ai-l → tail",
         "segments": [
-          { "chars": "t", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "aim",
-        "teachingTip": "ai-m → Spot the 'ai' digraph. Blend: ai-m → aim",
+        "teachingTip": "ai-m → 'ai' makes one sound. Blend: ai-m → aim",
         "segments": [
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "mail",
-        "teachingTip": "m-ai-l → Spot the 'ai' digraph. Blend: m-ai-l → mail",
+        "teachingTip": "m-ai-l → 'ai' makes one sound. Blend: m-ai-l → mail",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -55,38 +88,74 @@
     "phonicsWords": [
       {
         "word": "paid",
-        "teachingTip": "p-ai-d → Spot the 'ai' digraph. Blend: p-ai-d → paid",
+        "teachingTip": "p-ai-d → 'ai' makes one sound. Blend: p-ai-d → paid",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "sail",
-        "teachingTip": "s-ai-l → Spot the 'ai' digraph. Blend: s-ai-l → sail",
+        "teachingTip": "s-ai-l → 'ai' makes one sound. Blend: s-ai-l → sail",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "main",
-        "teachingTip": "m-ai-n → Spot the 'ai' digraph. Blend: m-ai-n → main",
+        "teachingTip": "m-ai-n → 'ai' makes one sound. Blend: m-ai-n → main",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "pain",
-        "teachingTip": "p-ai-n → Spot the 'ai' digraph. Blend: p-ai-n → pain",
+        "teachingTip": "p-ai-n → 'ai' makes one sound. Blend: p-ai-n → pain",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -104,38 +173,74 @@
     "phonicsWords": [
       {
         "word": "gain",
-        "teachingTip": "g-ai-n → Spot the 'ai' digraph. Blend: g-ai-n → gain",
+        "teachingTip": "g-ai-n → 'ai' makes one sound. Blend: g-ai-n → gain",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "wait",
-        "teachingTip": "w-ai-t → Spot the 'ai' digraph. Blend: w-ai-t → wait",
+        "teachingTip": "w-ai-t → 'ai' makes one sound. Blend: w-ai-t → wait",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "fail",
-        "teachingTip": "f-ai-l → Spot the 'ai' digraph. Blend: f-ai-l → fail",
+        "teachingTip": "f-ai-l → 'ai' makes one sound. Blend: f-ai-l → fail",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "nail",
-        "teachingTip": "n-ai-l → Spot the 'ai' digraph. Blend: n-ai-l → nail",
+        "teachingTip": "n-ai-l → 'ai' makes one sound. Blend: n-ai-l → nail",
         "segments": [
-          { "chars": "n", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -153,38 +258,74 @@
     "phonicsWords": [
       {
         "word": "rail",
-        "teachingTip": "r-ai-l → Spot the 'ai' digraph. Blend: r-ai-l → rail",
+        "teachingTip": "r-ai-l → 'ai' makes one sound. Blend: r-ai-l → rail",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "jail",
-        "teachingTip": "j-ai-l → Spot the 'ai' digraph. Blend: j-ai-l → jail",
+        "teachingTip": "j-ai-l → 'ai' makes one sound. Blend: j-ai-l → jail",
         "segments": [
-          { "chars": "j", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "j",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "hail",
-        "teachingTip": "h-ai-l → Spot the 'ai' digraph. Blend: h-ai-l → hail",
+        "teachingTip": "h-ai-l → 'ai' makes one sound. Blend: h-ai-l → hail",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "rain",
-        "teachingTip": "r-ai-n → Spot the 'ai' digraph. Blend: r-ai-n → rain",
+        "teachingTip": "r-ai-n → 'ai' makes one sound. Blend: r-ai-n → rain",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -202,38 +343,74 @@
     "phonicsWords": [
       {
         "word": "tail",
-        "teachingTip": "t-ai-l → Spot the 'ai' digraph. Blend: t-ai-l → tail",
+        "teachingTip": "t-ai-l → 'ai' makes one sound. Blend: t-ai-l → tail",
         "segments": [
-          { "chars": "t", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "paid",
-        "teachingTip": "p-ai-d → Spot the 'ai' digraph. Blend: p-ai-d → paid",
+        "teachingTip": "p-ai-d → 'ai' makes one sound. Blend: p-ai-d → paid",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "sail",
-        "teachingTip": "s-ai-l → Spot the 'ai' digraph. Blend: s-ai-l → sail",
+        "teachingTip": "s-ai-l → 'ai' makes one sound. Blend: s-ai-l → sail",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "gain",
-        "teachingTip": "g-ai-n → Spot the 'ai' digraph. Blend: g-ai-n → gain",
+        "teachingTip": "g-ai-n → 'ai' makes one sound. Blend: g-ai-n → gain",
         "segments": [
-          { "chars": "g", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "g",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -251,37 +428,70 @@
     "phonicsWords": [
       {
         "word": "aim",
-        "teachingTip": "ai-m → Spot the 'ai' digraph. Blend: ai-m → aim",
+        "teachingTip": "ai-m → 'ai' makes one sound. Blend: ai-m → aim",
         "segments": [
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "mail",
-        "teachingTip": "m-ai-l → Spot the 'ai' digraph. Blend: m-ai-l → mail",
+        "teachingTip": "m-ai-l → 'ai' makes one sound. Blend: m-ai-l → mail",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "wait",
-        "teachingTip": "w-ai-t → Spot the 'ai' digraph. Blend: w-ai-t → wait",
+        "teachingTip": "w-ai-t → 'ai' makes one sound. Blend: w-ai-t → wait",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "nail",
-        "teachingTip": "n-ai-l → Spot the 'ai' digraph. Blend: n-ai-l → nail",
+        "teachingTip": "n-ai-l → 'ai' makes one sound. Blend: n-ai-l → nail",
         "segments": [
-          { "chars": "n", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -299,38 +509,74 @@
     "phonicsWords": [
       {
         "word": "main",
-        "teachingTip": "m-ai-n → Spot the 'ai' digraph. Blend: m-ai-n → main",
+        "teachingTip": "m-ai-n → 'ai' makes one sound. Blend: m-ai-n → main",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "pain",
-        "teachingTip": "p-ai-n → Spot the 'ai' digraph. Blend: p-ai-n → pain",
+        "teachingTip": "p-ai-n → 'ai' makes one sound. Blend: p-ai-n → pain",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "fail",
-        "teachingTip": "f-ai-l → Spot the 'ai' digraph. Blend: f-ai-l → fail",
+        "teachingTip": "f-ai-l → 'ai' makes one sound. Blend: f-ai-l → fail",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "hail",
-        "teachingTip": "h-ai-l → Spot the 'ai' digraph. Blend: h-ai-l → hail",
+        "teachingTip": "h-ai-l → 'ai' makes one sound. Blend: h-ai-l → hail",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -348,37 +594,70 @@
     "phonicsWords": [
       {
         "word": "rail",
-        "teachingTip": "r-ai-l → Spot the 'ai' digraph. Blend: r-ai-l → rail",
+        "teachingTip": "r-ai-l → 'ai' makes one sound. Blend: r-ai-l → rail",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "jail",
-        "teachingTip": "j-ai-l → Spot the 'ai' digraph. Blend: j-ai-l → jail",
+        "teachingTip": "j-ai-l → 'ai' makes one sound. Blend: j-ai-l → jail",
         "segments": [
-          { "chars": "j", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "j",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "aim",
-        "teachingTip": "ai-m → Spot the 'ai' digraph. Blend: ai-m → aim",
+        "teachingTip": "ai-m → 'ai' makes one sound. Blend: ai-m → aim",
         "segments": [
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "rain",
-        "teachingTip": "r-ai-n → Spot the 'ai' digraph. Blend: r-ai-n → rain",
+        "teachingTip": "r-ai-n → 'ai' makes one sound. Blend: r-ai-n → rain",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -396,36 +675,66 @@
     "phonicsWords": [
       {
         "word": "bee",
-        "teachingTip": "b-ee → Spot the 'ee' digraph. Blend: b-ee → bee",
+        "teachingTip": "b-ee → 'ee' makes one sound. Blend: b-ee → bee",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "ee", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "see",
-        "teachingTip": "s-ee → Spot the 'ee' digraph. Blend: s-ee → see",
+        "teachingTip": "s-ee → 'ee' makes one sound. Blend: s-ee → see",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "feet",
-        "teachingTip": "f-ee-t → Spot the 'ee' digraph. Blend: f-ee-t → feet",
+        "teachingTip": "f-ee-t → 'ee' makes one sound. Blend: f-ee-t → feet",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "seem",
-        "teachingTip": "s-ee-m → Spot the 'ee' digraph. Blend: s-ee-m → seem",
+        "teachingTip": "s-ee-m → 'ee' makes one sound. Blend: s-ee-m → seem",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -443,38 +752,74 @@
     "phonicsWords": [
       {
         "word": "meet",
-        "teachingTip": "m-ee-t → Spot the 'ee' digraph. Blend: m-ee-t → meet",
+        "teachingTip": "m-ee-t → 'ee' makes one sound. Blend: m-ee-t → meet",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "jeep",
-        "teachingTip": "j-ee-p → Spot the 'ee' digraph. Blend: j-ee-p → jeep",
+        "teachingTip": "j-ee-p → 'ee' makes one sound. Blend: j-ee-p → jeep",
         "segments": [
-          { "chars": "j", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "j",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "keep",
-        "teachingTip": "k-ee-p → Spot the 'ee' digraph. Blend: k-ee-p → keep",
+        "teachingTip": "k-ee-p → 'ee' makes one sound. Blend: k-ee-p → keep",
         "segments": [
-          { "chars": "k", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "k",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "been",
-        "teachingTip": "b-ee-n → Spot the 'ee' digraph. Blend: b-ee-n → been",
+        "teachingTip": "b-ee-n → 'ee' makes one sound. Blend: b-ee-n → been",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -492,38 +837,74 @@
     "phonicsWords": [
       {
         "word": "keen",
-        "teachingTip": "k-ee-n → Spot the 'ee' digraph. Blend: k-ee-n → keen",
+        "teachingTip": "k-ee-n → 'ee' makes one sound. Blend: k-ee-n → keen",
         "segments": [
-          { "chars": "k", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "k",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "deep",
-        "teachingTip": "d-ee-p → Spot the 'ee' digraph. Blend: d-ee-p → deep",
+        "teachingTip": "d-ee-p → 'ee' makes one sound. Blend: d-ee-p → deep",
         "segments": [
-          { "chars": "d", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "d",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "weed",
-        "teachingTip": "w-ee-d → Spot the 'ee' digraph. Blend: w-ee-d → weed",
+        "teachingTip": "w-ee-d → 'ee' makes one sound. Blend: w-ee-d → weed",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "feed",
-        "teachingTip": "f-ee-d → Spot the 'ee' digraph. Blend: f-ee-d → feed",
+        "teachingTip": "f-ee-d → 'ee' makes one sound. Blend: f-ee-d → feed",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -541,36 +922,66 @@
     "phonicsWords": [
       {
         "word": "need",
-        "teachingTip": "n-ee-d → Spot the 'ee' digraph. Blend: n-ee-d → need",
+        "teachingTip": "n-ee-d → 'ee' makes one sound. Blend: n-ee-d → need",
         "segments": [
-          { "chars": "n", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "seed",
-        "teachingTip": "s-ee-d → Spot the 'ee' digraph. Blend: s-ee-d → seed",
+        "teachingTip": "s-ee-d → 'ee' makes one sound. Blend: s-ee-d → seed",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "bee",
-        "teachingTip": "b-ee → Spot the 'ee' digraph. Blend: b-ee → bee",
+        "teachingTip": "b-ee → 'ee' makes one sound. Blend: b-ee → bee",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "ee", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "see",
-        "teachingTip": "s-ee → Spot the 'ee' digraph. Blend: s-ee → see",
+        "teachingTip": "s-ee → 'ee' makes one sound. Blend: s-ee → see",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -588,38 +999,74 @@
     "phonicsWords": [
       {
         "word": "feet",
-        "teachingTip": "f-ee-t → Spot the 'ee' digraph. Blend: f-ee-t → feet",
+        "teachingTip": "f-ee-t → 'ee' makes one sound. Blend: f-ee-t → feet",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "meet",
-        "teachingTip": "m-ee-t → Spot the 'ee' digraph. Blend: m-ee-t → meet",
+        "teachingTip": "m-ee-t → 'ee' makes one sound. Blend: m-ee-t → meet",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "keen",
-        "teachingTip": "k-ee-n → Spot the 'ee' digraph. Blend: k-ee-n → keen",
+        "teachingTip": "k-ee-n → 'ee' makes one sound. Blend: k-ee-n → keen",
         "segments": [
-          { "chars": "k", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "k",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "deep",
-        "teachingTip": "d-ee-p → Spot the 'ee' digraph. Blend: d-ee-p → deep",
+        "teachingTip": "d-ee-p → 'ee' makes one sound. Blend: d-ee-p → deep",
         "segments": [
-          { "chars": "d", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "d",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -637,38 +1084,74 @@
     "phonicsWords": [
       {
         "word": "seem",
-        "teachingTip": "s-ee-m → Spot the 'ee' digraph. Blend: s-ee-m → seem",
+        "teachingTip": "s-ee-m → 'ee' makes one sound. Blend: s-ee-m → seem",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "jeep",
-        "teachingTip": "j-ee-p → Spot the 'ee' digraph. Blend: j-ee-p → jeep",
+        "teachingTip": "j-ee-p → 'ee' makes one sound. Blend: j-ee-p → jeep",
         "segments": [
-          { "chars": "j", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "j",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "weed",
-        "teachingTip": "w-ee-d → Spot the 'ee' digraph. Blend: w-ee-d → weed",
+        "teachingTip": "w-ee-d → 'ee' makes one sound. Blend: w-ee-d → weed",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "need",
-        "teachingTip": "n-ee-d → Spot the 'ee' digraph. Blend: n-ee-d → need",
+        "teachingTip": "n-ee-d → 'ee' makes one sound. Blend: n-ee-d → need",
         "segments": [
-          { "chars": "n", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -686,38 +1169,74 @@
     "phonicsWords": [
       {
         "word": "keep",
-        "teachingTip": "k-ee-p → Spot the 'ee' digraph. Blend: k-ee-p → keep",
+        "teachingTip": "k-ee-p → 'ee' makes one sound. Blend: k-ee-p → keep",
         "segments": [
-          { "chars": "k", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "p", "type": "single" }
+          {
+            "chars": "k",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "been",
-        "teachingTip": "b-ee-n → Spot the 'ee' digraph. Blend: b-ee-n → been",
+        "teachingTip": "b-ee-n → 'ee' makes one sound. Blend: b-ee-n → been",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "feed",
-        "teachingTip": "f-ee-d → Spot the 'ee' digraph. Blend: f-ee-d → feed",
+        "teachingTip": "f-ee-d → 'ee' makes one sound. Blend: f-ee-d → feed",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "seed",
-        "teachingTip": "s-ee-d → Spot the 'ee' digraph. Blend: s-ee-d → seed",
+        "teachingTip": "s-ee-d → 'ee' makes one sound. Blend: s-ee-d → seed",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -735,36 +1254,66 @@
     "phonicsWords": [
       {
         "word": "see",
-        "teachingTip": "s-ee → Spot the 'ee' digraph. Blend: s-ee → see",
+        "teachingTip": "s-ee → 'ee' makes one sound. Blend: s-ee → see",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "seem",
-        "teachingTip": "s-ee-m → Spot the 'ee' digraph. Blend: s-ee-m → seem",
+        "teachingTip": "s-ee-m → 'ee' makes one sound. Blend: s-ee-m → seem",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "meet",
-        "teachingTip": "m-ee-t → Spot the 'ee' digraph. Blend: m-ee-t → meet",
+        "teachingTip": "m-ee-t → 'ee' makes one sound. Blend: m-ee-t → meet",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "ee", "type": "digraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "bee",
-        "teachingTip": "b-ee → Spot the 'ee' digraph. Blend: b-ee → bee",
+        "teachingTip": "b-ee → 'ee' makes one sound. Blend: b-ee → bee",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "ee", "type": "digraph" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "ee",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -782,36 +1331,66 @@
     "phonicsWords": [
       {
         "word": "high",
-        "teachingTip": "h-igh → Spot the 'igh' trigraph. Blend: h-igh → high",
+        "teachingTip": "h-igh → 'igh' makes one sound. Blend: h-igh → high",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "igh", "type": "trigraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "sigh",
-        "teachingTip": "s-igh → Spot the 'igh' trigraph. Blend: s-igh → sigh",
+        "teachingTip": "s-igh → 'igh' makes one sound. Blend: s-igh → sigh",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "igh", "type": "trigraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "might",
-        "teachingTip": "m-igh-t → Spot the 'igh' trigraph. Blend: m-igh-t → might",
+        "teachingTip": "m-igh-t → 'igh' makes one sound. Blend: m-igh-t → might",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "night",
-        "teachingTip": "n-igh-t → Spot the 'igh' trigraph. Blend: n-igh-t → night",
+        "teachingTip": "n-igh-t → 'igh' makes one sound. Blend: n-igh-t → night",
         "segments": [
-          { "chars": "n", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -829,38 +1408,74 @@
     "phonicsWords": [
       {
         "word": "light",
-        "teachingTip": "l-igh-t → Spot the 'igh' trigraph. Blend: l-igh-t → light",
+        "teachingTip": "l-igh-t → 'igh' makes one sound. Blend: l-igh-t → light",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "right",
-        "teachingTip": "r-igh-t → Spot the 'igh' trigraph. Blend: r-igh-t → right",
+        "teachingTip": "r-igh-t → 'igh' makes one sound. Blend: r-igh-t → right",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "fight",
-        "teachingTip": "f-igh-t → Spot the 'igh' trigraph. Blend: f-igh-t → fight",
+        "teachingTip": "f-igh-t → 'igh' makes one sound. Blend: f-igh-t → fight",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "sight",
-        "teachingTip": "s-igh-t → Spot the 'igh' trigraph. Blend: s-igh-t → sight",
+        "teachingTip": "s-igh-t → 'igh' makes one sound. Blend: s-igh-t → sight",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -878,36 +1493,66 @@
     "phonicsWords": [
       {
         "word": "tight",
-        "teachingTip": "t-igh-t → Spot the 'igh' trigraph. Blend: t-igh-t → tight",
+        "teachingTip": "t-igh-t → 'igh' makes one sound. Blend: t-igh-t → tight",
         "segments": [
-          { "chars": "t", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "thigh",
-        "teachingTip": "th-igh → Spot the 'th' digraph and 'igh' trigraph. Blend: th-igh → thigh",
+        "teachingTip": "th-igh → 'th' and 'igh' each make one sound. Blend: th-igh → thigh",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "igh", "type": "trigraph" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "high",
-        "teachingTip": "h-igh → Spot the 'igh' trigraph. Blend: h-igh → high",
+        "teachingTip": "h-igh → 'igh' makes one sound. Blend: h-igh → high",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "igh", "type": "trigraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "night",
-        "teachingTip": "n-igh-t → Spot the 'igh' trigraph. Blend: n-igh-t → night",
+        "teachingTip": "n-igh-t → 'igh' makes one sound. Blend: n-igh-t → night",
         "segments": [
-          { "chars": "n", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -925,37 +1570,70 @@
     "phonicsWords": [
       {
         "word": "might",
-        "teachingTip": "m-igh-t → Spot the 'igh' trigraph. Blend: m-igh-t → might",
+        "teachingTip": "m-igh-t → 'igh' makes one sound. Blend: m-igh-t → might",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "sight",
-        "teachingTip": "s-igh-t → Spot the 'igh' trigraph. Blend: s-igh-t → sight",
+        "teachingTip": "s-igh-t → 'igh' makes one sound. Blend: s-igh-t → sight",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "light",
-        "teachingTip": "l-igh-t → Spot the 'igh' trigraph. Blend: l-igh-t → light",
+        "teachingTip": "l-igh-t → 'igh' makes one sound. Blend: l-igh-t → light",
         "segments": [
-          { "chars": "l", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "sigh",
-        "teachingTip": "s-igh → Spot the 'igh' trigraph. Blend: s-igh → sigh",
+        "teachingTip": "s-igh → 'igh' makes one sound. Blend: s-igh → sigh",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "igh", "type": "trigraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -973,37 +1651,70 @@
     "phonicsWords": [
       {
         "word": "right",
-        "teachingTip": "r-igh-t → Spot the 'igh' trigraph. Blend: r-igh-t → right",
+        "teachingTip": "r-igh-t → 'igh' makes one sound. Blend: r-igh-t → right",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "fight",
-        "teachingTip": "f-igh-t → Spot the 'igh' trigraph. Blend: f-igh-t → fight",
+        "teachingTip": "f-igh-t → 'igh' makes one sound. Blend: f-igh-t → fight",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "tight",
-        "teachingTip": "t-igh-t → Spot the 'igh' trigraph. Blend: t-igh-t → tight",
+        "teachingTip": "t-igh-t → 'igh' makes one sound. Blend: t-igh-t → tight",
         "segments": [
-          { "chars": "t", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "thigh",
-        "teachingTip": "th-igh → Spot the 'th' digraph and 'igh' trigraph. Blend: th-igh → thigh",
+        "teachingTip": "th-igh → 'th' and 'igh' each make one sound. Blend: th-igh → thigh",
         "segments": [
-          { "chars": "th", "type": "digraph" },
-          { "chars": "igh", "type": "trigraph" }
+          {
+            "chars": "th",
+            "type": "digraph"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          }
         ]
       }
     ],
@@ -1021,37 +1732,70 @@
     "phonicsWords": [
       {
         "word": "night",
-        "teachingTip": "n-igh-t → Spot the 'igh' trigraph. Blend: n-igh-t → night",
+        "teachingTip": "n-igh-t → 'igh' makes one sound. Blend: n-igh-t → night",
         "segments": [
-          { "chars": "n", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "high",
-        "teachingTip": "h-igh → Spot the 'igh' trigraph. Blend: h-igh → high",
+        "teachingTip": "h-igh → 'igh' makes one sound. Blend: h-igh → high",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "igh", "type": "trigraph" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          }
         ]
       },
       {
         "word": "might",
-        "teachingTip": "m-igh-t → Spot the 'igh' trigraph. Blend: m-igh-t → might",
+        "teachingTip": "m-igh-t → 'igh' makes one sound. Blend: m-igh-t → might",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "sight",
-        "teachingTip": "s-igh-t → Spot the 'igh' trigraph. Blend: s-igh-t → sight",
+        "teachingTip": "s-igh-t → 'igh' makes one sound. Blend: s-igh-t → sight",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "igh", "type": "trigraph" },
-          { "chars": "t", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "igh",
+            "type": "trigraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          }
         ]
       }
     ],
