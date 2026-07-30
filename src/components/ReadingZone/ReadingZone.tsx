@@ -4,7 +4,7 @@ import { LabBonusCard } from './LabBonusCard';
 import { StoryScreen } from './StoryScreen';
 import { SessionSummary } from './SessionSummary';
 import type { WordSet, WordSegment, WordStatus } from '../../types';
-import type { ReadingAids, WordAttempt, Theme } from '../../types/profile';
+import type { ReadingAids, SentenceAttempt, WordAttempt, Theme } from '../../types/profile';
 
 interface ReadingZoneProps {
   currentWord: string | undefined;
@@ -29,6 +29,8 @@ interface ReadingZoneProps {
   onCompleteStory: () => void;
   onEndPreBonusBreak: () => void;
   onDismissBonusTransition: () => void;
+  /** Record how a sentence went — assessment in context, not just isolated words. */
+  onMarkSentence: (sentence: string, status: WordStatus) => void;
   onSpeak: (text: string) => void;
   onSpeakStoryWithHighlight: (
     text: string,
@@ -39,12 +41,15 @@ interface ReadingZoneProps {
   profileName: string;
   // Session summary props
   sessionAttempts: WordAttempt[];
+  /** Sentence marks from this session — reported apart from the word counts. */
+  sessionSentences: SentenceAttempt[];
   wordSets: WordSet[];
   onExitSession: () => void;
   onUpdateWordStatus: (attemptId: string, newStatus: WordAttempt['status']) => void;
   onPersistPracticeAttempt: (word: string, status: WordAttempt['status'], setId: string, phase: number) => void;
   // Mobile reading aids callbacks
   onUpdateReadingAids: (aids: ReadingAids) => void;
+  onChangeReadingColor: (hex: string) => void;
   onTogglePhonemeMarking: () => void;
   theme?: Theme;
   onChangeTheme?: (theme: Theme) => void;
@@ -75,16 +80,19 @@ export function ReadingZone({
   onCompleteStory,
   onEndPreBonusBreak,
   onDismissBonusTransition,
+  onMarkSentence,
   onSpeak,
   onSpeakStoryWithHighlight,
   onStopStory,
   profileName,
   sessionAttempts,
+  sessionSentences,
   wordSets,
   onExitSession,
   onUpdateWordStatus,
   onPersistPracticeAttempt,
   onUpdateReadingAids,
+  onChangeReadingColor,
   onTogglePhonemeMarking,
   theme,
   onChangeTheme,
@@ -121,6 +129,7 @@ export function ReadingZone({
     return (
       <SessionSummary
         sessionAttempts={sessionAttempts}
+        sessionSentences={sessionSentences}
         profileName={profileName}
         wordSets={wordSets}
         readingAids={readingAids}
@@ -155,6 +164,8 @@ export function ReadingZone({
           onStopStory={onStopStory}
           readingAids={readingAids}
           visualPhonemeMarking={visualPhonemeMarking}
+          onMarkSentence={onMarkSentence}
+          profileName={profileName}
           bgColor={bgColor}
         />
       </div>
@@ -180,6 +191,7 @@ export function ReadingZone({
           onGoBack={onGoBack}
           onEndSession={onEndSession}
           onUpdateReadingAids={onUpdateReadingAids}
+          onChangeReadingColor={onChangeReadingColor}
           onTogglePhonemeMarking={onTogglePhonemeMarking}
           onSpeak={() => onSpeak(currentWord)}
           profileName={profileName}

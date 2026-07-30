@@ -1,6 +1,8 @@
 import type { WordStatus } from './index';
 
 export type YearGroup = 'Reception' | 'Year1' | 'Year2';
+/** Ages we can make a year-group suggestion for. */
+export type ChildAge = 4 | 5 | 6 | 7;
 export type PhonicsPhase = 2 | 3 | 4 | 5;
 export type Theme = 'robot' | 'mystical' | 'monster';
 
@@ -28,9 +30,37 @@ export interface WordAttempt {
   timestamp: number;
 }
 
+/**
+ * How a sentence went, as judged by the grown-up.
+ *
+ * Amy's observation: Jake reads individual words fine but "finds it hard when
+ * they're in a sentence". Until now the app only ever assessed isolated words
+ * and simply displayed the story — so it was measuring the skill he already
+ * had and recording nothing about the one he was struggling with.
+ *
+ * Same three marks as words, deliberately. A child reading in context is doing
+ * the same thing with more load, not a different activity, and one vocabulary
+ * keeps the recap speaking a single language.
+ */
+export interface SentenceAttempt {
+  id: string;
+  sentence: string;
+  status: WordStatus;
+  setId: string;
+  phase: number;
+  timestamp: number;
+}
+
 export interface ChildProfile {
   id: string;
   name: string;
+
+  /**
+   * Age in years, as given by the grown-up at setup. Used to suggest a year
+   * group — it can't decide one, because UK year groups overlap by age.
+   * Optional: profiles created before this was asked for won't have it.
+   */
+  age?: ChildAge;
 
   // Year and phase selection
   yearGroup: YearGroup;
@@ -55,6 +85,9 @@ export interface ChildProfile {
   // Word-level assessment history
   wordHistory?: WordAttempt[];
 
+  /** Sentence-level assessment — how the same words went in context. */
+  sentenceHistory?: SentenceAttempt[];
+
   // WORKSTREAM A: Reading aids
   readingAids: ReadingAids;
 
@@ -78,6 +111,22 @@ export const YEAR_GROUP_LABELS: Record<YearGroup, { label: string; ageRange: str
   Year1: { label: 'Year 1', ageRange: 'age 5-6' },
   Year2: { label: 'Year 2', ageRange: 'age 6-7' },
 };
+
+export const AGE_OPTIONS: ChildAge[] = [4, 5, 6, 7];
+
+/**
+ * Suggests the most likely year group for an age.
+ *
+ * This is a hint, never a rule. UK year groups overlap by age (Reception 4-5,
+ * Year 1 5-6, Year 2 6-7), so a 5-year-old could be in either of the first two
+ * depending on their birth month and the time of year. The grown-up can always
+ * pick a different card.
+ */
+export function recommendYearGroupForAge(age: ChildAge): YearGroup {
+  if (age <= 4) return 'Reception';
+  if (age === 5) return 'Year1';
+  return 'Year2';
+}
 
 export const PHASE_INFO: Record<PhonicsPhase, { title: string; description: string }> = {
   2: { title: 'Starting sounds', description: 'First letter sounds: s, a, t, p, i, n...' },

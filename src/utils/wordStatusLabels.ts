@@ -21,22 +21,31 @@ export const STATUS_LABELS: Record<
   { icon: string; label: string; recapLabel: string; color: string; empty: string }
 > = {
   independent: {
-    icon: '🌟',
+    // Icons carry the energy the words can't. A rocket for going it alone, a
+    // star for getting there in the end, hands up for doing it as a pair —
+    // three kinds of win rather than a scale from good to less good.
+    icon: '🚀',
     label: '{name} did it!',
     recapLabel: 'Did it alone',
     color: '#22C55E',
     empty: 'Words land here as they click.',
   },
   practice: {
-    icon: '💡',
-    label: '{name} needed a little help',
-    recapLabel: 'Needed a little help',
+    icon: '⭐',
+    // "had" not "needed".
+    //
+    // Henry (age 6) told his mum that "needed" was embarrassing. "Had help" is
+    // the wording his school already uses, so it arrives as normal rather than
+    // as a verdict: "needed" says something was lacking in the child, "had"
+    // says something was available to them.
+    label: '{name} had a little help',
+    recapLabel: 'Had a little help',
     color: '#4C9BF5',
-    empty: 'Nothing needed a hand.',
+    empty: 'Nothing here yet.',
   },
   support: {
-    icon: '🤝',
-    label: 'We did it together',
+    icon: '🙌',
+    label: 'We did it together!',
     recapLabel: 'Did it together',
     color: '#F97316',
     empty: 'Nothing here.',

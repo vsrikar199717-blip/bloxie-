@@ -1,7 +1,9 @@
 import { useState, useMemo } from 'react';
 import { StoryDisplayLightbox } from './StoryDisplayLightbox';
 import { StoryWithRuler } from './StoryWithRuler';
-import type { PhonicsWord, WordSegment } from '../../types';
+import { MARK_ORDER, STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
+import { splitSentences } from '../../utils/sentences';
+import type { PhonicsWord, WordSegment, WordStatus } from '../../types';
 import type { ReadingAids } from '../../types/profile';
 import './storyScreen.css';
 
@@ -22,6 +24,9 @@ interface StoryScreenProps {
   onStopStory: () => void;
   readingAids: ReadingAids;
   visualPhonemeMarking: boolean;
+  /** Record how a sentence went. Amy's ask: assess the words in context. */
+  onMarkSentence: (sentence: string, status: WordStatus) => void;
+  profileName: string;
   /** The child's chosen reading colour, same as every other reading panel. */
   bgColor?: string;
 }
@@ -68,10 +73,32 @@ export function StoryScreen({
   onStopStory,
   readingAids,
   visualPhonemeMarking,
+  onMarkSentence,
+  profileName,
   bgColor,
 }: StoryScreenProps) {
   const [hasPlayed, setHasPlayed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  /**
+   * Sentence marking — Amy's request, and the gap it fills.
+   *
+   * The app assessed isolated words and then simply showed the story, so it
+   * was collecting data on the skill Jake already had and none on the one he
+   * was struggling with. Reading in context is where his difficulty lives.
+   *
+   * Kept to a strip under the story rather than a screen of its own: stories
+   * here run one to four sentences, and the grown-up is already sitting with
+   * the child. Marks live locally because a set's story is read once — moving
+   * on unmounts this, and the marks are already persisted upward by then.
+   */
+  const sentences = useMemo(() => splitSentences(story), [story]);
+  const [sentenceMarks, setSentenceMarks] = useState<Record<number, WordStatus>>({});
+
+  const markSentence = (index: number, status: WordStatus) => {
+    setSentenceMarks((prev) => ({ ...prev, [index]: status }));
+    onMarkSentence(sentences[index], status);
+  };
 
   // Build segment lookup map from phonics words only (not bonus/tricky)
   const segmentLookup = useMemo((): Map<string, WordSegment[]> => {
@@ -132,9 +159,57 @@ export function StoryScreen({
 
       {/* Outer: scroll container — min-h-0 lets flex-1 shrink, overflow-y-auto enables scrolling */}
       {/* Inner: left-aligned wrapper — min-h-full so short stories stay vertically centred */}
-      <div className="flex-1 min-h-0 overflow-y-auto">
+      <div className="story-scroll flex-1 min-h-0 overflow-y-auto">
         <div className="flex items-center justify-start min-h-full py-2">
           {renderStoryDisplay()}
+        </div>
+      </div>
+
+      {/* ---- How did the sentences go? ----
+           Sits under the story, where the grown-up already is. One row per
+           sentence, and stories here run one to four — so this stays a strip
+           rather than becoming a screen. Icons only, because the wording is
+           the same ladder as the word pills and repeating it three times per
+           sentence would bury the story above it. */}
+      <div className="flex-shrink-0 pt-2">
+        <p className="text-[13px] font-bold text-[#8A8378] mb-1.5">
+          How did {profileName} get on with each sentence?
+        </p>
+        {/* Frosted, not white. Flat white panels sat on the warm background as
+            hard rectangles competing with the story above them — the kind of
+            density that lost an ADHD reader in testing. A translucent blur lets
+            the reading colour through, so the strip reads as part of the same
+            screen rather than pasted onto it. */}
+        <div className="flex flex-col gap-1.5">
+          {sentences.map((sentence, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-2 rounded-xl bg-white/40 backdrop-blur-md border border-white/50 shadow-[0_1px_3px_rgba(90,70,40,.06)] px-3 py-1.5"
+            >
+              <span className="flex-1 min-w-0 truncate text-sm text-[#2B2A32]">{sentence}</span>
+              <div className="flex items-center gap-1 flex-shrink-0">
+                {MARK_ORDER.map((status) => {
+                  const chosen = sentenceMarks[i] === status;
+                  return (
+                    <button
+                      key={status}
+                      onClick={() => markSentence(i, status)}
+                      aria-pressed={chosen}
+                      title={markLabel(status, profileName)}
+                      aria-label={`${sentence} — ${markLabel(status, profileName)}`}
+                      className={`w-9 h-9 rounded-full grid place-items-center text-base transition active:scale-90 ${
+                        chosen
+                          ? 'ring-[2.5px] ring-[#2B2A32] bg-[#F1E6A2]'
+                          : 'bg-white/55 backdrop-blur-sm border border-white/60 hover:border-[#F5851F]/50'
+                      }`}
+                    >
+                      <span aria-hidden="true">{STATUS_LABELS[status].icon}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -153,7 +228,7 @@ export function StoryScreen({
 
           <button
             onClick={isPlaying ? handleStop : handlePlay}
-            className="flex items-center gap-2 rounded-full bg-[#6C5CE7] text-white px-5 py-2.5 text-sm md:text-base font-semibold shadow-[0_8px_20px_rgba(108,92,231,.30)] transition hover:bg-[#5c4cd6] active:scale-95"
+            className="flex items-center gap-2 rounded-full bg-[#F5851F] text-white px-5 py-2.5 text-sm md:text-base font-semibold shadow-[0_8px_20px_rgba(245,133,31,.30)] transition hover:bg-[#e0761a] active:scale-95"
           >
             {isPlaying ? (
               <>
@@ -180,9 +255,14 @@ export function StoryScreen({
           </IconButton>
         </div>
 
+        {/* Quieter than "Listen to the story" now that both are warm.
+            Listening is the action this screen exists for; ending the session is
+            the way out, and two equally loud orange pills made them compete —
+            with the destructive-ish one shouting hardest. Frosted to match the
+            sentence strip. */}
         <button
           onClick={() => { onStopStory(); onEndSession(); }}
-          className="flex items-center gap-1.5 pl-5 pr-4 py-2.5 rounded-full bg-[#F5851F] text-white font-bold text-sm shadow-[0_6px_16px_rgba(245,133,31,0.32)] transition hover:bg-[#e0761a] active:scale-95"
+          className="flex items-center gap-1.5 pl-5 pr-4 py-2.5 rounded-full bg-white/55 backdrop-blur-md border-2 border-[#F5851F]/35 text-[#B4651A] font-bold text-sm transition hover:bg-white/75 hover:border-[#F5851F]/60 active:scale-95"
         >
           End session
           <svg {...iconProps} className="w-4 h-4">

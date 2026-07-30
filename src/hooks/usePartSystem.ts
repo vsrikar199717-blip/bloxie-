@@ -347,7 +347,15 @@ export function usePartSystem(theme: Theme = 'robot', restored?: RestoredParts) 
     }
   }, [theme, familyPath, getNextAccessory, getNextBodyPart, getNextJoint]);
 
-  const awardParts = useCallback((position: WordPosition): string[] => {
+  /**
+   * `count` is how many parts this word is worth — see CONSTANTS.session.
+   * partsByStatus. It has to loop *inside* here rather than the caller calling
+   * awardParts() n times: each call reads `partsState` from its closure, so n
+   * calls in a row would all start from the same state, hand out the same part
+   * n times and clobber each other's updates. Threading `currentState` through
+   * the loop is what makes a 3-part award actually three different parts.
+   */
+  const awardParts = useCallback((position: WordPosition, count = 1): string[] => {
     const paths: string[] = [];
     let currentState = partsState;
 
@@ -367,9 +375,10 @@ export function usePartSystem(theme: Theme = 'robot', restored?: RestoredParts) 
             };
       }
     } else {
-      // Normal phonics word: deliver 1 part
-      const result = getNextPhonicsReward(position, currentState);
-      if (result) {
+      // Normal phonics word: one part per unit the mark is worth
+      for (let i = 0; i < count; i++) {
+        const result = getNextPhonicsReward(position, currentState);
+        if (!result) break;
         paths.push(result.path);
         currentState = result.newState;
       }

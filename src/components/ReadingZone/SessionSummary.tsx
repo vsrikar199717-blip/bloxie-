@@ -3,7 +3,7 @@ import { ReadingGuide } from '../ui/ReadingGuide';
 import { StyledText } from '../ui/StyledText';
 import { PhonemeMarkedWord } from './PhonemeMarkedWord';
 import { MARK_ORDER, STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
-import type { WordAttempt, ReadingAids } from '../../types/profile';
+import type { WordAttempt, SentenceAttempt, ReadingAids } from '../../types/profile';
 import type { WordStatus, WordSet, WordSegment } from '../../types';
 import './sessionSummary.css';
 
@@ -11,6 +11,8 @@ type AttemptStatus = WordStatus | 'skipped';
 
 interface SessionSummaryProps {
   sessionAttempts: WordAttempt[];
+  /** Sentence marks — reported separately so they never skew the word counts. */
+  sessionSentences: SentenceAttempt[];
   profileName: string;
   wordSets: WordSet[];
   readingAids: ReadingAids;
@@ -45,6 +47,7 @@ function getLatestAttempts(attempts: WordAttempt[]): WordAttempt[] {
 
 export function SessionSummary({
   sessionAttempts,
+  sessionSentences,
   profileName,
   wordSets,
   readingAids,
@@ -112,7 +115,19 @@ export function SessionSummary({
     }
   }, [latestAttempts]);
 
+  /**
+   * Shown when a word that needed help earlier is read alone now.
+   *
+   * Every word in this round is one that was tricky the first time, so
+   * marking it "did it alone" here is by definition a comeback — no need to
+   * re-check the history. The bonus part is awarded upstream; this is the
+   * child being told why it arrived, since a reward with no explanation is
+   * just confusing.
+   */
+  const [showComeback, setShowComeback] = useState(false);
+
   const handlePracticeAssess = useCallback((status: WordStatus) => {
+    setShowComeback(status === 'independent');
     const word = practiceWords[practiceIndex];
     // Persist new attempt
     onPersistPracticeAttempt(word.word, status, word.setId, word.phase);
@@ -168,6 +183,11 @@ export function SessionSummary({
           <p className="practice-progress">
             Word {practiceIndex + 1} of {practiceWords.length}
           </p>
+          {showComeback && (
+            <p className="practice-comeback">
+              ⭐ You came back and got it — bonus parts!
+            </p>
+          )}
         </div>
 
         <div className="practice-word">
@@ -388,6 +408,31 @@ export function SessionSummary({
           );
         })}
       </div>
+
+      {/* ---- Sentences ----
+           Reported apart from the words, because they answer a different
+           question. A child can read every word on its own and still lose the
+           thread in a sentence — that gap was invisible while the app only
+           counted words, and it is the whole reason this exists. Hidden
+           entirely when no sentences were marked, so it never adds an empty
+           box to a recap. */}
+      {sessionSentences.length > 0 && (
+        <div className="recap-sentences">
+          <div className="recap-group-title">
+            <span aria-hidden="true">📖</span>
+            Reading in sentences
+            <span className="recap-count">({sessionSentences.length})</span>
+          </div>
+          <div className="recap-sentence-rows">
+            {sessionSentences.map((s) => (
+              <div key={s.id} className="recap-sentence-row">
+                <span aria-hidden="true">{STATUS_CONFIG[s.status].icon}</span>
+                <span className="recap-sentence-text">{s.sentence}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="recap-actions">
         {hasPracticeWords && (

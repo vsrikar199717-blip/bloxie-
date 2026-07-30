@@ -1,7 +1,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ReadingGuide } from '../ui/ReadingGuide';
 import { BloxieCharacter } from '../ui/BloxieCharacter';
-import { MARK_ORDER, STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
+import { STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
+import { READING_COLORS } from '../../utils/readingColors';
 import type { WordSegment, WordStatus } from '../../types';
 import type { ReadingAids, Theme } from '../../types/profile';
 
@@ -30,6 +31,8 @@ interface LabWordPanelProps {
   onEndSession: () => void;
   onUpdateReadingAids: (aids: ReadingAids) => void;
   onTogglePhonemeMarking: () => void;
+  /** Change the reading background mid-session, from Bloxie's help menu. */
+  onChangeReadingColor: (hex: string) => void;
   onSpeak: () => void;
   profileName: string;
   theme?: Theme;
@@ -51,9 +54,11 @@ export function LabWordPanel({
   readingAids,
   visualPhonemeMarking,
   onCorrect,
+  onSkip,
   onEndSession,
   onUpdateReadingAids,
   onTogglePhonemeMarking,
+  onChangeReadingColor,
   onSpeak,
   profileName,
   theme = 'robot',
@@ -64,6 +69,26 @@ export function LabWordPanel({
 }: LabWordPanelProps) {
   const [lit, setLit] = useState<number | null>(null);
   const [bubble, setBubble] = useState(`Hey ${profileName}!`);
+
+  /**
+   * Help mode.
+   *
+   * The three marking pills used to sit there permanently, and the grown-up
+   * chose one whenever they liked. That made the mark a free judgement — which
+   * is why tiering the reward on it was unsafe, and why "did it together" was
+   * as easy to tap as "did it alone" no matter what happened.
+   *
+   * Now the word is asked first and marked second: read it, or ask for a hand.
+   * Taking the hand is what unlocks the two helped outcomes, so the mark
+   * follows the path actually taken rather than being picked from a menu.
+   * Nothing here is a failure state — every route still earns parts.
+   *
+   * Stored as *which word* we're helping with, not a bare boolean, so a new
+   * word resets it for free — no effect, no chance of help mode leaking across
+   * words if a reset is ever missed.
+   */
+  const [helpingWord, setHelpingWord] = useState<string | null>(null);
+  const helping = helpingWord === word;
 
   // Bloxie's helper menu: 'menu' is the list, the others are its sub-views.
   const [helpOpen, setHelpOpen] = useState(false);
@@ -116,18 +141,52 @@ export function LabWordPanel({
     const el = wordRef.current;
     if (!stage || !el) return;
 
+    /**
+     * Measure the word's true width, not its scrollWidth.
+     *
+     * This is what let long words ("mushroom", "cartoon") spill out of both
+     * sides of the panel. The row is `justify-center`, so when it overflows it
+     * does so *symmetrically* — and `scrollWidth` only counts overflow on the
+     * end side, because start-side overflow isn't scrollable. It therefore
+     * under-reported the real width by about half the overflow, the shrink
+     * factor came out far too weak, and the word stayed too big.
+     *
+     * Laying it out unconstrained (`max-content`, left-aligned, no max-width)
+     * for the duration of the measurement gives the honest number. The styles
+     * are inline overrides and are cleared immediately, so the classes take
+     * back over and nothing paints in this state.
+     */
+    const naturalWidthAt = (size: number) => {
+      el.style.fontSize = `${size}px`;
+      el.style.justifyContent = 'flex-start';
+      el.style.maxWidth = 'none';
+      el.style.width = 'max-content';
+      const w = el.getBoundingClientRect().width;
+      el.style.width = '';
+      el.style.maxWidth = '';
+      el.style.justifyContent = '';
+      return w;
+    };
+
     const fitWord = () => {
-      const available = Math.max(stage.clientWidth - 16, 1);
+      // A little more breathing room than the old 16px: at these sizes a glyph
+      // touching the panel edge reads as clipped even when it isn't.
+      const available = Math.max(stage.clientWidth - 32, 1);
       const baseSize = Math.min(120, Math.max(48, stage.clientWidth * 0.18));
 
-      el.style.fontSize = `${baseSize}px`;
-      const naturalWidth = el.scrollWidth;
-      const fittedSize = naturalWidth > available
-        ? Math.max(28, Math.floor(baseSize * (available / naturalWidth) * 0.96))
-        : baseSize;
+      let size = baseSize;
+      let natural = naturalWidthAt(size);
 
-      el.style.fontSize = `${fittedSize}px`;
-      setWordFontSize(fittedSize);
+      // Scale down, then verify. One pass is arithmetic on a proportional
+      // assumption; letter-spacing and per-grapheme padding don't scale
+      // perfectly linearly, so a couple of correction passes actually land it.
+      for (let i = 0; i < 4 && natural > available; i++) {
+        size = Math.max(24, Math.floor(size * (available / natural) * 0.98));
+        natural = naturalWidthAt(size);
+      }
+
+      el.style.fontSize = `${size}px`;
+      setWordFontSize(size);
     };
 
     fitWord();
@@ -199,11 +258,12 @@ export function LabWordPanel({
   const mark = (status: WordStatus) => {
     setBubble(
       status === 'independent'
-        ? 'You star! 🌟'
+        ? 'Blast off! 🚀'
         : status === 'support'
-          ? 'Great teamwork! 🤝'
-          : 'Asking is smart! 💡'
+          ? 'Brilliant teamwork! 🙌'
+          : 'You got there! ⭐'
     );
+    setHelpingWord(null);
     onCorrect(status);
   };
 
@@ -214,6 +274,28 @@ export function LabWordPanel({
       className="h-full relative flex flex-col p-5 md:p-6 text-[#2B2A32] overflow-hidden"
       style={{ background: bgColor }}
     >
+      {/* Help mode has to be *visible*, or the two new buttons look like they
+          changed for no reason. A warm wash over the whole panel says "we're
+          doing this together now" without stopping anything — no modal, no
+          overlay to dismiss, the word never moves. Amber rather than a cool
+          tint or a grey scrim: this is company, not an error state. */}
+      {helping && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 animate-[fadeIn_0.35s_ease] bg-[radial-gradient(110%_85%_at_50%_45%,rgba(245,133,31,.30),rgba(245,133,31,.12)_58%,rgba(245,133,31,.05)_85%)]"
+          />
+          {/* A drawn edge around the panel, not just a tint.
+              The wash alone was too easy to miss — a grown-up glancing down
+              could not tell the mode had changed, which is the whole job. The
+              border states it outright while staying warm and rounded rather
+              than reading as an error box. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-1.5 md:inset-2 z-30 rounded-[26px] border-[3px] border-[#F5851F]/55 shadow-[inset_0_0_28px_rgba(245,133,31,.16)] animate-[fadeIn_0.35s_ease]"
+          />
+        </>
+      )}
       {/* ---- Top: worlds · pause · settings · progress path · end session ----
            These grown-up controls sit out here rather than inside Bloxie's
            menu: burying them left the menu crowded, and Bloxie's job is help
@@ -340,6 +422,27 @@ export function LabWordPanel({
           </span>
         )}
 
+        {/* Bloxie leaves his corner and comes to stand by the word.
+            He *is* the mode indicator — a character arriving says "we're doing
+            this together" better than a banner, and he's the one element here
+            aimed at the child rather than the grown-up, which is why he can sit
+            near the word when parent-facing text can't.
+
+            Absolutely positioned so the word never moves (its size is measured
+            from the DOM, and reflowing it would shift the sound marks), and
+            pointer-events-none so he can never swallow a tap meant for a
+            grapheme. He arrives once and then stays still — no looping idle
+            animation beside a word a child is trying to decode — and the
+            travel is skipped entirely under prefers-reduced-motion. */}
+        {helping && (
+          <div className="pointer-events-none absolute left-0 bottom-0 z-10 flex items-end gap-1.5 animate-[bloxie-arrive_0.45s_cubic-bezier(.22,1,.36,1)] motion-reduce:animate-[fadeIn_0.2s_ease]">
+            <BloxieCharacter className="w-14 h-14 md:w-16 md:h-16 drop-shadow-[0_6px_14px_rgba(60,50,20,.18)]" />
+            <div className="mb-3 bg-white rounded-2xl px-3 py-1.5 text-xs md:text-sm font-semibold shadow-[0_6px_16px_rgba(60,50,20,.16)] whitespace-nowrap">
+              We've got this! 💪
+            </div>
+          </div>
+        )}
+
         <button
           onClick={onSpeak}
           aria-label="Hear the word"
@@ -414,17 +517,45 @@ export function LabWordPanel({
           </div>
         )}
 
-        {/* Sound it out, on its own. The ‹ › word-nav circles that used to flank
-            it are gone: the panel reads calmer with a single obvious action, and
-            the "how did it go" pills are what move the session along. */}
-        <div className="mt-7 md:mt-9 flex items-center justify-center">
+        {/* The two things to reach for when the reading stalls, side by side.
+            The ‹ › word-nav circles that used to flank "Sound it out" are gone —
+            the "how did it go" pills are what move the session along.
+
+            One row rather than a stack: stacking them left a band of dead space
+            either side of the button and pushed the grown-up's guidance further
+            down the panel. Hierarchy is carried by weight and colour, not by
+            vertical order, so nothing is lost by sitting them together. */}
+        <div className="mt-7 md:mt-9 flex flex-row flex-wrap items-center justify-center gap-3 md:gap-4">
           <button
             onClick={soundOut}
             data-tour="soundout"
-            className="flex items-center gap-2 rounded-full bg-[#F5851F] text-white px-6 py-3 text-sm md:text-base font-semibold shadow-[0_8px_20px_rgba(245,133,31,.32)] transition hover:bg-[#e0761a] active:scale-95"
+            className={`flex items-center gap-2 rounded-full bg-[#F5851F] text-white px-6 py-3 text-sm md:text-base font-semibold shadow-[0_8px_20px_rgba(245,133,31,.32)] transition hover:bg-[#e0761a] active:scale-95 ${
+              // In help mode this is the thing to reach for, so it grows a ring
+              // rather than starting to move. A pulsing button beside a word a
+              // child is decoding is exactly the wrong place for motion.
+              helping ? 'ring-[3px] ring-[#F5851F]/35 ring-offset-2 ring-offset-transparent scale-[1.04]' : ''
+            }`}
           >
             <SpeakerIcon className="w-4 h-4" />
             Sound it out
+          </button>
+
+          {/* Move on without this word.
+              This control existed only in a component nothing imported, so in
+              the evaluated build there was no way to pass on a word at all —
+              the feedback that it "wasn't very obvious" was generous.
+
+              Sits to the right of "Sound it out" and stays deliberately quieter
+              than it: passing is the second thing to reach for, after trying the
+              sounds. The wording is the shared one, so a word skipped here
+              appears in the recap under exactly the same heading. */}
+          <button
+            onClick={onSkip}
+            data-tour="skip"
+            className="flex items-center gap-1.5 rounded-full border-2 border-[#2B2A32]/15 bg-white/70 text-[#6B6675] px-4 py-2 text-sm font-semibold transition hover:border-[#2B2A32]/30 hover:text-[#2B2A32] active:scale-95"
+          >
+            <span aria-hidden="true">{STATUS_LABELS.skipped.icon}</span>
+            {STATUS_LABELS.skipped.label}
           </button>
         </div>
       </div>
@@ -439,16 +570,69 @@ export function LabWordPanel({
             as disabled against the warm panel. Wording and order stay as the
             help ladder: on my own · a clue · together. */}
         <div data-tour="marks" className="flex flex-col items-start gap-2">
-          {MARK_ORDER.map((status) => (
-            <button
-              key={status}
-              onClick={() => mark(status)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#F1E6A2] border-[2.5px] border-[#2B2A32] text-[#2B2A32] text-sm font-bold shadow-[0_3px_0_rgba(43,42,50,.5)] active:translate-y-0.5 active:shadow-none transition"
+          {/* In-context guidance for the grown-up.
+              Ahmed's point: the parent's only job was to judge at the end. The
+              advice for helping with this exact word already existed — it was
+              just buried two taps inside Bloxie's menu, where nobody looks
+              mid-read. Surfaced here, next to the pills, because that is the
+              grown-up's corner of the screen; putting it near the word would
+              add exactly the clutter that lost a reader in testing. */}
+          {/* Quiet by default, and the full tip in help mode — this is the
+              moment the grown-up actually needs it, and Ahmed's point was that
+              it was buried where nobody looks mid-read. */}
+          {teachingTip && (
+            <p
+              className={`max-w-[300px] leading-snug transition-all duration-300 ${
+                helping
+                  ? 'text-[13px] text-[#6B6675] bg-white/60 backdrop-blur-sm rounded-xl px-3 py-2'
+                  : 'text-[12px] text-[#8A8378]'
+              }`}
             >
-              <span className="text-base">{STATUS_LABELS[status].icon}</span>
-              {markLabel(status, profileName)}
-            </button>
-          ))}
+              <span className="font-bold text-[#6B6675]">Try this: </span>
+              {teachingTip}
+            </p>
+          )}
+
+          {/* Two buttons, never three.
+              Before help: did they read it, or do they want a hand? After help:
+              did they get it that time, or did you read it together? The third
+              outcome is never a choice, because it isn't one — it's whichever
+              road you took. Two at a time is also two fewer things on screen
+              than the old permanent row of pills. */}
+          {!helping ? (
+            <>
+              <MarkButton
+                icon={STATUS_LABELS.independent.icon}
+                label="Nailed it!"
+                onClick={() => mark('independent')}
+              />
+              {/* Never "needs help". The wording never says anything is lacking
+                  in the child — Henry (6) already finds needing help
+                  embarrassing. "Team up" is an invitation, and it's the only
+                  one of these that describes what the grown-up is about to do
+                  rather than how the child just did. */}
+              <MarkButton
+                icon="🤝"
+                label="Let's team up!"
+                quiet
+                onClick={() => setHelpingWord(word)}
+              />
+            </>
+          ) : (
+            <>
+              <MarkButton
+                icon={STATUS_LABELS.practice.icon}
+                label="You got it!"
+                onClick={() => mark('practice')}
+              />
+              <MarkButton
+                icon={STATUS_LABELS.support.icon}
+                label={markLabel('support', profileName)}
+                quiet
+                onClick={() => mark('support')}
+              />
+            </>
+          )}
         </div>
 
         {/* Bloxie — ask him for help with the reading: the tip and the aids.
@@ -475,26 +659,39 @@ export function LabWordPanel({
               rather than a label sitting next to him. */}
           <div className="relative flex flex-col items-center">
             {/* Idle encouragement, only while he's not being asked for help */}
-            {bubble && !helpOpen && (
+            {bubble && !helpOpen && !helping && (
               <div className="mb-2 bg-white rounded-2xl px-3 py-2 text-sm font-semibold shadow-[0_6px_16px_rgba(60,50,20,.14)] whitespace-nowrap animate-[fadeIn_0.3s_ease]">
                 {bubble}
               </div>
             )}
 
+            {/* Hidden outright while he's standing by the word — an empty
+                bordered box reads as something broken, not as a vacated seat.
+                The menu below stays mounted, so nothing else moves. */}
             <button
             onClick={() => (helpOpen ? closeHelp() : setHelpOpen(true))}
             data-tour="bloxie"
             aria-label="Ask Bloxie for help"
             aria-expanded={helpOpen}
             className={`relative z-40 w-24 h-24 rounded-2xl bg-white shadow-[0_8px_20px_rgba(60,50,20,.16)] grid place-items-center border-2 transition active:scale-95 ${
+              helping ? 'hidden' : ''
+            } ${
               helpOpen ? 'border-[#F5851F]' : 'border-[#F5851F]/70 hover:border-[#F5851F]'
             }`}
           >
-              <BloxieCharacter className="w-20 h-20" />
+              {/* While he's standing by the word, his seat is visibly empty —
+                  that's what makes "he came over" read as movement rather than
+                  a second Bloxie appearing. The button stays in place and
+                  tappable so the aids menu never goes missing. */}
+              <BloxieCharacter
+                className={`w-20 h-20 transition-opacity duration-300 ${helping ? 'opacity-0' : 'opacity-100'}`}
+              />
               {/* Kids won't know he's tappable unless we say so */}
-              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#F5851F] text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-[0_3px_8px_rgba(245,133,31,.4)]">
-                Help?
-              </span>
+              {!helping && (
+                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#F5851F] text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-[0_3px_8px_rgba(245,133,31,.4)]">
+                  Help?
+                </span>
+              )}
             </button>
           </div>
 
@@ -541,6 +738,43 @@ export function LabWordPanel({
                         onClick={onTogglePhonemeMarking}
                       />
                     </div>
+
+                    {/* Reading colour, changeable here rather than only on the
+                        screen shown once before the first session — which had
+                        promised "you can change it any time" with no way to.
+                        It belongs with the other aids: the background colour is
+                        a reading aid, not decoration.
+
+                        Swatches, not a colour wheel: five warm backgrounds with
+                        evidence behind them beat an arbitrary hex, and tapping
+                        one applies it instantly so the effect is visible on the
+                        word behind this menu. */}
+                    <div className="mt-3 pt-3 border-t border-black/5">
+                      <div className="px-3 pb-2 text-[13px] font-bold text-[#8A8594] tracking-wide">
+                        READING COLOUR
+                      </div>
+                      <div className="px-3 pb-1 flex gap-2">
+                        {READING_COLORS.map(col => {
+                          const chosen = col.hex.toLowerCase() === bgColor.toLowerCase();
+                          return (
+                            <button
+                              key={col.hex}
+                              onClick={() => onChangeReadingColor(col.hex)}
+                              aria-label={col.name}
+                              aria-pressed={chosen}
+                              title={col.name}
+                              className="w-9 h-9 rounded-xl transition active:scale-95"
+                              style={{
+                                background: col.hex,
+                                boxShadow: chosen
+                                  ? '0 0 0 3px #2B2A32'
+                                  : '0 0 0 1px rgba(43,42,50,.12)',
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -560,6 +794,40 @@ export function LabWordPanel({
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * One of the two outcome buttons in the grown-up's corner.
+ *
+ * `quiet` is the second option in each pair — asking for a hand, or having read
+ * it together. Same size and same tap target, just less shouty: reaching for
+ * the harder read is offered first, every time, but the other route is never
+ * made to look like the losing button.
+ */
+function MarkButton({
+  icon,
+  label,
+  onClick,
+  quiet = false,
+}: {
+  icon: string;
+  label: string;
+  onClick: () => void;
+  quiet?: boolean;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl border-[2.5px] text-sm font-bold transition active:translate-y-0.5 active:shadow-none ${
+        quiet
+          ? 'bg-white/70 backdrop-blur-sm border-[#2B2A32]/35 text-[#5F5A68] shadow-[0_3px_0_rgba(43,42,50,.18)]'
+          : 'bg-[#F1E6A2] border-[#2B2A32] text-[#2B2A32] shadow-[0_3px_0_rgba(43,42,50,.5)]'
+      }`}
+    >
+      <span className="text-base">{icon}</span>
+      {label}
+    </button>
   );
 }
 

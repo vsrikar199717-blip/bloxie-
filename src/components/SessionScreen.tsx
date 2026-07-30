@@ -7,9 +7,16 @@ import { PauseOverlay, ResumePrompt } from './ui/SessionModals';
 import { useSession } from '../hooks/useSession';
 import { useSpeech } from '../hooks/useSpeech';
 import { useSound } from '../hooks/useSound';
-import { usePartSystem, type WordPosition } from '../hooks/usePartSystem';
+import { usePartSystem, type PartTransform, type WordPosition } from '../hooks/usePartSystem';
 import type { WordSet, WordStatus } from '../types';
-import type { ChildProfile, PhonicsPhase, ReadingAids, Theme, WordAttempt } from '../types/profile';
+import type {
+  ChildProfile,
+  PhonicsPhase,
+  ReadingAids,
+  SentenceAttempt,
+  Theme,
+  WordAttempt,
+} from '../types/profile';
 import { getDefaultReadingAids } from '../types/profile';
 import { CONSTANTS } from '../utils/constants';
 import {
@@ -18,6 +25,7 @@ import {
   loadSnapshot,
   saveSnapshot,
 } from '../utils/sessionPersistence';
+import { clearBuild, loadBuild, saveBuild } from '../utils/buildPersistence';
 import wordSetsData from '../data/wordSets.json';
 
 interface SessionScreenProps {
@@ -37,6 +45,7 @@ const TOUR_STEPS: TourStep[] = [
   { target: 'word', title: 'The word', body: 'Your child reads this out loud. Sounds are underlined so tricky pairs like “sh” stay together.' },
   { target: 'hear', title: 'Hear it', body: 'Not sure how it sounds? Tap the speaker to hear the whole word.' },
   { target: 'soundout', title: 'Sound it out', body: 'Lights up and says each sound in turn — perfect when your child gets stuck.' },
+  { target: 'skip', title: 'Come back to it later', body: 'Some words are for another day. Tap this to move on — it still counts as reading, and the word comes back in the practice round.' },
   { target: 'bloxie', title: 'Ask Bloxie', body: 'Tap Bloxie whenever you need a hand — he breaks the word down for grown-ups, switches worlds, pauses, and opens settings.' },
   { target: 'marks', title: 'How did it go?', body: 'Grown-up: tap one after each word. Every word earns a building part — nothing is ever “wrong”.' },
   { target: 'build', title: 'Build your character!', body: 'Parts you earn appear in the tray on the right. Drag them here to build — that’s the reward for reading.' },
@@ -223,12 +232,35 @@ export function SessionScreen({
   const [snapshot] = useState(() =>
     activeProfile ? loadSnapshot(activeProfile.id) : null
   );
+
+  /**
+   * The build from previous sessions, read once for the same reason as the
+   * snapshot: it has to be in place before usePartSystem initialises.
+   *
+   * An interrupted session wins when both exist — its parts are the same build
+   * plus whatever was earned before the interruption.
+   */
+  const [storedBuild] = useState(() =>
+    activeProfile ? loadBuild(activeProfile.id) : null
+  );
+
+  /**
+   * How each part is turned and sized. Owned here rather than in the building
+   * zone so it can be saved with the rest of the build — the zone reports
+   * changes up as they happen.
+   */
+  const [partTransforms, setPartTransforms] = useState<Record<string, PartTransform>>(
+    () => storedBuild?.transforms ?? {}
+  );
   const [showResumePrompt, setShowResumePrompt] = useState(!!snapshot);
   const [discardedSnapshot, setDiscardedSnapshot] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
+  // Parts belong to a character world, so the saved build's theme has to win
+  // over the profile preference — otherwise a restored build's parts would be
+  // dropped into a world they don't come from.
   const [currentTheme, setCurrentTheme] = useState<Theme>(
-    snapshot?.theme ?? activeProfile?.preferredTheme ?? 'robot'
+    snapshot?.theme ?? storedBuild?.theme ?? activeProfile?.preferredTheme ?? 'robot'
   );
   const {
     awardedParts,
@@ -241,7 +273,7 @@ export function SessionScreen({
     resetPartSystem,
     getUpcomingForCurrentFamily,
     partsSnapshot,
-  } = usePartSystem(currentTheme, snapshot?.parts);
+  } = usePartSystem(currentTheme, snapshot?.parts ?? storedBuild?.parts);
 
   // First-run walkthrough over the real dashboard (replaces the old guide screen)
   const [tourDone, setTourDone] = useState(false);
@@ -315,18 +347,38 @@ export function SessionScreen({
     sessionStartTime,
   ]);
 
+  /**
+   * Keep the build saved as it changes.
+   *
+   * Runs on every parts change rather than only at the end, because "log back
+   * in and it's still there" has to survive the app being killed, not just a
+   * tidy sign-out. Unlike the session snapshot this is never cleared on
+   * finishing — the creation outlives the session that earned it.
+   */
+  useEffect(() => {
+    if (!activeProfile || showResumePrompt) return;
+    if (partsSnapshot.awardedParts.length === 0) return;
+    saveBuild(activeProfile.id, currentTheme, partsSnapshot, partTransforms);
+  }, [activeProfile, showResumePrompt, partsSnapshot, currentTheme, partTransforms]);
+
   const handleResumeSession = useCallback(() => {
     setShowResumePrompt(false);
   }, []);
 
-  /** Throw away the interrupted session and start a brand new one. */
+  /**
+   * Throw away the interrupted session and start a brand new one.
+   *
+   * The build deliberately survives. Declining to resume is a statement about
+   * the reading — "we'll start today's words again" — not a decision to bin a
+   * creation the child may have spent several sessions on. Starting over is
+   * what the Start again button is for, and it says so.
+   */
   const handleStartFresh = useCallback(() => {
     clearSnapshot();
     setDiscardedSnapshot(true);
     setShowResumePrompt(false);
     setSessionStartTime(Date.now());
-    resetPartSystem();
-  }, [resetPartSystem]);
+  }, []);
 
   // Note: bonus transition is now triggered synchronously in the reducer
   // when MARK_WORD/MARK_SKIPPED advances to the bonus word position.
@@ -352,6 +404,27 @@ export function SessionScreen({
     }
   }, [activeProfile, currentWordSet, currentWord, onUpdateProfile]);
 
+  /**
+   * Record how a sentence went, alongside the word-level history.
+   *
+   * Kept in its own list rather than folded into wordHistory: a sentence is
+   * not a word, and mixing them would quietly corrupt every count the recap
+   * makes ("4 of 4 words read alone") the moment sentences started arriving.
+   */
+  const handleMarkSentence = useCallback((sentence: string, status: WordStatus) => {
+    if (!activeProfile || !currentWordSet) return;
+    const attempt: SentenceAttempt = {
+      id: crypto.randomUUID(),
+      sentence,
+      status,
+      setId: currentWordSet.id,
+      phase: currentWordSet.phase,
+      timestamp: Date.now(),
+    };
+    const existing = activeProfile.sentenceHistory ?? [];
+    onUpdateProfile(activeProfile.id, { sentenceHistory: [...existing, attempt] });
+  }, [activeProfile, currentWordSet, onUpdateProfile]);
+
   // Mark set complete if this is the last word
   const maybeMarkSetComplete = useCallback(() => {
     const totalWords = (currentWordSet?.phonicsWords.length ?? CONSTANTS.session.phonicsWordsPerSet) + CONSTANTS.session.bonusWordsPerSet;
@@ -366,7 +439,8 @@ export function SessionScreen({
   const handleCorrect = useCallback((status: WordStatus) => {
     stop(); // Cancel any in-progress speech
     const position = getWordPosition();
-    const paths = awardParts(position);
+    // Reaching for the unaided read pays more; nothing pays zero.
+    const paths = awardParts(position, CONSTANTS.session.partsByStatus[status] ?? 1);
 
     // Play sound for each part dropped
     paths.forEach((_, i) => {
@@ -419,13 +493,25 @@ export function SessionScreen({
     handleEndSession();
   }, [handleEndSession]);
 
+  /**
+   * "Start again" — the one place a build is meant to be destroyed. The child
+   * asked for a new character, so the saved one goes with it; leaving it on
+   * disk would resurrect the old build on the next visit.
+   */
   const handleResetModel = useCallback(() => {
     resetPartSystem();
-  }, [resetPartSystem]);
+    setPartTransforms({});
+    if (activeProfile) clearBuild(activeProfile.id);
+  }, [resetPartSystem, activeProfile]);
 
   const handleChangeTheme = useCallback((newTheme: Theme) => {
     setCurrentTheme(newTheme);
     clearParts(); // Clear building zone when switching themes
+    setPartTransforms({}); // transforms belong to parts that are going away
+    // Parts are specific to a world, so the saved build cannot come along.
+    // Clearing explicitly matters: the save effect skips empty builds, so
+    // without this the previous world's build would sit there and reappear.
+    if (activeProfile) clearBuild(activeProfile.id);
     if (activeProfile && onUpdateTheme) {
       onUpdateTheme(activeProfile.id, newTheme);
     }
@@ -449,6 +535,22 @@ export function SessionScreen({
     [activeProfile, onUpdateReadingAids]
   );
 
+  /**
+   * Reading colour changed from Bloxie's help menu.
+   *
+   * Saved to the profile, not to the session: the colour is a standing
+   * preference for this child, so it survives finishing and is still there
+   * tomorrow. Same field the pick-a-colour screen writes.
+   */
+  const handleChangeReadingColor = useCallback(
+    (hex: string) => {
+      if (activeProfile) {
+        onUpdateProfile(activeProfile.id, { readingColor: hex });
+      }
+    },
+    [activeProfile, onUpdateProfile]
+  );
+
   // Get current reading aids from profile or use defaults
   const readingAids = activeProfile?.readingAids || getDefaultReadingAids();
   const visualPhonemeMarking = activeProfile?.visualPhonemeMarking ?? true;
@@ -465,6 +567,11 @@ export function SessionScreen({
   const sessionAttempts = useMemo(() => {
     return (activeProfile?.wordHistory ?? []).filter(a => a.timestamp >= sessionStartTime);
   }, [activeProfile?.wordHistory, sessionStartTime]);
+
+  /** Sentences marked this session — the recap reports them separately. */
+  const sessionSentences = useMemo(() => {
+    return (activeProfile?.sentenceHistory ?? []).filter(a => a.timestamp >= sessionStartTime);
+  }, [activeProfile?.sentenceHistory, sessionStartTime]);
 
   // Light gamification, derived from real attempts — never invented numbers.
   //  · Stars  = every word read this session. Nothing is ever "wrong", so every
@@ -503,14 +610,48 @@ export function SessionScreen({
     };
     const existing = activeProfile.wordHistory ?? [];
     onUpdateProfile(activeProfile.id, { wordHistory: [...existing, attempt] });
-  }, [activeProfile, onUpdateProfile]);
+
+    /**
+     * The comeback bonus.
+     *
+     * Ahmed's point stands: if every outcome pays the same, there is no reason
+     * to reach for the harder, unaided read. His proposed fix — pay less when
+     * a child had help — was not built, for three reasons. The parent does the
+     * marking, so tying the reward to the mark gives them a reason to report
+     * "did it alone" when it wasn't, and parent reports are the only data this
+     * app has. It also contradicts Harriet in the same round, where a
+     * six-year-old already finds needing help embarrassing. And it argues
+     * against the Zone of Proximal Development, which says the assisted read
+     * is where the learning happens.
+     *
+     * So the extra reward goes to *growth* rather than status: a word that
+     * needed help earlier and is read alone now pays a bonus. It rewards
+     * exactly the behaviour Ahmed wants — pushing for the unaided read — and
+     * no child is ever paid less for having been helped.
+     */
+    const cameBack =
+      status === 'independent' &&
+      existing.some(
+        a =>
+          a.word === word &&
+          a.timestamp >= sessionStartTime &&
+          (a.status === 'practice' || a.status === 'skipped'),
+      );
+
+    if (cameBack) {
+      const paths = awardParts('bonus');
+      paths.forEach((_, i) => {
+        setTimeout(() => playObjectDrop(), i * CONSTANTS.session.objectDropDelayMs);
+      });
+    }
+  }, [activeProfile, onUpdateProfile, sessionStartTime, awardParts, playObjectDrop]);
 
   return (
     // pb-24 on mobile keeps content clear of the floating pill tab bar
     <div className="h-screen flex flex-col pb-24 md:pb-0 md:flex-row md:gap-2 md:p-2">
       {/* Reading Zone */}
       <div
-        className={`min-h-0 min-w-0 md:flex-[45] md:rounded-[36px] md:overflow-hidden ${activeTab === 'reading' ? 'flex-1' : 'hidden md:block'}`}
+        className={`min-h-0 min-w-0 md:flex-[55] md:rounded-[36px] md:overflow-hidden ${activeTab === 'reading' ? 'flex-1' : 'hidden md:block'}`}
         style={{ background: bgColor }}
       >
         <ReadingZone
@@ -535,16 +676,19 @@ export function SessionScreen({
           onCompleteStory={handleCompleteStory}
           onEndPreBonusBreak={endPreBonusBreak}
           onDismissBonusTransition={dismissBonusTransition}
+          onMarkSentence={handleMarkSentence}
           onSpeak={speak}
           onSpeakStoryWithHighlight={speakStoryWithHighlight}
           onStopStory={stop}
           profileName={profileName}
           sessionAttempts={sessionAttempts}
+          sessionSentences={sessionSentences}
           wordSets={state.wordSets}
           onExitSession={handleFinish}
           onUpdateWordStatus={handleUpdateWordStatus}
           onPersistPracticeAttempt={handlePersistPracticeAttempt}
           onUpdateReadingAids={handleUpdateReadingAids}
+          onChangeReadingColor={handleChangeReadingColor}
           onTogglePhonemeMarking={handleTogglePhonemeMarking}
           theme={currentTheme}
           onChangeTheme={handleChangeTheme}
@@ -555,7 +699,11 @@ export function SessionScreen({
       </div>
 
       {/* Building Zone */}
-      <div className={`min-h-0 min-w-0 md:flex-[55] md:rounded-[19px] bg-[#F2F2F2] ${activeTab === 'building' ? 'flex-1' : 'hidden md:block'}`}>
+      {/* 55/45 in the reading panel's favour, matching CONSTANTS.layout — the
+          split was the other way round, which is why long words like "mushroom"
+          ran out of room first. The build scene loses least from being narrower;
+          the word can't shrink much before it stops being readable. */}
+      <div className={`min-h-0 min-w-0 md:flex-[45] md:rounded-[19px] bg-[#F2F2F2] ${activeTab === 'building' ? 'flex-1' : 'hidden md:block'}`}>
         <BuildingZone
           theme={currentTheme}
           parts={awardedParts}
@@ -570,6 +718,8 @@ export function SessionScreen({
           upcomingParts={getUpcomingForCurrentFamily()}
           stars={gameStats.stars}
           streak={gameStats.streak}
+          initialTransforms={partTransforms}
+          onTransformsChange={setPartTransforms}
         />
       </div>
 

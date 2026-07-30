@@ -41,7 +41,7 @@ const GUIDE_CARDS: GuideCard[] = [
       {
         icon: '💬',
         name: 'Tips for Grownups',
-        description: 'Tap the blue badge to see how to help your child sound out the current word.',
+        description: 'Tap Bloxie, then "Break it down", to see how to help your child sound out the current word.',
       },
       {
         icon: '🔊',
@@ -218,7 +218,7 @@ export function GuideContent({ mode, onComplete }: GuideContentProps) {
         )}
         <button
           onClick={isLast ? onComplete : () => goTo(currentCard + 1)}
-          className="flex-1 py-3 px-4 rounded-xl font-bold text-lg bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700 transition-colors"
+          className="flex-1 py-3 px-4 rounded-xl font-bold text-lg bg-[#F5851F] text-white hover:bg-[#e0761a] active:bg-[#cf6c14] transition-colors"
         >
           {isLast ? 'Done' : 'Next'}
         </button>

@@ -9,39 +9,84 @@
         "word": "spoon",
         "teachingTip": "s-p-oo-n → 'oo' makes the long /oo/ sound. Blend: sp-oo-n → spoon",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "p", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "school",
-        "teachingTip": "s-ch-oo-l → 'ch' is a digraph, 'oo' makes the long /oo/ sound. Blend: s-ch-oo-l → school",
+        "teachingTip": "s-ch-oo-l → 'ch' makes one sound, 'oo' makes the long /oo/ sound. Blend: s-ch-oo-l → school",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "ch", "type": "digraph" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "ch",
+            "type": "digraph"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "tooth",
-        "teachingTip": "t-oo-th → 'oo' makes the long /oo/ sound, 'th' is a digraph. Blend: t-oo-th → tooth",
+        "teachingTip": "t-oo-th → 'oo' makes the long /oo/ sound, 'th' makes one sound. Blend: t-oo-th → tooth",
         "segments": [
-          { "chars": "t", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "th", "type": "digraph" }
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "th",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "proof",
         "teachingTip": "p-r-oo-f → 'oo' makes the long /oo/ sound. Blend: pr-oo-f → proof",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "f", "type": "single" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "f",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -59,47 +104,110 @@
     "phonicsWords": [
       {
         "word": "scooter",
-        "teachingTip": "s-c-oo-t-er → 'oo' makes the long /oo/ sound, 'er' is a digraph. Blend: sc-oo-t-er → scooter",
+        "teachingTip": "s-c-oo-t-er → 'oo' makes the long /oo/ sound, 'er' makes one sound. Blend: sc-oo-t-er → scooter",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "c", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "t", "type": "single" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "balloon",
-        "teachingTip": "b-a-ll-oo-n → 'll' is a digraph, 'oo' makes the long /oo/ sound. Blend: b-a-ll-oo-n → balloon",
+        "teachingTip": "b-a-ll-oo-n → 'll' makes one sound, 'oo' makes the long /oo/ sound. Blend: b-a-ll-oo-n → balloon",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "a", "type": "single" },
-          { "chars": "ll", "type": "digraph" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "ll",
+            "type": "digraph"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "cartoon",
-        "teachingTip": "c-ar-t-oo-n → 'ar' is a digraph, 'oo' makes the long /oo/ sound. Blend: c-ar-t-oo-n → cartoon",
+        "teachingTip": "c-ar-t-oo-n → 'ar' makes one sound, 'oo' makes the long /oo/ sound. Blend: c-ar-t-oo-n → cartoon",
         "segments": [
-          { "chars": "c", "type": "single" },
-          { "chars": "ar", "type": "digraph" },
-          { "chars": "t", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "ar",
+            "type": "digraph"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "mushroom",
-        "teachingTip": "m-u-sh-r-oo-m → 'sh' is a digraph, 'oo' makes the long /oo/ sound. Blend: m-u-sh-r-oo-m → mushroom",
+        "teachingTip": "m-u-sh-r-oo-m → 'sh' makes one sound, 'oo' makes the long /oo/ sound. Blend: m-u-sh-r-oo-m → mushroom",
         "segments": [
-          { "chars": "m", "type": "single" },
-          { "chars": "u", "type": "single" },
-          { "chars": "sh", "type": "digraph" },
-          { "chars": "r", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "m", "type": "single" }
+          {
+            "chars": "m",
+            "type": "single"
+          },
+          {
+            "chars": "u",
+            "type": "single"
+          },
+          {
+            "chars": "sh",
+            "type": "digraph"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "m",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -119,38 +227,80 @@
         "word": "stood",
         "teachingTip": "s-t-oo-d → 'oo' makes the short /oo/ sound (like 'book'). Blend: st-oo-d → stood",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "t", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "shook",
-        "teachingTip": "sh-oo-k → 'sh' is a digraph, 'oo' makes the short /oo/ sound. Blend: sh-oo-k → shook",
+        "teachingTip": "sh-oo-k → 'sh' makes one sound, 'oo' makes the short /oo/ sound. Blend: sh-oo-k → shook",
         "segments": [
-          { "chars": "sh", "type": "digraph" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "k", "type": "single" }
+          {
+            "chars": "sh",
+            "type": "digraph"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "brook",
         "teachingTip": "b-r-oo-k → 'oo' makes the short /oo/ sound. Blend: br-oo-k → brook",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "k", "type": "single" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "hook",
         "teachingTip": "h-oo-k → 'oo' makes the short /oo/ sound. Blend: h-oo-k → hook",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "k", "type": "single" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -170,40 +320,88 @@
         "word": "crooked",
         "teachingTip": "c-r-oo-k-e-d → 'oo' makes the short /oo/ sound. Blend: cr-oo-k-e-d → crooked",
         "segments": [
-          { "chars": "c", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "k", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "k",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "hood",
         "teachingTip": "h-oo-d → 'oo' makes the short /oo/ sound. Blend: h-oo-d → hood",
         "segments": [
-          { "chars": "h", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "h",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "wool",
         "teachingTip": "w-oo-l → 'oo' makes the short /oo/ sound. Blend: w-oo-l → wool",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "stood",
         "teachingTip": "s-t-oo-d → 'oo' makes the short /oo/ sound. Blend: st-oo-d → stood",
         "segments": [
-          { "chars": "s", "type": "single" },
-          { "chars": "t", "type": "single" },
-          { "chars": "oo", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "s",
+            "type": "single"
+          },
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "oo",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -223,39 +421,84 @@
         "word": "crowd",
         "teachingTip": "c-r-ow-d → 'ow' makes the loud /ow/ sound. Blend: cr-ow-d → crowd",
         "segments": [
-          { "chars": "c", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "brown",
         "teachingTip": "b-r-ow-n → 'ow' makes the loud /ow/ sound. Blend: br-ow-n → brown",
         "segments": [
-          { "chars": "b", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "n", "type": "single" }
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "flower",
-        "teachingTip": "f-l-ow-er → 'ow' makes the loud /ow/ sound, 'er' is a digraph. Blend: fl-ow-er → flower",
+        "teachingTip": "f-l-ow-er → 'ow' makes the loud /ow/ sound, 'er' makes one sound. Blend: fl-ow-er → flower",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "power",
-        "teachingTip": "p-ow-er → 'ow' makes the loud /ow/ sound, 'er' is a digraph. Blend: p-ow-er → power",
+        "teachingTip": "p-ow-er → 'ow' makes the loud /ow/ sound, 'er' makes one sound. Blend: p-ow-er → power",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -273,40 +516,82 @@
     "phonicsWords": [
       {
         "word": "tower",
-        "teachingTip": "t-ow-er → 'ow' makes the loud /ow/ sound, 'er' is a digraph. Blend: t-ow-er → tower",
+        "teachingTip": "t-ow-er → 'ow' makes the loud /ow/ sound, 'er' makes one sound. Blend: t-ow-er → tower",
         "segments": [
-          { "chars": "t", "type": "single" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "t",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "shower",
-        "teachingTip": "sh-ow-er → 'sh' is a digraph, 'ow' makes the loud /ow/ sound, 'er' is a digraph. Blend: sh-ow-er → shower",
+        "teachingTip": "sh-ow-er → 'sh' makes one sound, 'ow' makes the loud /ow/ sound, 'er' makes one sound. Blend: sh-ow-er → shower",
         "segments": [
-          { "chars": "sh", "type": "digraph" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "er", "type": "digraph" }
+          {
+            "chars": "sh",
+            "type": "digraph"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "er",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "vowel",
         "teachingTip": "v-ow-e-l → 'ow' makes the loud /ow/ sound. Blend: v-ow-e-l → vowel",
         "segments": [
-          { "chars": "v", "type": "single" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "e", "type": "single" },
-          { "chars": "l", "type": "single" }
+          {
+            "chars": "v",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          }
         ]
       },
       {
         "word": "crowd",
         "teachingTip": "c-r-ow-d → 'ow' makes the loud /ow/ sound. Blend: cr-ow-d → crowd",
         "segments": [
-          { "chars": "c", "type": "single" },
-          { "chars": "r", "type": "single" },
-          { "chars": "ow", "type": "digraph" },
-          { "chars": "d", "type": "single" }
+          {
+            "chars": "c",
+            "type": "single"
+          },
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          }
         ]
       }
     ],
@@ -324,43 +609,94 @@
     "phonicsWords": [
       {
         "word": "follow",
-        "teachingTip": "f-o-ll-ow → 'll' is a digraph, 'ow' makes the slow /oh/ sound. Blend: f-o-ll-ow → follow",
+        "teachingTip": "f-o-ll-ow → 'll' makes one sound, 'ow' makes the slow /oh/ sound. Blend: f-o-ll-ow → follow",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ll", "type": "digraph" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ll",
+            "type": "digraph"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "window",
         "teachingTip": "w-i-n-d-ow → 'ow' makes the slow /oh/ sound. Blend: w-i-n-d-ow → window",
         "segments": [
-          { "chars": "w", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "n", "type": "single" },
-          { "chars": "d", "type": "single" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "w",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "shadow",
-        "teachingTip": "sh-a-d-ow → 'sh' is a digraph, 'ow' makes the slow /oh/ sound. Blend: sh-a-d-ow → shadow",
+        "teachingTip": "sh-a-d-ow → 'sh' makes one sound, 'ow' makes the slow /oh/ sound. Blend: sh-a-d-ow → shadow",
         "segments": [
-          { "chars": "sh", "type": "digraph" },
-          { "chars": "a", "type": "single" },
-          { "chars": "d", "type": "single" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "sh",
+            "type": "digraph"
+          },
+          {
+            "chars": "a",
+            "type": "single"
+          },
+          {
+            "chars": "d",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "elbow",
         "teachingTip": "e-l-b-ow → 'ow' makes the slow /oh/ sound. Blend: e-l-b-ow → elbow",
         "segments": [
-          { "chars": "e", "type": "single" },
-          { "chars": "l", "type": "single" },
-          { "chars": "b", "type": "single" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "l",
+            "type": "single"
+          },
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       }
     ],
@@ -378,43 +714,94 @@
     "phonicsWords": [
       {
         "word": "rainbow",
-        "teachingTip": "r-ai-n-b-ow → 'ai' is a digraph, 'ow' makes the slow /oh/ sound. Blend: r-ai-n-b-ow → rainbow",
+        "teachingTip": "r-ai-n-b-ow → 'ai' makes one sound, 'ow' makes the slow /oh/ sound. Blend: r-ai-n-b-ow → rainbow",
         "segments": [
-          { "chars": "r", "type": "single" },
-          { "chars": "ai", "type": "digraph" },
-          { "chars": "n", "type": "single" },
-          { "chars": "b", "type": "single" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "r",
+            "type": "single"
+          },
+          {
+            "chars": "ai",
+            "type": "digraph"
+          },
+          {
+            "chars": "n",
+            "type": "single"
+          },
+          {
+            "chars": "b",
+            "type": "single"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "yellow",
-        "teachingTip": "y-e-ll-ow → 'll' is a digraph, 'ow' makes the slow /oh/ sound. Blend: y-e-ll-ow → yellow",
+        "teachingTip": "y-e-ll-ow → 'll' makes one sound, 'ow' makes the slow /oh/ sound. Blend: y-e-ll-ow → yellow",
         "segments": [
-          { "chars": "y", "type": "single" },
-          { "chars": "e", "type": "single" },
-          { "chars": "ll", "type": "digraph" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "y",
+            "type": "single"
+          },
+          {
+            "chars": "e",
+            "type": "single"
+          },
+          {
+            "chars": "ll",
+            "type": "digraph"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "pillow",
-        "teachingTip": "p-i-ll-ow → 'll' is a digraph, 'ow' makes the slow /oh/ sound. Blend: p-i-ll-ow → pillow",
+        "teachingTip": "p-i-ll-ow → 'll' makes one sound, 'ow' makes the slow /oh/ sound. Blend: p-i-ll-ow → pillow",
         "segments": [
-          { "chars": "p", "type": "single" },
-          { "chars": "i", "type": "single" },
-          { "chars": "ll", "type": "digraph" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "p",
+            "type": "single"
+          },
+          {
+            "chars": "i",
+            "type": "single"
+          },
+          {
+            "chars": "ll",
+            "type": "digraph"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       },
       {
         "word": "follow",
-        "teachingTip": "f-o-ll-ow → 'll' is a digraph, 'ow' makes the slow /oh/ sound. Blend: f-o-ll-ow → follow",
+        "teachingTip": "f-o-ll-ow → 'll' makes one sound, 'ow' makes the slow /oh/ sound. Blend: f-o-ll-ow → follow",
         "segments": [
-          { "chars": "f", "type": "single" },
-          { "chars": "o", "type": "single" },
-          { "chars": "ll", "type": "digraph" },
-          { "chars": "ow", "type": "digraph" }
+          {
+            "chars": "f",
+            "type": "single"
+          },
+          {
+            "chars": "o",
+            "type": "single"
+          },
+          {
+            "chars": "ll",
+            "type": "digraph"
+          },
+          {
+            "chars": "ow",
+            "type": "digraph"
+          }
         ]
       }
     ],

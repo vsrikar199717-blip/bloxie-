@@ -15,9 +15,12 @@ interface ControlButtonProps {
   onClick: () => void;
 }
 
+// Warm palette only. The cool controls (blue Rotate, purple Flip) were the last
+// cool CTAs left in the app — every other action surface is orange/amber, and
+// they read as borrowed from a different product.
 const colorMap: Record<string, string> = {
-  blue: 'bg-blue-500 active:bg-blue-600',
-  purple: 'bg-purple-500 active:bg-purple-600',
+  blue: 'bg-[#F5851F] active:bg-[#e0761a]',
+  purple: 'bg-[#E8A33D] active:bg-[#d8932e]',
   green: 'bg-green-500 active:bg-green-600',
   orange: 'bg-orange-500 active:bg-orange-600',
   gray: 'bg-gray-500 active:bg-gray-600',
