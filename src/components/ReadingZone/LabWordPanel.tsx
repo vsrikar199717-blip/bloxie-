@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ReadingGuide } from '../ui/ReadingGuide';
 import { BloxieCharacter } from '../ui/BloxieCharacter';
 import { MARK_ORDER, STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
+import { READING_COLORS } from '../../utils/readingColors';
 import type { WordSegment, WordStatus } from '../../types';
 import type { ReadingAids, Theme } from '../../types/profile';
 
@@ -30,6 +31,8 @@ interface LabWordPanelProps {
   onEndSession: () => void;
   onUpdateReadingAids: (aids: ReadingAids) => void;
   onTogglePhonemeMarking: () => void;
+  /** Change the reading background mid-session, from Bloxie's help menu. */
+  onChangeReadingColor: (hex: string) => void;
   onSpeak: () => void;
   profileName: string;
   theme?: Theme;
@@ -55,6 +58,7 @@ export function LabWordPanel({
   onEndSession,
   onUpdateReadingAids,
   onTogglePhonemeMarking,
+  onChangeReadingColor,
   onSpeak,
   profileName,
   theme = 'robot',
@@ -415,10 +419,15 @@ export function LabWordPanel({
           </div>
         )}
 
-        {/* Sound it out, on its own. The ‹ › word-nav circles that used to flank
-            it are gone: the panel reads calmer with a single obvious action, and
-            the "how did it go" pills are what move the session along. */}
-        <div className="mt-7 md:mt-9 flex flex-col items-center gap-3">
+        {/* The two things to reach for when the reading stalls, side by side.
+            The ‹ › word-nav circles that used to flank "Sound it out" are gone —
+            the "how did it go" pills are what move the session along.
+
+            One row rather than a stack: stacking them left a band of dead space
+            either side of the button and pushed the grown-up's guidance further
+            down the panel. Hierarchy is carried by weight and colour, not by
+            vertical order, so nothing is lost by sitting them together. */}
+        <div className="mt-7 md:mt-9 flex flex-row flex-wrap items-center justify-center gap-3 md:gap-4">
           <button
             onClick={soundOut}
             data-tour="soundout"
@@ -433,11 +442,10 @@ export function LabWordPanel({
               the evaluated build there was no way to pass on a word at all —
               the feedback that it "wasn't very obvious" was generous.
 
-              It sits under the word, where a grown-up looks when the reading
-              has stalled, and it is quieter than "Sound it out": passing is
-              the second thing to reach for, after trying the sounds. The
-              wording is the shared one, so a word skipped here appears in the
-              recap under exactly the same heading. */}
+              Sits to the right of "Sound it out" and stays deliberately quieter
+              than it: passing is the second thing to reach for, after trying the
+              sounds. The wording is the shared one, so a word skipped here
+              appears in the recap under exactly the same heading. */}
           <button
             onClick={onSkip}
             data-tour="skip"
@@ -574,6 +582,43 @@ export function LabWordPanel({
                         active={visualPhonemeMarking}
                         onClick={onTogglePhonemeMarking}
                       />
+                    </div>
+
+                    {/* Reading colour, changeable here rather than only on the
+                        screen shown once before the first session — which had
+                        promised "you can change it any time" with no way to.
+                        It belongs with the other aids: the background colour is
+                        a reading aid, not decoration.
+
+                        Swatches, not a colour wheel: five warm backgrounds with
+                        evidence behind them beat an arbitrary hex, and tapping
+                        one applies it instantly so the effect is visible on the
+                        word behind this menu. */}
+                    <div className="mt-3 pt-3 border-t border-black/5">
+                      <div className="px-3 pb-2 text-[13px] font-bold text-[#8A8594] tracking-wide">
+                        READING COLOUR
+                      </div>
+                      <div className="px-3 pb-1 flex gap-2">
+                        {READING_COLORS.map(col => {
+                          const chosen = col.hex.toLowerCase() === bgColor.toLowerCase();
+                          return (
+                            <button
+                              key={col.hex}
+                              onClick={() => onChangeReadingColor(col.hex)}
+                              aria-label={col.name}
+                              aria-pressed={chosen}
+                              title={col.name}
+                              className="w-9 h-9 rounded-xl transition active:scale-95"
+                              style={{
+                                background: col.hex,
+                                boxShadow: chosen
+                                  ? '0 0 0 3px #2B2A32'
+                                  : '0 0 0 1px rgba(43,42,50,.12)',
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 </div>

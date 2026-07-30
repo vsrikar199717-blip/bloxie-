@@ -1,27 +1,19 @@
 import { useState } from 'react';
+import { READING_COLORS } from '../utils/readingColors';
 
 /**
  * Reading-colour picker shown before the game starts. Coloured backgrounds are
  * a research-backed reading aid (reduce visual stress / glare). The chosen
  * colour becomes the reading panel background.
+ *
+ * The palette lives in `utils/readingColors.ts`, shared with the swatches in
+ * Bloxie's help menu — the colour can be changed mid-session from there, which
+ * is what "you can change it any time" below promises.
  */
-
-type Swatch = { name: string; hex: string; tag: string; desc: string };
-
-const COLORS: Swatch[] = [
-  { name: 'Butter', hex: '#FBF1BE', tag: 'WARM · RESEARCH-BACKED', desc: 'warm & cheerful' },
-  { name: 'Peach', hex: '#FFE0CC', tag: 'WARM · RESEARCH-BACKED', desc: 'gentle, playful, very readable' },
-  { name: 'Apricot', hex: '#FCE7C7', tag: 'WARM', desc: 'soft & warm' },
-  { name: 'Blush', hex: '#FCE0E8', tag: 'SOFT', desc: 'calm & friendly' },
-  { name: 'Mint', hex: '#DFF3E4', tag: 'COOL', desc: 'fresh & soothing' },
-  { name: 'Sky', hex: '#DDEBFB', tag: 'COOL', desc: 'cool & focusing' },
-  { name: 'Lavender', hex: '#EAE2FB', tag: 'COOL', desc: 'calm & dreamy' },
-  { name: 'Cream', hex: '#FBF3E8', tag: 'NEUTRAL', desc: 'low-glare & neutral' },
-];
 
 export function ColorPicker({ onChoose }: { onChoose: (hex: string) => void }) {
   const [i, setI] = useState(1); // default: Peach
-  const c = COLORS[i];
+  const c = READING_COLORS[i];
 
   return (
     <div className="h-screen w-full bg-white flex items-center justify-center p-6 overflow-y-auto">
@@ -33,7 +25,7 @@ export function ColorPicker({ onChoose }: { onChoose: (hex: string) => void }) {
 
         {/* Swatches */}
         <div className="flex gap-3 flex-wrap mb-7">
-          {COLORS.map((col, idx) => (
+          {READING_COLORS.map((col, idx) => (
             <button
               key={col.hex}
               onClick={() => setI(idx)}
@@ -56,8 +48,11 @@ export function ColorPicker({ onChoose }: { onChoose: (hex: string) => void }) {
           </div>
         </div>
 
+        {/* Name and plain-language description only. The hex code that used to
+            sit here told a grown-up choosing a background for a 5-year-old
+            nothing they could act on. */}
         <div className="mt-3 text-[#555]">
-          <b>{c.name}</b> <span className="text-[#aaa]">{c.hex}</span> — {c.desc}
+          <b>{c.name}</b> — {c.desc}
         </div>
 
         <button

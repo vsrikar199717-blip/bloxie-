@@ -534,6 +534,22 @@ export function SessionScreen({
     [activeProfile, onUpdateReadingAids]
   );
 
+  /**
+   * Reading colour changed from Bloxie's help menu.
+   *
+   * Saved to the profile, not to the session: the colour is a standing
+   * preference for this child, so it survives finishing and is still there
+   * tomorrow. Same field the pick-a-colour screen writes.
+   */
+  const handleChangeReadingColor = useCallback(
+    (hex: string) => {
+      if (activeProfile) {
+        onUpdateProfile(activeProfile.id, { readingColor: hex });
+      }
+    },
+    [activeProfile, onUpdateProfile]
+  );
+
   // Get current reading aids from profile or use defaults
   const readingAids = activeProfile?.readingAids || getDefaultReadingAids();
   const visualPhonemeMarking = activeProfile?.visualPhonemeMarking ?? true;
@@ -671,6 +687,7 @@ export function SessionScreen({
           onUpdateWordStatus={handleUpdateWordStatus}
           onPersistPracticeAttempt={handlePersistPracticeAttempt}
           onUpdateReadingAids={handleUpdateReadingAids}
+          onChangeReadingColor={handleChangeReadingColor}
           onTogglePhonemeMarking={handleTogglePhonemeMarking}
           theme={currentTheme}
           onChangeTheme={handleChangeTheme}

@@ -49,6 +49,7 @@ interface ReadingZoneProps {
   onPersistPracticeAttempt: (word: string, status: WordAttempt['status'], setId: string, phase: number) => void;
   // Mobile reading aids callbacks
   onUpdateReadingAids: (aids: ReadingAids) => void;
+  onChangeReadingColor: (hex: string) => void;
   onTogglePhonemeMarking: () => void;
   theme?: Theme;
   onChangeTheme?: (theme: Theme) => void;
@@ -91,6 +92,7 @@ export function ReadingZone({
   onUpdateWordStatus,
   onPersistPracticeAttempt,
   onUpdateReadingAids,
+  onChangeReadingColor,
   onTogglePhonemeMarking,
   theme,
   onChangeTheme,
@@ -189,6 +191,7 @@ export function ReadingZone({
           onGoBack={onGoBack}
           onEndSession={onEndSession}
           onUpdateReadingAids={onUpdateReadingAids}
+          onChangeReadingColor={onChangeReadingColor}
           onTogglePhonemeMarking={onTogglePhonemeMarking}
           onSpeak={() => onSpeak(currentWord)}
           profileName={profileName}
