@@ -5,7 +5,7 @@
    child's avatar, so a child is recognised by the same illustration throughout.
 
    Deliberately NOT the flat yellow page + stock-blue buttons these screens used
-   to have — that was a different app. */
+   to have - that was a different app. */
 
 .settings-step {
   width: 100%;
@@ -65,7 +65,7 @@
   width: 84px;
 }
 
-/* ===== Return to session — the one loud, warm CTA ===== */
+/* ===== Return to session - the one loud, warm CTA ===== */
 .settings-resume {
   display: flex;
   align-items: center;
@@ -107,7 +107,7 @@
   margin: 0 0 12px 4px;
 }
 
-/* ===== Child row — the who-card, reused ===== */
+/* ===== Child row - the who-card, reused ===== */
 .settings-child {
   display: flex;
   align-items: center;
@@ -225,7 +225,7 @@
   margin: 0 0 18px 0;
 }
 
-/* ===== Danger zone — quiet until confirmed ===== */
+/* ===== Danger zone - quiet until confirmed ===== */
 .settings-danger {
   padding: 0;
   border: none;
@@ -320,7 +320,7 @@
   outline: none;
 }
 
-/* Year cards — the plants stand in for each year, as they do on onboarding */
+/* Year cards - the plants stand in for each year, as they do on onboarding */
 .settings-years {
   display: flex;
   gap: 10px;
@@ -433,7 +433,7 @@
   line-height: 1.5;
 }
 
-/* Save — the one primary action on the page */
+/* Save - the one primary action on the page */
 .settings-save {
   width: 100%;
   padding: 16px;

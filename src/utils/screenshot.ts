@@ -13,7 +13,7 @@ export interface CaptureOptions {
    * Background behind the parts. Defaults to white, which is what a saved
    * photo wants.
    *
-   * Pass null to keep it transparent — a sticker has to be the creature and
+   * Pass null to keep it transparent - a sticker has to be the creature and
    * nothing else. Filling white here would stick a white rectangle onto the 3D
    * object instead of the monster.
    */
@@ -28,10 +28,10 @@ export interface CaptureOptions {
   trim?: boolean;
   /**
    * Include the themed scenery behind the build. Defaults to true, which is
-   * what a saved photo wants — the creature standing in its world.
+   * what a saved photo wants - the creature standing in its world.
    *
    * A sticker wants the opposite: just the thing the child made. The backdrop
-   * is a full-bleed image, so leaving it in also defeats `trim` — the bounds
+   * is a full-bleed image, so leaving it in also defeats `trim` - the bounds
    * come out as the entire canvas every time.
    */
   includeBackdrop?: boolean;

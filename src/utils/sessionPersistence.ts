@@ -26,7 +26,7 @@ export interface SessionSnapshot {
   version: number;
   profileId: string;
   savedAt: number;
-  /** When the session originally began — the recap uses it to select attempts. */
+  /** When the session originally began - the recap uses it to select attempts. */
   startedAt: number;
   theme: Theme;
   session: SessionState;
@@ -42,7 +42,7 @@ export function saveSnapshot(snapshot: SessionSnapshot): void {
     localStorage.setItem(SESSION_KEY, JSON.stringify(snapshot));
   } catch (e) {
     // Quota exceeded or storage disabled (private mode). Losing resume is bad
-    // but not fatal — the session in memory carries on working.
+    // but not fatal - the session in memory carries on working.
     console.error('Failed to save session:', e);
   }
 }
@@ -50,7 +50,7 @@ export function saveSnapshot(snapshot: SessionSnapshot): void {
 /**
  * Returns the saved session for this profile, or null when there is nothing
  * worth resuming. A snapshot is discarded when it belongs to another child,
- * is from an older app version, is stale, or has no words read yet — resuming
+ * is from an older app version, is stale, or has no words read yet - resuming
  * into a session with nothing in it would just be a confusing detour.
  */
 export function loadSnapshot(profileId: string): SessionSnapshot | null {

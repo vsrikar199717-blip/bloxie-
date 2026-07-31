@@ -9,7 +9,7 @@ export interface WordSegment {
   phoneme?: string;
   /** For split digraphs: 0-indexed character positions of the two vowel letters in the full word */
   positions?: [number, number];
-  /** For tricky words — false if non-standard pronunciation */
+  /** For tricky words - false if non-standard pronunciation */
   decodable?: boolean;
   /** Explanation for tricky parts */
   note?: string;
@@ -70,7 +70,7 @@ export interface SessionState {
  *
  * The wording matters even here. An earlier version described this as the
  * child "struggling", and language that starts in a code comment ends up on
- * screen — which is how "needed a little help" reached a six-year-old who
+ * screen - which is how "needed a little help" reached a six-year-old who
  * found it embarrassing.
  * All three award a monster part. Skip is a separate action and awards none.
  */

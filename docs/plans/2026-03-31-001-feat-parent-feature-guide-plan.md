@@ -26,7 +26,7 @@ Parents sit with their child during reading sessions but have no way to learn wh
 
 ## Scope Boundaries
 
-- No animated illustrations or screenshots within the guide — text and icons only
+- No animated illustrations or screenshots within the guide - text and icons only
 - No in-context coach marks or tooltips pointing at specific UI elements
 - No changes to the existing TeachingTipBadge component
 - No feature education for the Settings/Parent Mode screens
@@ -36,17 +36,17 @@ Parents sit with their child during reading sessions but have no way to learn wh
 
 ### Relevant Code and Patterns
 
-- `src/types/profile.ts` — `ChildProfile` interface; add boolean fields here with migration defaults
-- `src/hooks/useStorage.ts` — `migrateProfile` function (lines 47-79) shows pattern for defaulting new fields via nullish coalescing
-- `src/App.tsx` — `Screen` union type (lines 12-19) and `handleSelectTheme` (lines 76-82) are the insertion points
-- `src/components/ReadingZone/BonusTransition.tsx` — Existing full-screen overlay pattern (`fixed inset-0`, z-index 10000, tap to dismiss)
-- `src/components/ui/TeachingTipBadge.tsx` — Existing backdrop pattern for closeable popovers
-- `src/components/ReadingZone/ReadingAidsToolbar.tsx` — Toolbar button pattern (`.toolbar-btn` class, icon + label)
-- `src/components/ReadingZone/storyScreen.css` — Toolbar CSS classes
+- `src/types/profile.ts` - `ChildProfile` interface; add boolean fields here with migration defaults
+- `src/hooks/useStorage.ts` - `migrateProfile` function (lines 47-79) shows pattern for defaulting new fields via nullish coalescing
+- `src/App.tsx` - `Screen` union type (lines 12-19) and `handleSelectTheme` (lines 76-82) are the insertion points
+- `src/components/ReadingZone/BonusTransition.tsx` - Existing full-screen overlay pattern (`fixed inset-0`, z-index 10000, tap to dismiss)
+- `src/components/ui/TeachingTipBadge.tsx` - Existing backdrop pattern for closeable popovers
+- `src/components/ReadingZone/ReadingAidsToolbar.tsx` - Toolbar button pattern (`.toolbar-btn` class, icon + label)
+- `src/components/ReadingZone/storyScreen.css` - Toolbar CSS classes
 
 ### Institutional Learnings
 
-- Avoid `position: absolute` with manual coordinate calculations for overlays that interact with text — prefer relative positioning within shared containers (from phoneme mark alignment fix)
+- Avoid `position: absolute` with manual coordinate calculations for overlays that interact with text - prefer relative positioning within shared containers (from phoneme mark alignment fix)
 
 ## Key Technical Decisions
 
@@ -69,8 +69,8 @@ Parents sit with their child during reading sessions but have no way to learn wh
 
 ### Deferred to Implementation
 
-- Exact card copy wording — draft during implementation, guided by R4 tone requirements
-- Touch swipe thresholds and animation timing — tune during implementation based on feel
+- Exact card copy wording - draft during implementation, guided by R4 tone requirements
+- Touch swipe thresholds and animation timing - tune during implementation based on feel
 
 ## Implementation Units
 
@@ -219,15 +219,15 @@ Parents sit with their child during reading sessions but have no way to learn wh
 ## System-Wide Impact
 
 - **Interaction graph:** `App.tsx` gains a new screen transition and handler. `SessionScreen` gains modal state that must reset on settings navigation. `ReadingZone` and `ReadingAidsToolbar` gain a new callback prop.
-- **Error propagation:** No new error paths — all changes are UI state management.
+- **Error propagation:** No new error paths - all changes are UI state management.
 - **State lifecycle risks:** The help modal's open state lives in `SessionScreen`, which stays mounted during settings navigation. The `onOpenSettings` handler must close the modal to prevent stale overlay state.
 - **API surface parity:** No API. No other interfaces affected.
-- **Integration coverage:** The key integration scenario is the walkthrough-to-session transition — the theme must be set before session loads, and `hasSeenParentGuide` must be persisted before navigating away.
+- **Integration coverage:** The key integration scenario is the walkthrough-to-session transition - the theme must be set before session loads, and `hasSeenParentGuide` must be persisted before navigating away.
 
 ## Risks & Dependencies
 
 - **Touch swipe implementation**: Hand-rolling swipe without a library may feel rough on first pass. Mitigated by keeping the interaction simple (4 cards, horizontal only) and tuning thresholds during implementation.
-- **Toolbar space**: Adding a 5th button to the vertical toolbar may crowd the sidebar on shorter screens. Mitigated by the existing `flex-1` spacer which pushes Settings to the bottom — the help button sits with the other aids at the top.
+- **Toolbar space**: Adding a 5th button to the vertical toolbar may crowd the sidebar on shorter screens. Mitigated by the existing `flex-1` spacer which pushes Settings to the bottom - the help button sits with the other aids at the top.
 
 ## Sources & References
 

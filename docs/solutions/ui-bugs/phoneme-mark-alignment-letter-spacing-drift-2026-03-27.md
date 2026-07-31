@@ -109,7 +109,7 @@ Rewrote the component to use a **column-based layout** where each phoneme segmen
     ))}
   </span>
   <span className="phoneme-mark" style={{ height: dims.curveHeight }}>
-    {/* dot, underline, or SVG curve — all use width: 100% */}
+    {/* dot, underline, or SVG curve - all use width: 100% */}
   </span>
 </span>
 ```
@@ -118,7 +118,7 @@ Rewrote the component to use a **column-based layout** where each phoneme segmen
 
 The root cause was that mark width calculations (`ch` units) and character widths (glyph + letter-spacing) used different measurement systems. They were independent horizontal rows that had to match widths but couldn't.
 
-The column-based layout eliminates this entirely. Each segment is a single flex column. The characters define the column's width (including letter-spacing, font metrics, kerning — everything). The mark sits inside the same container and uses `width: 100%`, so it always matches exactly. There are no independent width calculations to drift out of sync.
+The column-based layout eliminates this entirely. Each segment is a single flex column. The characters define the column's width (including letter-spacing, font metrics, kerning - everything). The mark sits inside the same container and uses `width: 100%`, so it always matches exactly. There are no independent width calculations to drift out of sync.
 
 ## Prevention
 
@@ -132,4 +132,4 @@ The column-based layout eliminates this entirely. Each segment is a single flex 
 
 ## Related Issues
 
-- Plan document: `docs/plans/2026-03-27-001-feat-visual-phoneme-marking-plan.md` — Unit 3 originally prescribed the two-layer absolute-positioning approach. The plan's risk assessment (Risks & Dependencies: "CSS layout with character spans") correctly flagged this as needing early prototyping.
+- Plan document: `docs/plans/2026-03-27-001-feat-visual-phoneme-marking-plan.md` - Unit 3 originally prescribed the two-layer absolute-positioning approach. The plan's risk assessment (Risks & Dependencies: "CSS layout with character spans") correctly flagged this as needing early prototyping.

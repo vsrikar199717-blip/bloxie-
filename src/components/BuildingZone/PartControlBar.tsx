@@ -16,7 +16,7 @@ interface ControlButtonProps {
 }
 
 // Warm palette only. The cool controls (blue Rotate, purple Flip) were the last
-// cool CTAs left in the app — every other action surface is orange/amber, and
+// cool CTAs left in the app - every other action surface is orange/amber, and
 // they read as borrowed from a different product.
 const colorMap: Record<string, string> = {
   blue: 'bg-[#F5851F] active:bg-[#e0761a]',
@@ -52,7 +52,7 @@ export function PartControlBar({
   onBringForward, onSendBack, onRemove,
 }: PartControlBarProps) {
   return (
-    // No background of its own — it floats over the build scene, and the glassy
+    // No background of its own - it floats over the build scene, and the glassy
     // panel around it is supplied by BuildingZone.
     <div className="flex justify-center gap-1.5">
       <ControlButton color="blue" icon="↻" label="Rotate" onClick={onRotate} />

@@ -6,7 +6,7 @@ interface IntroScreenProps {
 }
 
 /**
- * Intro — two phases in one screen so Bloxie animates continuously:
+ * Intro - two phases in one screen so Bloxie animates continuously:
  *
  *  1. 'blank'   → empty white for a beat (Bloxie waits off-screen)
  *  2. 'peek'    → he rises up from the bottom edge and introduces himself
@@ -64,7 +64,7 @@ export function IntroScreen({ onAccept }: IntroScreenProps) {
       onClick={() => (phase === 'peek' ? setPhase('settled') : undefined)}
       className="min-h-screen w-full bg-white relative overflow-hidden flex flex-col items-center justify-center px-6 py-10"
     >
-      {/* Phase 2 greeting — fades out as he settles */}
+      {/* Phase 2 greeting - fades out as he settles */}
       <div
         className={`absolute top-[16vh] text-center px-6 transition-all duration-500 ${
           phase === 'peek' ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-3 pointer-events-none'
@@ -72,7 +72,7 @@ export function IntroScreen({ onAccept }: IntroScreenProps) {
       >
         <h1 className="font-display text-[clamp(34px,7vw,60px)] font-bold text-[#111]">Hey there!</h1>
         <p className="mt-3 text-[#666] text-base md:text-lg max-w-[420px] mx-auto">
-          I’m Bloxie — I’ll be guiding you and your child along the way.
+          I’m Bloxie - I’ll be guiding you and your child along the way.
         </p>
       </div>
 
@@ -85,7 +85,7 @@ export function IntroScreen({ onAccept }: IntroScreenProps) {
         Welcome to Bloxie
       </h1>
 
-      {/* Bloxie + his bubble — Bloxie is the SAME element in every phase */}
+      {/* Bloxie + his bubble - Bloxie is the SAME element in every phase */}
       <div className="mt-8 flex items-center justify-center gap-3 md:gap-4">
         <div
           className="flex-shrink-0 will-change-transform"

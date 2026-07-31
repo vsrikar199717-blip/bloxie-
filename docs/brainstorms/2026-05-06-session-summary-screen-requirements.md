@@ -7,17 +7,17 @@ topic: session-summary-screen
 
 ## Problem Frame
 
-When a session ends, the parent sees only "Amazing job! You read N words!" — a single number with no breakdown. The parent just watched the child read 10-15 words but has no summary of which words were strong vs. which need work. Mis-taps during fast-paced sessions (common with 4-7 year olds) persist immediately to wordHistory with no way to correct them. There is also no way to immediately re-practice struggling words while the session context is fresh.
+When a session ends, the parent sees only "Amazing job! You read N words!" - a single number with no breakdown. The parent just watched the child read 10-15 words but has no summary of which words were strong vs. which need work. Mis-taps during fast-paced sessions (common with 4-7 year olds) persist immediately to wordHistory with no way to correct them. There is also no way to immediately re-practice struggling words while the session context is fresh.
 
 ## Requirements
 
 - R1. **Session summary replaces the current completion screen.** When `isSessionComplete` triggers, the ReadingZone shows a summary screen instead of the current "Amazing job!" message.
 
 - R2. **Words are grouped by status with colour coding.** The summary displays all assessed words in four sections, ordered top-to-bottom:
-  - "Needs more practice" (red) — words marked `practice`
-  - "With a little help" (amber/orange) — words marked `support`
-  - "Nailed it!" (green) — words marked `independent`
-  - "Skipped" (grey) — words marked `skipped`
+  - "Needs more practice" (red) - words marked `practice`
+  - "With a little help" (amber/orange) - words marked `support`
+  - "Nailed it!" (green) - words marked `independent`
+  - "Skipped" (grey) - words marked `skipped`
   Empty sections are hidden.
 
 - R3. **Aggregate stats shown.** Display total words attempted and a count per status category (e.g., "12 words: 7 nailed it, 3 with help, 2 need practice").
@@ -35,9 +35,9 @@ When a session ends, the parent sees only "Amazing job! You read N words!" — a
 ## Success Criteria
 
 - Parents can see at a glance which words the child read independently vs. needed help on
-- Mis-taps can be corrected without restarting the session — the wordHistory ledger reflects the correction
+- Mis-taps can be corrected without restarting the session - the wordHistory ledger reflects the correction
 - The "practice again" loop works for at least one round (practice words → micro-session → updated summary)
-- The screen does not frustrate the child — it should feel like part of the celebration, not a barrier to building
+- The screen does not frustrate the child - it should feel like part of the celebration, not a barrier to building
 
 ## Scope Boundaries
 
@@ -58,14 +58,14 @@ When a session ends, the parent sees only "Amazing job! You read N words!" — a
 ## Dependencies / Assumptions
 
 - Depends on idea #1 (assessment pipeline + wordHistory) which is already implemented
-- `wordHistory` records need to be updatable by some identifier — currently they have no unique ID field. Planning should determine whether to add an ID or use `word + timestamp` as a lookup key.
+- `wordHistory` records need to be updatable by some identifier - currently they have no unique ID field. Planning should determine whether to add an ID or use `word + timestamp` as a lookup key.
 
 ## Outstanding Questions
 
 ### Deferred to Planning
-- [Affects R4][Technical] How to identify and update a specific WordAttempt record in wordHistory — add an `id` field, or use word+timestamp composite key?
-- [Affects R5-R6][Technical] How to implement the micro-session — reuse existing session flow with a filtered word list, or build a lightweight standalone reading loop?
-- [Affects R1][Technical] Where the summary screen component lives — inside ReadingZone as a new state, or as a sibling component rendered by SessionScreen?
+- [Affects R4][Technical] How to identify and update a specific WordAttempt record in wordHistory - add an `id` field, or use word+timestamp composite key?
+- [Affects R5-R6][Technical] How to implement the micro-session - reuse existing session flow with a filtered word list, or build a lightweight standalone reading loop?
+- [Affects R1][Technical] Where the summary screen component lives - inside ReadingZone as a new state, or as a sibling component rendered by SessionScreen?
 
 ## Next Steps
 

@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 /**
  * Spotlight walkthrough shown over the real dashboard the first time a child
  * plays. Each step highlights a real element (via [data-tour="…"]) and explains
- * it in place — so parents and kids learn on the actual UI, not a separate guide.
+ * it in place - so parents and kids learn on the actual UI, not a separate guide.
  */
 
 export interface TourStep {
@@ -73,7 +73,7 @@ export function Walkthrough({ steps, onDone }: { steps: TourStep[]; onDone: () =
       {/* Blocks interaction with the app underneath */}
       <div className="fixed inset-0 z-[9998]" />
 
-      {/* Spotlight — the box-shadow dims everything except this rect */}
+      {/* Spotlight - the box-shadow dims everything except this rect */}
       {rect ? (
         <div
           className="fixed z-[9999] pointer-events-none rounded-2xl transition-all duration-300"

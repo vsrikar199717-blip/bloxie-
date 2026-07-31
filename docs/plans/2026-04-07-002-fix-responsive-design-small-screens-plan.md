@@ -16,7 +16,7 @@ on all devices from ~360 px (phone) up to desktop.
 
 ## Problem Frame
 
-The app is used by children reading on whatever device the family has — often a tablet in portrait
+The app is used by children reading on whatever device the family has - often a tablet in portrait
 mode or a smartphone. At present:
 
 - `ThemeSelection` has a hard-coded `w-[1011px]` container and three `192 × 250 px` theme cards
@@ -41,7 +41,7 @@ mode or a smartphone. At present:
 
 ## Scope Boundaries
 
-- No changes to `PrivacyNotice`, `WhoIsPlaying`, `ParentMode`, or `EditProfile` — these already
+- No changes to `PrivacyNotice`, `WhoIsPlaying`, `ParentMode`, or `EditProfile` - these already
   use `max-w-md/lg` card layouts that respond acceptably.
 - `ProfileSetup` CSS (`profileSetup.css`) has fixed `24 px` paddings that work on all target
   sizes; no changes needed.
@@ -53,21 +53,21 @@ mode or a smartphone. At present:
 
 ### Relevant Code and Patterns
 
-- `src/components/ThemeSelection/ThemeSelection.tsx` — hard-coded `w-[1011px]`, `px-16 py-14`,
+- `src/components/ThemeSelection/ThemeSelection.tsx` - hard-coded `w-[1011px]`, `px-16 py-14`,
   `text-[50px]`, three `w-[192px] h-[250px]` cards in `flex` row.
-- `src/components/SessionScreen.tsx:317-374` — `h-screen flex` with
+- `src/components/SessionScreen.tsx:317-374` - `h-screen flex` with
   `style={{ width: CONSTANTS.layout.readingZoneWidth }}` (55 %) and
   `style={{ width: CONSTANTS.layout.buildingZoneWidth }}` (45 %).
-- `src/utils/constants.ts:17-19` — `readingZoneWidth: '55%'`, `buildingZoneWidth: '45%'`.
-- `src/components/ReadingZone/WordDisplay.tsx:46` — `p-8` on outer wrapper; word font size
+- `src/utils/constants.ts:17-19` - `readingZoneWidth: '55%'`, `buildingZoneWidth: '45%'`.
+- `src/components/ReadingZone/WordDisplay.tsx:46` - `p-8` on outer wrapper; word font size
   comes from `StyledText` with `4.5rem` (see `constants.ts:typography.wordFontSize`).
-- `src/components/ReadingZone/StoryScreen.tsx:86` — `p-8` outer wrapper.
-- `src/components/ReadingZone/ReadingAidsToolbar.tsx:104` — theme-picker popup:
+- `src/components/ReadingZone/StoryScreen.tsx:86` - `p-8` outer wrapper.
+- `src/components/ReadingZone/ReadingAidsToolbar.tsx:104` - theme-picker popup:
   `absolute left-full top-0 ml-2` (renders to the right of the toolbar).
-- `src/components/ReadingZone/storyScreen.css` — `.reading-aids-toolbar` and `.toolbar-btn`
+- `src/components/ReadingZone/storyScreen.css` - `.reading-aids-toolbar` and `.toolbar-btn`
   (width `4rem`, no responsive variant).
-- `src/components/ui/StyledText.tsx` — typography sizing to investigate for responsive font.
-- `src/components/BuildingZone/BuildingZone.tsx:209` — `h-full flex flex-col p-4`; inner layout
+- `src/components/ui/StyledText.tsx` - typography sizing to investigate for responsive font.
+- `src/components/BuildingZone/BuildingZone.tsx:209` - `h-full flex flex-col p-4`; inner layout
   has build area + tray side-by-side (`flex-1 flex gap-2`).
 
 ### Institutional Learnings
@@ -84,7 +84,7 @@ mode or a smartphone. At present:
 - **ThemeSelection cards**: Switch the three-card flex row to a centered column on `< md`. Cards
   become horizontally compact (full-width with a max-width cap) rather than 192 px squares.
 - **Font scaling**: Use Tailwind responsive font utilities (`text-3xl md:text-[50px]`) directly
-  in JSX rather than modifying `CONSTANTS` — keeps the constant file clean and avoids runtime
+  in JSX rather than modifying `CONSTANTS` - keeps the constant file clean and avoids runtime
   calculation.
 - **Toolbar theme picker**: On narrow screens, render the popup above the button (`bottom-full
   mb-2`) instead of to the right (`left-full`). Use a conditional class based on a Tailwind
@@ -98,17 +98,17 @@ mode or a smartphone. At present:
 ### Resolved During Planning
 
 - **Should the session zones be tabbed (one visible at a time) or stacked (both visible)?**
-  Resolution: Stacked — both zones are always visible. This preserves the mental model of the
+  Resolution: Stacked - both zones are always visible. This preserves the mental model of the
   app (build while reading) and avoids hiding state or requiring the child to switch tabs.
 - **Should font sizes use `clamp()` CSS or Tailwind breakpoint classes?**
-  Resolution: Tailwind breakpoint classes only — consistent with existing code style and no
+  Resolution: Tailwind breakpoint classes only - consistent with existing code style and no
   additional CSS complexity.
 
 ### Deferred to Implementation
 
 - Exact height split percentages for stacked session zones on small screens (50/50 may need
   tweaking once seen in a real device viewport; `50vh` and `flex-1` may both be valid).
-- Whether `StyledText` word font size (`4.5rem`) needs a responsive variant — verify visually
+- Whether `StyledText` word font size (`4.5rem`) needs a responsive variant - verify visually
   at implementation time; may not be an issue if horizontal space is reclaimed via padding fixes.
 
 ## High-Level Technical Design
@@ -264,7 +264,7 @@ padding reduction matters more)
 
 **Verification:**
 - Word and action buttons visible simultaneously in the reading zone on a 375 px portrait device.
-- No regression at 1024 px — padding returns to `p-8`.
+- No regression at 1024 px - padding returns to `p-8`.
 
 ---
 
@@ -286,7 +286,7 @@ padding reduction matters more)
   `left-full top-0 ml-2` with `left-0 top-full mt-2 md:left-full md:top-0 md:mt-0 md:ml-2`.
   This makes the popup appear below the theme button on small screens and to the right on large.
 - Ensure `minWidth: '140px'` is retained.
-- No JS window-width check needed — pure Tailwind.
+- No JS window-width check needed - pure Tailwind.
 
 **Patterns to follow:**
 - Tailwind `md:` prefix for layout position switching, as used in `ThemeSelection`.
@@ -326,7 +326,7 @@ parts tray, build area, control bar, and action buttons all remain usable and do
 - The `PartsTray` width: check if it has a fixed width that becomes too wide or narrow (review
   `PartsTray.tsx` at implementation time).
 - The empty-state text `text-lg` in the build area can become `text-sm md:text-lg`.
-- Finish button uses `ActionButton` — the `mt-3` margin can become `mt-1 md:mt-3`.
+- Finish button uses `ActionButton` - the `mt-3` margin can become `mt-1 md:mt-3`.
 
 **Patterns to follow:**
 - Same `p-X md:p-Y` pattern used in other units.
@@ -347,7 +347,7 @@ parts tray, build area, control bar, and action buttons all remain usable and do
 
 - **Interaction graph:** Changes are purely presentational (CSS/Tailwind classes). No callbacks,
   hooks, or state management are affected.
-- **Error propagation:** None — layout changes carry no failure modes.
+- **Error propagation:** None - layout changes carry no failure modes.
 - **State lifecycle risks:** None.
 - **API surface parity:** None.
 - **Integration coverage:** No cross-layer test scenarios required.

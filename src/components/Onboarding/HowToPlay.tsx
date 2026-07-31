@@ -7,7 +7,7 @@ interface HowToPlayProps {
 }
 
 /**
- * "How to play" — a one-time coach mark for the grown-up, shown before their
+ * "How to play" - a one-time coach mark for the grown-up, shown before their
  * first game. Parents often don't know their role, so this acts it out:
  * a word appears → you sound it out together → your child says it back →
  * you tap how it went → Bloxie earns a part. The parent-and-kid illustration
@@ -37,14 +37,14 @@ export function HowToPlay({ childName, onStart }: HowToPlayProps) {
     {
       caption: (
         <>
-          A word pops up on screen — with dots showing each{' '}
+          A word pops up on screen - with dots showing each{' '}
           <strong className="font-bold text-[#111]">sound</strong>.
         </>
       ),
     },
     {
       caption: <>Say it out loud together, sound by sound.</>,
-      parent: 's — a — t … sat!',
+      parent: 's - a - t … sat!',
     },
     {
       caption: (
@@ -62,7 +62,7 @@ export function HowToPlay({ childName, onStart }: HowToPlayProps) {
     {
       caption: (
         <>
-          That’s the whole game — <strong className="font-bold text-[#111]">read words</strong>,{' '}
+          That’s the whole game - <strong className="font-bold text-[#111]">read words</strong>,{' '}
           earn parts, and build your Bloxie together.
         </>
       ),

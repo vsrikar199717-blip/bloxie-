@@ -12,7 +12,7 @@ const SCENES: Partial<Record<Theme, Scene>> = {
     src: '/assets/backdrops/robot.png',
     opacity: 0.9,
   },
-  // The mystical theme builds mythical creatures — the phoenix among them.
+  // The mystical theme builds mythical creatures - the phoenix among them.
   mystical: {
     src: '/assets/backdrops/mystical.png',
     opacity: 0.9,

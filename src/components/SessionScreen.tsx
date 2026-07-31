@@ -44,11 +44,11 @@ interface SessionScreenProps {
 const TOUR_STEPS: TourStep[] = [
   { target: 'word', title: 'The word', body: 'Your child reads this out loud. Sounds are underlined so tricky pairs like “sh” stay together.' },
   { target: 'hear', title: 'Hear it', body: 'Not sure how it sounds? Tap the speaker to hear the whole word.' },
-  { target: 'soundout', title: 'Sound it out', body: 'Lights up and says each sound in turn — perfect when your child gets stuck.' },
-  { target: 'skip', title: 'Come back to it later', body: 'Some words are for another day. Tap this to move on — it still counts as reading, and the word comes back in the practice round.' },
-  { target: 'bloxie', title: 'Ask Bloxie', body: 'Tap Bloxie whenever you need a hand — he breaks the word down for grown-ups, switches worlds, pauses, and opens settings.' },
-  { target: 'marks', title: 'How did it go?', body: 'Grown-up: tap one after each word. Every word earns a building part — nothing is ever “wrong”.' },
-  { target: 'build', title: 'Build your character!', body: 'Parts you earn appear in the tray on the right. Drag them here to build — that’s the reward for reading.' },
+  { target: 'soundout', title: 'Sound it out', body: 'Lights up and says each sound in turn - perfect when your child gets stuck.' },
+  { target: 'skip', title: 'Come back to it later', body: 'Some words are for another day. Tap this to move on - it still counts as reading, and the word comes back in the practice round.' },
+  { target: 'bloxie', title: 'Ask Bloxie', body: 'Tap Bloxie whenever you need a hand - he breaks the word down for grown-ups, switches worlds, pauses, and opens settings.' },
+  { target: 'marks', title: 'How did it go?', body: 'Grown-up: tap one after each word. Every word earns a building part - nothing is ever “wrong”.' },
+  { target: 'build', title: 'Build your character!', body: 'Parts you earn appear in the tray on the right. Drag them here to build - that’s the reward for reading.' },
 ];
 
 // Shuffle array helper
@@ -237,7 +237,7 @@ export function SessionScreen({
    * The build from previous sessions, read once for the same reason as the
    * snapshot: it has to be in place before usePartSystem initialises.
    *
-   * An interrupted session wins when both exist — its parts are the same build
+   * An interrupted session wins when both exist - its parts are the same build
    * plus whatever was earned before the interruption.
    */
   const [storedBuild] = useState(() =>
@@ -246,7 +246,7 @@ export function SessionScreen({
 
   /**
    * How each part is turned and sized. Owned here rather than in the building
-   * zone so it can be saved with the rest of the build — the zone reports
+   * zone so it can be saved with the rest of the build - the zone reports
    * changes up as they happen.
    */
   const [partTransforms, setPartTransforms] = useState<Record<string, PartTransform>>(
@@ -257,7 +257,7 @@ export function SessionScreen({
   const [isPaused, setIsPaused] = useState(false);
 
   // Parts belong to a character world, so the saved build's theme has to win
-  // over the profile preference — otherwise a restored build's parts would be
+  // over the profile preference - otherwise a restored build's parts would be
   // dropped into a world they don't come from.
   const [currentTheme, setCurrentTheme] = useState<Theme>(
     snapshot?.theme ?? storedBuild?.theme ?? activeProfile?.preferredTheme ?? 'robot'
@@ -286,7 +286,7 @@ export function SessionScreen({
   const [isSoundMuted, setIsSoundMuted] = useState(false);
   // NOTE: Guide modal JSX was removed but the setter is still called by onOpenGuide
   // and the onOpenSettings handler. Left as a no-op until the Guide feature is
-  // either restored or fully torn out — out of scope for the TS-error cleanup.
+  // either restored or fully torn out - out of scope for the TS-error cleanup.
   const [showGuideModal, setShowGuideModal] = useState(false);
 
   // A resumed session keeps its original start time, so the recap still sees the
@@ -316,7 +316,7 @@ export function SessionScreen({
 
   // Snapshot after every change, so an unexpected close loses nothing. Skipped
   // while the resume prompt is still up, because the parent has not yet chosen
-  // whether this session continues — writing then could overwrite the very
+  // whether this session continues - writing then could overwrite the very
   // snapshot they are being offered.
   useEffect(() => {
     if (!activeProfile || showResumePrompt) return;
@@ -353,7 +353,7 @@ export function SessionScreen({
    * Runs on every parts change rather than only at the end, because "log back
    * in and it's still there" has to survive the app being killed, not just a
    * tidy sign-out. Unlike the session snapshot this is never cleared on
-   * finishing — the creation outlives the session that earned it.
+   * finishing - the creation outlives the session that earned it.
    */
   useEffect(() => {
     if (!activeProfile || showResumePrompt) return;
@@ -369,7 +369,7 @@ export function SessionScreen({
    * Throw away the interrupted session and start a brand new one.
    *
    * The build deliberately survives. Declining to resume is a statement about
-   * the reading — "we'll start today's words again" — not a decision to bin a
+   * the reading - "we'll start today's words again" - not a decision to bin a
    * creation the child may have spent several sessions on. Starting over is
    * what the Start again button is for, and it says so.
    */
@@ -475,7 +475,7 @@ export function SessionScreen({
     onFinish();
   }, [onFinish]);
 
-  // End session early — show parent review summary instead of exiting
+  // End session early - show parent review summary instead of exiting
   const handleEndSession = useCallback(() => {
     endSession();
     setActiveTab('reading');
@@ -494,7 +494,7 @@ export function SessionScreen({
   }, [handleEndSession]);
 
   /**
-   * "Start again" — the one place a build is meant to be destroyed. The child
+   * "Start again" - the one place a build is meant to be destroyed. The child
    * asked for a new character, so the saved one goes with it; leaving it on
    * disk would resurrect the old build on the next visit.
    */
@@ -568,12 +568,12 @@ export function SessionScreen({
     return (activeProfile?.wordHistory ?? []).filter(a => a.timestamp >= sessionStartTime);
   }, [activeProfile?.wordHistory, sessionStartTime]);
 
-  /** Sentences marked this session — the recap reports them separately. */
+  /** Sentences marked this session - the recap reports them separately. */
   const sessionSentences = useMemo(() => {
     return (activeProfile?.sentenceHistory ?? []).filter(a => a.timestamp >= sessionStartTime);
   }, [activeProfile?.sentenceHistory, sessionStartTime]);
 
-  // Light gamification, derived from real attempts — never invented numbers.
+  // Light gamification, derived from real attempts - never invented numbers.
   //  · Stars  = every word read this session. Nothing is ever "wrong", so every
   //             attempt earns one, including the ones still finding the way.
   //  · Streak = the current run of words read without needing the compass.
@@ -628,8 +628,8 @@ export function SessionScreen({
      * The comeback bonus.
      *
      * Ahmed's point stands: if every outcome pays the same, there is no reason
-     * to reach for the harder, unaided read. His proposed fix — pay less when
-     * a child had help — was not built, for three reasons. The parent does the
+     * to reach for the harder, unaided read. His proposed fix - pay less when
+     * a child had help - was not built, for three reasons. The parent does the
      * marking, so tying the reward to the mark gives them a reason to report
      * "did it alone" when it wasn't, and parent reports are the only data this
      * app has. It also contradicts Harriet in the same round, where a
@@ -639,7 +639,7 @@ export function SessionScreen({
      *
      * So the extra reward goes to *growth* rather than status: a word that
      * needed help earlier and is read alone now pays a bonus. It rewards
-     * exactly the behaviour Ahmed wants — pushing for the unaided read — and
+     * exactly the behaviour Ahmed wants - pushing for the unaided read - and
      * no child is ever paid less for having been helped.
      */
     const cameBack =
@@ -712,7 +712,7 @@ export function SessionScreen({
       </div>
 
       {/* Building Zone */}
-      {/* 55/45 in the reading panel's favour, matching CONSTANTS.layout — the
+      {/* 55/45 in the reading panel's favour, matching CONSTANTS.layout - the
           split was the other way round, which is why long words like "mushroom"
           ran out of room first. The build scene loses least from being narrower;
           the word can't shrink much before it stops being readable. */}
@@ -774,7 +774,7 @@ export function SessionScreen({
       <div className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[min(92vw,420px)]">
         <div className="relative flex bg-white rounded-full p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
           {/* Sliding black selector. The shine sweeps across it on every tab
-              change — keyed on activeTab so the animation replays each time. */}
+              change - keyed on activeTab so the animation replays each time. */}
           <span
             aria-hidden="true"
             className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-black border-2 border-[#F5851F] overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"

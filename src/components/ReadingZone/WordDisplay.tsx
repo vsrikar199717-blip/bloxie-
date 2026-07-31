@@ -124,7 +124,7 @@ export function WordDisplay({
 
       {/* Action buttons */}
       <div className="flex flex-col gap-2 md:gap-3">
-        {/* Break it down — shows teaching tip for parents */}
+        {/* Break it down - shows teaching tip for parents */}
         <div className="relative">
           <button
             onClick={() => setShowTip(!showTip)}
@@ -156,7 +156,7 @@ export function WordDisplay({
 
         {/* Assessment buttons row */}
         <div className="flex flex-col gap-2 md:flex-row md:gap-3">
-          {/* Try again — practice */}
+          {/* Try again - practice */}
           <button
             onClick={() => onCorrect('practice')}
             className="flex-1 px-5 py-3 bg-[#CD0000] border-2 border-[#CD0000] rounded-[23px] text-white text-sm md:text-base font-semibold cursor-pointer transition-all hover:bg-[#B00000] active:scale-95"
@@ -164,7 +164,7 @@ export function WordDisplay({
             🔁 Needs more practice
           </button>
 
-          {/* Used a little help — support (orange) */}
+          {/* Used a little help - support (orange) */}
           <button
             onClick={() => onCorrect('support')}
             className="flex-1 px-5 py-3 bg-[#F97316] border-2 border-[#EA580C] rounded-[23px] text-white text-sm md:text-base font-semibold cursor-pointer transition-all hover:bg-[#EA580C] active:scale-95"
@@ -172,7 +172,7 @@ export function WordDisplay({
             🤝 {profileName} used a little help
           </button>
 
-          {/* Nailed it — independent (green) */}
+          {/* Nailed it - independent (green) */}
           <button
             onClick={() => onCorrect('independent')}
             className="flex-1 px-5 py-3 bg-[#22C55E] border-2 border-[#16A34A] rounded-[23px] text-white text-sm md:text-base font-semibold cursor-pointer transition-all hover:bg-[#16A34A] active:scale-95"

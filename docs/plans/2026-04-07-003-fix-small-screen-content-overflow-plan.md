@@ -11,21 +11,21 @@ date: 2026-04-07
 
 Two related visual problems exist on narrow/short screens:
 
-1. **767 × 771 px overlap** — At 767 px width, the `md` breakpoint (768 px) is not triggered, so
+1. **767 × 771 px overlap** - At 767 px width, the `md` breakpoint (768 px) is not triggered, so
    the stacked layout activates. The left `ReadingAidsToolbar` consumes 64 px of width, leaving
    only ~311 px for word content. A `text-7xl` (72 px) word like "brightest" (9 chars × ~43 px)
-   can reach 387 px — wider than the available 311 px. Combined with `ActionButton` at
+   can reach 387 px - wider than the available 311 px. Combined with `ActionButton` at
    `min-h-[60px]` × 3 buttons (196 px fixed), the ReadingZone content overflows its `flex-1`
    allocation into the BuildingZone below, creating visual overlap.
 
-2. **Phone (375 × 667 px) poor visual quality** — Identical root causes, worse severity. Each
+2. **Phone (375 × 667 px) poor visual quality** - Identical root causes, worse severity. Each
    zone is ~333 px tall. Buttons consume at minimum 196 px + outer padding 32 px = 228 px
    (69 % of zone height) before the word even renders. Story mode has the same proportions.
 
 Both problems share three unfixed components from the previous responsive pass:
-- `ActionButton` — hard-coded `py-4 min-h-[60px] text-2xl`, not responsive
-- `StyledText` word size — hard-coded `text-7xl`, not responsive
-- `WordDisplay` inner word container — still has hard-coded `p-8` (separate from the outer padding
+- `ActionButton` - hard-coded `py-4 min-h-[60px] text-2xl`, not responsive
+- `StyledText` word size - hard-coded `text-7xl`, not responsive
+- `WordDisplay` inner word container - still has hard-coded `p-8` (separate from the outer padding
   that was fixed in the last plan)
 
 ## Problem Frame
@@ -48,27 +48,27 @@ full-height desktop use; it does not adapt.
 
 ## Scope Boundaries
 
-- `PrivacyNotice`, `WhoIsPlaying`, `ParentMode`, `EditProfile`, `ProfileSetup` — excluded;
+- `PrivacyNotice`, `WhoIsPlaying`, `ParentMode`, `EditProfile`, `ProfileSetup` - excluded;
   these use scrollable `min-h-screen` card layouts that work on phones.
-- `ReadingAidsToolbar` width/button sizing — excluded from this plan; toolbar layout is
+- `ReadingAidsToolbar` width/button sizing - excluded from this plan; toolbar layout is
   acceptable at current 64 px width.
-- `BonusTransition` — excluded; it uses `fixed inset-0` and covers the full viewport correctly.
-- `ThemeSelection` — already fixed in plan `2026-04-07-002`.
+- `BonusTransition` - excluded; it uses `fixed inset-0` and covers the full viewport correctly.
+- `ThemeSelection` - already fixed in plan `2026-04-07-002`.
 - No changes to game logic, state, or data.
 
 ## Context & Research
 
 ### Relevant Code and Patterns
 
-- `src/components/ui/ActionButton.tsx` — `py-4 px-8 min-h-[60px] text-2xl` hard-coded; no
+- `src/components/ui/ActionButton.tsx` - `py-4 px-8 min-h-[60px] text-2xl` hard-coded; no
   responsive variants. Used in `WordDisplay`, `StoryScreen`, and `BuildingZone` (End session).
-- `src/components/ui/StyledText.tsx` — `sizeClasses.word = 'text-7xl'`,
+- `src/components/ui/StyledText.tsx` - `sizeClasses.word = 'text-7xl'`,
   `sizeClasses.story = 'text-4xl'`; no responsive variants.
-- `src/components/ReadingZone/WordDisplay.tsx` — inner word container still uses bare `p-8`
+- `src/components/ReadingZone/WordDisplay.tsx` - inner word container still uses bare `p-8`
   (the outer wrapper was fixed to `p-4 md:p-8` in the previous plan, but this inner container
   was missed).
-- `src/components/ReadingZone/StoryScreen.tsx` — `gap-4` between action buttons.
-- `src/components/ReadingZone/ReadingZone.tsx` — session complete state uses
+- `src/components/ReadingZone/StoryScreen.tsx` - `gap-4` between action buttons.
+- `src/components/ReadingZone/ReadingZone.tsx` - session complete state uses
   `text-6xl`, `text-4xl`, `text-2xl` with no responsive variants.
 - `CLAUDE.md` Rule 7: responsive button sizing template: `py-2 px-3 md:py-3 md:px-4 text-base md:text-lg`
 - `CLAUDE.md` Rule 4: inner padding template: `p-4 md:p-8`
@@ -76,7 +76,7 @@ full-height desktop use; it does not adapt.
 ### Institutional Learnings
 
 - Prior plan `2026-04-07-002` fixed `ActionButton` gaps and outer container padding but left the
-  inner word container `p-8` and `ActionButton` sizing itself unchanged — the highest-impact
+  inner word container `p-8` and `ActionButton` sizing itself unchanged - the highest-impact
   omissions.
 - `overflow-hidden` must not be placed on zone wrappers (CLAUDE.md Rule 5); the zones currently
   lack it, so overflow is visually apparent rather than silently clipped.
@@ -88,10 +88,10 @@ full-height desktop use; it does not adapt.
   classes at every call site. A single source of truth.
 - **Fix in `StyledText` sizeClasses, not at call sites**: Same rationale. All `size="word"` uses
   automatically get the responsive treatment.
-- **Target sizes**: `text-5xl` (48 px) for word on small screens — large enough for a child to
+- **Target sizes**: `text-5xl` (48 px) for word on small screens - large enough for a child to
   read comfortably, small enough to fit within ~311 px width for long words. `text-3xl` (30 px)
   for story text on small screens.
-- **Button height floor**: `min-h-[44px]` on small screens — meets the 44 px touch target minimum
+- **Button height floor**: `min-h-[44px]` on small screens - meets the 44 px touch target minimum
   (Apple HIG / Material Design recommendation).
 - **Do not change the `md` breakpoint**: Consistent with CLAUDE.md Rule 1. The fixes make content
   robust at any zone height rather than adjusting when the layout switches.
@@ -100,10 +100,10 @@ full-height desktop use; it does not adapt.
 
 ### Resolved During Planning
 
-- **Should word size scale with viewport width (`clamp()`)?** No — Tailwind breakpoint classes
+- **Should word size scale with viewport width (`clamp()`)?** No - Tailwind breakpoint classes
   are consistent with the project style (CLAUDE.md Rule 1). Clamp would introduce custom CSS.
 - **Should `ActionButton` expose size props (sm/lg) instead of hard-coding responsive classes?**
-  No — the app only uses one button size concept. Adding a prop adds abstraction for one case.
+  No - the app only uses one button size concept. Adding a prop adds abstraction for one case.
 
 ### Deferred to Implementation
 
@@ -168,9 +168,9 @@ height without overflowing.
 **Test scenarios:**
 - Happy path: At 375 × 667 px, three ActionButtons in WordDisplay (Sound it out + Got it + Skip)
   are all visible simultaneously within the reading zone, none clipped below the viewport split.
-- Happy path: At 1024 px width, buttons render at full size (`text-2xl`, `py-4`) — no regression.
+- Happy path: At 1024 px width, buttons render at full size (`text-2xl`, `py-4`) - no regression.
 - Edge case: At exactly 768 px (md boundary), buttons switch to large size smoothly.
-- Edge case: Each button has at least 44 px height on small screens — tap target not violated.
+- Edge case: Each button has at least 44 px height on small screens - tap target not violated.
 
 **Verification:**
 - Three action buttons are visible without scrolling in a 333 px reading zone on a phone.
@@ -193,7 +193,7 @@ pressure in stacked zones.
 **Approach:**
 - Change `sizeClasses.word` from `'text-7xl'` to `'text-5xl md:text-7xl'`
 - Change `sizeClasses.story` from `'text-4xl'` to `'text-3xl md:text-4xl'`
-- `sizeClasses.button` (`text-2xl`) is handled by Unit 1 at the ActionButton level — leave
+- `sizeClasses.button` (`text-2xl`) is handled by Unit 1 at the ActionButton level - leave
   `StyledText.button` unchanged to avoid double-change
 - These changes affect only the two active call sites: `WordDisplay` (word mode) and the story
   display components (story mode)
@@ -204,12 +204,12 @@ pressure in stacked zones.
 
 **Test scenarios:**
 - Happy path: At 375 px width, a 9-character word (e.g., "brightest") renders fully within
-  ~311 px available width at `text-5xl` (48 px) — no horizontal overflow.
-- Happy path: At 1024 px, word renders at `text-7xl` (72 px) — unchanged from current.
-- Edge case: At exactly 768 px, word size transitions from `text-5xl` to `text-7xl` — no layout
+  ~311 px available width at `text-5xl` (48 px) - no horizontal overflow.
+- Happy path: At 1024 px, word renders at `text-7xl` (72 px) - unchanged from current.
+- Edge case: At exactly 768 px, word size transitions from `text-5xl` to `text-7xl` - no layout
   jump that would confuse the child.
 - Edge case: A 2-character word (e.g., "at") at `text-5xl` is still clearly legible at ~96 px
-  total width — satisfies R3.
+  total width - satisfies R3.
 
 **Verification:**
 - No horizontal word overflow at 375 px width.
@@ -232,12 +232,12 @@ with other units in place)
 - Modify: `src/components/ReadingZone/WordDisplay.tsx`
 
 **Approach:**
-- Inner word container: change `p-8` to `p-3 md:p-8` — this alone frees 40 px (64 px → 24 px)
+- Inner word container: change `p-8` to `p-3 md:p-8` - this alone frees 40 px (64 px → 24 px)
   of vertical space in the word area
 - Action button area: change `gap-4` to `gap-2 md:gap-4` (frees 8 px between the Sound-it-out
   button and the Got-it/Skip row)
 - The `flex gap-4` between Got-it and Skip (horizontal row): change to `gap-2 md:gap-4`
-- Outer wrapper (`p-4 md:p-8`) was correctly set in the previous plan — do not change
+- Outer wrapper (`p-4 md:p-8`) was correctly set in the previous plan - do not change
 
 **Patterns to follow:**
 - CLAUDE.md Rule 4: `p-X md:p-Y` inner padding template
@@ -247,7 +247,7 @@ with other units in place)
 - Happy path: At 375 × 667 px in word mode, the word sits comfortably centered with visible
   padding around it; no content clips under buttons.
 - Edge case: When `isBonus = true`, the bonus styling (`bg-yellow-100 border-4 shadow-lg`) plus
-  `p-3` still shows the yellow background clearly — not so tight it loses the visual effect.
+  `p-3` still shows the yellow background clearly - not so tight it loses the visual effect.
 - Edge case: When phoneme marks are enabled, the additional vertical space for marks (8 px margin
   set via inline style) fits within the word container at `p-3`.
 
@@ -310,18 +310,18 @@ word mode).
 - Same responsive font scaling used in ThemeSelection (`text-3xl md:text-[50px]`)
 
 **Test scenarios:**
-- Happy path: At 375 × 667 px, session complete state fits in the ~333 px zone — emoji, heading,
+- Happy path: At 375 × 667 px, session complete state fits in the ~333 px zone - emoji, heading,
   and words count are all visible without clipping.
-- Happy path: At 1024 px, session complete text renders at full size — no regression.
+- Happy path: At 1024 px, session complete text renders at full size - no regression.
 
 **Verification:**
 - Session complete screen is fully visible in the reading zone on a phone without scrolling.
 
 ## System-Wide Impact
 
-- **Interaction graph:** `ActionButton` change is purely presentational — all click handlers,
+- **Interaction graph:** `ActionButton` change is purely presentational - all click handlers,
   state, and callbacks are untouched.
-- **Error propagation:** None — layout changes only.
+- **Error propagation:** None - layout changes only.
 - **State lifecycle risks:** None.
 - **API surface parity:** None.
 - **Integration coverage:** No cross-layer scenarios.
@@ -349,4 +349,4 @@ word mode).
 - Related code: `src/components/ReadingZone/WordDisplay.tsx`
 - Related code: `src/components/ReadingZone/StoryScreen.tsx`
 - Related code: `src/components/ReadingZone/ReadingZone.tsx`
-- `CLAUDE.md` Rules 1, 4, 7 — breakpoint strategy, padding templates, button sizing
+- `CLAUDE.md` Rules 1, 4, 7 - breakpoint strategy, padding templates, button sizing

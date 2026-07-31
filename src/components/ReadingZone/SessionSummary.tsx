@@ -11,7 +11,7 @@ type AttemptStatus = WordStatus | 'skipped';
 
 interface SessionSummaryProps {
   sessionAttempts: WordAttempt[];
-  /** Sentence marks — reported separately so they never skew the word counts. */
+  /** Sentence marks - reported separately so they never skew the word counts. */
   sessionSentences: SentenceAttempt[];
   profileName: string;
   wordSets: WordSet[];
@@ -119,7 +119,7 @@ export function SessionSummary({
    * Shown when a word that needed help earlier is read alone now.
    *
    * Every word in this round is one that was tricky the first time, so
-   * marking it "did it alone" here is by definition a comeback — no need to
+   * marking it "did it alone" here is by definition a comeback - no need to
    * re-check the history. The bonus part is awarded upstream; this is the
    * child being told why it arrived, since a reward with no explanation is
    * just confusing.
@@ -185,7 +185,7 @@ export function SessionSummary({
           </p>
           {showComeback && (
             <p className="practice-comeback">
-              ⭐ You came back and got it — bonus parts!
+              ⭐ You came back and got it - bonus parts!
             </p>
           )}
         </div>
@@ -412,7 +412,7 @@ export function SessionSummary({
       {/* ---- Sentences ----
            Reported apart from the words, because they answer a different
            question. A child can read every word on its own and still lose the
-           thread in a sentence — that gap was invisible while the app only
+           thread in a sentence - that gap was invisible while the app only
            counted words, and it is the whole reason this exists. Hidden
            entirely when no sentences were marked, so it never adds an empty
            box to a recap. */}

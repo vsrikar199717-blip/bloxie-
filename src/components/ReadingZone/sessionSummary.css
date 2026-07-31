@@ -1,5 +1,5 @@
 /* ===== Session recap ===== */
-/* Onboarding language — display heading, white cards, 2px light borders,
+/* Onboarding language - display heading, white cards, 2px light borders,
    24px radii, black pill actions. Status colour survives as an accent rather
    than a full tint: a parent scanning the recap needs to tell the groups apart
    at a glance, but three saturated blocks fought with everything around them. */
@@ -269,7 +269,7 @@
 
 /* ===== Sentences =====
    Amy's addition: how the same words went in context. Styled as a quiet block
-   rather than a fourth coloured group — it answers a different question from
+   rather than a fourth coloured group - it answers a different question from
    the word groups above and shouldn't compete with them for attention. */
 .recap-sentences {
   margin-top: 14px;
@@ -300,7 +300,7 @@
   min-width: 0;
 }
 
-/* Comeback banner — a word that needed help earlier, read alone now. */
+/* Comeback banner - a word that needed help earlier, read alone now. */
 .practice-comeback {
   margin-top: 6px;
   font-size: 0.9rem;

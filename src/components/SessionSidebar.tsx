@@ -12,7 +12,7 @@ interface SessionSidebarProps {
 }
 
 /**
- * Session sidebar — trimmed to just the settings gear. Reading aids, marks,
+ * Session sidebar - trimmed to just the settings gear. Reading aids, marks,
  * help and the theme picker moved into the reading panel / removed, so the
  * rail stays out of the way. (Props kept for a stable SessionScreen contract.)
  */

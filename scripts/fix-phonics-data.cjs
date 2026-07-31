@@ -2,7 +2,7 @@
  * One-off content fixes found by scripts/audit-decodability.cjs
  *
  * 1. "dream" in the Phase 4 `dr` set uses the `ea` digraph, which isn't taught
- *    until Phase 5 — a child at that point cannot decode it. Replaced with
+ *    until Phase 5 - a child at that point cannot decode it. Replaced with
  *    "drop" (same `dr` focus, all Phase 2/3 graphemes).
  * 2. "squad"/"squ" words segment `qu` as two graphemes (q + u). Letters and
  *    Sounds teaches `qu` as a single grapheme. Merged.

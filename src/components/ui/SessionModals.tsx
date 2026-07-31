@@ -1,7 +1,7 @@
 import './sessionModals.css';
 
 /**
- * Shown when a child returns to a session that was interrupted — a closed tab,
+ * Shown when a child returns to a session that was interrupted - a closed tab,
  * a reload, a tablet that went to sleep. The parent chooses whether to carry on
  * or start something new; we never silently discard the work, and we never
  * silently force them back into it.
@@ -58,7 +58,7 @@ export function ResumePrompt({
 
 /**
  * The pause overlay. Reading is untimed, so pausing is not about stopping a
- * clock — it is about a parent being able to step away mid-word without any
+ * clock - it is about a parent being able to step away mid-word without any
  * worry that the child's work will vanish.
  */
 interface PauseOverlayProps {
@@ -83,7 +83,7 @@ export function PauseOverlay({
 
         <h2 className="font-display">Paused</h2>
         <p className="subtext">
-          Take all the time you need. {profileName}'s reading is saved — you can
+          Take all the time you need. {profileName}'s reading is saved - you can
           close the app and pick this session up later.
         </p>
 
@@ -110,7 +110,7 @@ export function PauseOverlay({
 
 /**
  * Pause control. Lives in the reading zone's left-hand control column, directly
- * under the settings cog, and deliberately matches it — a floating corner button
+ * under the settings cog, and deliberately matches it - a floating corner button
  * collided with the building zone's "Start again".
  */
 export function PauseButton({ onClick }: { onClick: () => void }) {

@@ -1,11 +1,11 @@
 ---
-title: "refactor: Small Screen UI Redesign — Components Stop Competing for Space"
+title: "refactor: Small Screen UI Redesign - Components Stop Competing for Space"
 type: refactor
 status: completed
 date: 2026-04-07
 ---
 
-# refactor: Small Screen UI Redesign — Components Stop Competing for Space
+# refactor: Small Screen UI Redesign - Components Stop Competing for Space
 
 ## Overview
 
@@ -43,13 +43,13 @@ date: 2026-04-07
 
 ### Relevant Code and Patterns
 
-- `robot-reading/src/components/SessionScreen.tsx:317` — 主布局 `h-screen flex flex-col md:flex-row`，小屏 `flex-col` 的 `flex-1` 均分是问题根源
-- `robot-reading/src/components/BuildingZone/BuildingZone.tsx:209` — `h-full flex flex-col p-2 md:p-4`，5 层内容堆叠
-- `robot-reading/src/components/ReadingZone/ReadingAidsToolbar.tsx:56` — 使用纯 CSS class `.reading-aids-toolbar`（`flex-direction: column`，固定 `width: 4rem`）
-- `robot-reading/src/components/ReadingZone/storyScreen.css:122-171` — `.reading-aids-toolbar` 和 `.toolbar-btn` 的 CSS 定义
-- `robot-reading/src/components/ReadingZone/WordDisplay.tsx:48` — `absolute top-4 right-4` 顶角徽章
-- `robot-reading/src/components/ReadingZone/StoryScreen.tsx:84` — 故事屏标题区块
-- `robot-reading/src/components/ui/ActionButton.tsx` — 已内置响应式（勿在外部叠加尺寸类）
+- `robot-reading/src/components/SessionScreen.tsx:317` - 主布局 `h-screen flex flex-col md:flex-row`，小屏 `flex-col` 的 `flex-1` 均分是问题根源
+- `robot-reading/src/components/BuildingZone/BuildingZone.tsx:209` - `h-full flex flex-col p-2 md:p-4`，5 层内容堆叠
+- `robot-reading/src/components/ReadingZone/ReadingAidsToolbar.tsx:56` - 使用纯 CSS class `.reading-aids-toolbar`（`flex-direction: column`，固定 `width: 4rem`）
+- `robot-reading/src/components/ReadingZone/storyScreen.css:122-171` - `.reading-aids-toolbar` 和 `.toolbar-btn` 的 CSS 定义
+- `robot-reading/src/components/ReadingZone/WordDisplay.tsx:48` - `absolute top-4 right-4` 顶角徽章
+- `robot-reading/src/components/ReadingZone/StoryScreen.tsx:84` - 故事屏标题区块
+- `robot-reading/src/components/ui/ActionButton.tsx` - 已内置响应式（勿在外部叠加尺寸类）
 - CLAUDE.md 规则 2：`SessionScreen` 使用 `flex-1 min-h-0`，不用 `h-1/2`
 - CLAUDE.md 规则 5：不在 zone wrapper 加 `overflow-hidden`，用 `min-h-0` 代替
 
@@ -132,7 +132,7 @@ date: 2026-04-07
 
 ## Implementation Units
 
-- [ ] **Unit 1: SessionScreen — 小屏标签页布局**
+- [ ] **Unit 1: SessionScreen - 小屏标签页布局**
 
 **Goal:** 在小屏下将 ReadingZone 和 BuildingZone 改为标签页切换，每个 zone 获得全屏高度；大屏保持不变。
 
@@ -168,7 +168,7 @@ date: 2026-04-07
 
 ---
 
-- [ ] **Unit 2: ReadingAidsToolbar — 小屏水平顶部栏**
+- [ ] **Unit 2: ReadingAidsToolbar - 小屏水平顶部栏**
 
 **Goal:** 在小屏下将竖向侧边工具栏变为水平顶部栏，从占用 ReadingZone 水平空间改为占用垂直空间，释放内容宽度。
 
@@ -190,7 +190,7 @@ date: 2026-04-07
   - `width: auto; min-width: 2.5rem`（不固定 4rem）
   - `flex-direction: row`（图标 + 文字横排或仅图标）
   - `padding: 0.375rem 0.5rem`
-- 工具栏中的 `.flex-1` spacer 在小屏下改为 `flex-1`（水平方向推开 theme/settings）——此逻辑已有，无需改代码
+- 工具栏中的 `.flex-1` spacer 在小屏下改为 `flex-1`（水平方向推开 theme/settings）--此逻辑已有，无需改代码
 - `ReadingZone.tsx` 中 toolbar 与内容的排列：
   - 当前 `h-full flex`（水平排列，toolbar 在左）
   - 小屏改为 `flex-col`（toolbar 在顶部），大屏保持 `flex-row`（toolbar 在左）
@@ -213,7 +213,7 @@ date: 2026-04-07
 
 ---
 
-- [ ] **Unit 3: BuildingZone — 小屏 Utility Bar 精简**
+- [ ] **Unit 3: BuildingZone - 小屏 Utility Bar 精简**
 
 **Goal:** 将小屏下 BuildingZone 顶部 Utility Bar 的两个按钮改为图标-only，降低其高度，为构建画布腾出更多空间。
 
@@ -245,7 +245,7 @@ date: 2026-04-07
 
 ---
 
-- [ ] **Unit 4: WordDisplay — 顶角徽章小屏内联排列**
+- [ ] **Unit 4: WordDisplay - 顶角徽章小屏内联排列**
 
 **Goal:** 在小屏下，将 Pattern/Bonus 徽章和 TeachingTipBadge 从绝对定位顶角改为文档流内联排列，避免覆盖单词内容区。
 
@@ -270,14 +270,14 @@ date: 2026-04-07
 - Happy path: 小屏下 Pattern 徽章出现在单词上方（内联），不覆盖单词
 - Happy path: 小屏下 Bonus 徽章出现在单词上方，TeachingTipBadge 在其旁边
 - Happy path: 大屏下徽章仍在右上角绝对定位，与现在一致
-- Edge case: 两个徽章同时出现时（不可能，互斥）——但若 tip 与 pattern 同时出现，小屏换行无溢出
+- Edge case: 两个徽章同时出现时（不可能，互斥）--但若 tip 与 pattern 同时出现，小屏换行无溢出
 
 **Verification:**
 - 小屏下单词中央显示区无徽章覆盖
 
 ---
 
-- [ ] **Unit 5: StoryScreen — 小屏紧凑标题**
+- [ ] **Unit 5: StoryScreen - 小屏紧凑标题**
 
 **Goal:** 在小屏下缩减 StoryScreen 标题区域高度，为故事文本内容腾出更多空间。
 
@@ -313,7 +313,7 @@ date: 2026-04-07
 
 - **Interaction graph:** Tab Bar 是新增的交互入口，仅影响 `SessionScreen`。两个 zone 保持挂载，hook（`useSession`、`usePartSystem`）状态完全不受切换影响。
 - **Error propagation:** 无新的错误路径，tab 状态是纯 UI 状态。
-- **State lifecycle risks:** 需确认 `BonusTransition` 在 zone 隐藏期间不会中断——因为组件保持挂载，`useEffect` 定时器继续运行，过渡完成后 zone 内容正常更新。
+- **State lifecycle risks:** 需确认 `BonusTransition` 在 zone 隐藏期间不会中断--因为组件保持挂载，`useEffect` 定时器继续运行，过渡完成后 zone 内容正常更新。
 - **API surface parity:** 无 API 变动。
 - **Integration coverage:** 拖拽系统（`DraggableObject`、`PartsTray`）依赖 `containerRef` / `trayRef`，zone 隐藏（`hidden` class）不影响 ref 绑定和 DOM 节点存在。
 - **Unchanged invariants:** 大屏（≥ md）所有布局、功能、视觉效果保持不变。
