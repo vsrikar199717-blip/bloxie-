@@ -9,7 +9,7 @@ import { renderTextSticker } from './textSticker';
 import { downloadImage } from '../../utils/screenshot';
 
 /**
- * Sticker Studio — the end-of-session reward.
+ * Sticker Studio - the end-of-session reward.
  *
  * The child's creature becomes a sticker they can drag onto a 3D object, along
  * with their name and any words they read today. They pick the colour, spin it
@@ -26,22 +26,69 @@ interface StickerStudioProps {
   onClose: () => void;
 }
 
-/** Body colours. Warm and saturated — these are toys, not appliances. */
+/**
+ * Body colours. Saturated and childish - these are characters, not appliances.
+ *
+ * The first entry is the default the scene starts on, so the two must agree or
+ * the swatch row shows one thing selected while the character is another.
+ */
 const COLORS = [
-  '#FBF7EE', // bone
-  '#F5851F', // the app's orange
-  '#E4572E', // tomato
+  '#7CC36B', // frog
+  '#B483E0', // grape
+  '#6FB7E8', // sky
+  '#3FC7C0', // teal
+  '#F39AC2', // bubblegum
+  '#EF9D43', // tangerine
   '#F2C14E', // sunflower
-  '#5AA9E6', // sky
-  '#57C4AD', // mint
-  '#B084CC', // lilac
-  '#2B2A32', // ink
+  '#9FB3C4', // steel
 ];
 
 interface PaletteItem {
   id: string;
   label: string;
   dataUrl: string;
+}
+
+/**
+ * One puffy cloud, built from four overlapping circles.
+ *
+ * Circles rather than a blurred blob: blur is the expensive filter on mobile
+ * GPUs and this sits directly on top of a live WebGL canvas. Hard-edged white
+ * shapes at slightly different opacities read as a cartoon cloud anyway, which
+ * is the register everything else here is in.
+ */
+function Cloud({
+  className = '',
+  scale = 1,
+  opacity = 0.9,
+  duration = 30,
+  delay = 0,
+}: {
+  className?: string;
+  scale?: number;
+  opacity?: number;
+  duration?: number;
+  delay?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`cloud pointer-events-none absolute ${className}`}
+      style={{
+        width: 150 * scale,
+        height: 74 * scale,
+        opacity,
+        animation: `cloud-drift ${duration}s ease-in-out ${delay}s infinite alternate`,
+      }}
+    >
+      <div className="relative w-full h-full">
+        <span className="absolute rounded-full bg-white" style={{ left: '0%', top: '46%', width: '58%', height: '54%' }} />
+        <span className="absolute rounded-full bg-white" style={{ left: '20%', top: '4%', width: '46%', height: '82%' }} />
+        <span className="absolute rounded-full bg-white" style={{ left: '46%', top: '22%', width: '40%', height: '64%' }} />
+        <span className="absolute rounded-full bg-white" style={{ left: '40%', top: '52%', width: '60%', height: '48%' }} />
+      </div>
+    </div>
+  );
 }
 
 export function StickerStudio({
@@ -53,7 +100,7 @@ export function StickerStudio({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<StickerScene | null>(null);
 
-  const [kind, setKind] = useState<ObjectKind>('mug');
+  const [kind, setKind] = useState<ObjectKind>('blob');
   const [color, setColor] = useState(COLORS[0]);
   const [count, setCount] = useState(0);
   const [hint, setHint] = useState('Drag a sticker onto it!');
@@ -61,7 +108,7 @@ export function StickerStudio({
 
   /**
    * The stickers that come with the session: the creature, the child's name,
-   * and words they read today. Derived from props rather than held in state —
+   * and words they read today. Derived from props rather than held in state -
    * nothing here changes except when the props do.
    *
    * The creature comes first because it's the thing they actually made. A mug
@@ -76,22 +123,40 @@ export function StickerStudio({
     const nameUrl = renderTextSticker(childName);
     if (nameUrl) items.push({ id: 'name', label: childName, dataUrl: nameUrl });
 
-    // Cap it: a wall of thirty word chips is exactly the density that lost a
-    // reader in testing. A handful reads as a choice, not a list.
-    for (const word of sessionWords.slice(0, 6)) {
-      const url = renderTextSticker(word);
-      if (url) items.push({ id: `word-${word}`, label: word, dataUrl: url });
-    }
-
     return items;
-  }, [stickerDataUrl, childName, sessionWords]);
+  }, [stickerDataUrl, childName]);
+
+  /**
+   * One word, chosen — not every word, listed.
+   *
+   * Every word read today used to arrive as its own tray chip, which turned the
+   * reward into a spreadsheet of the session: six near-identical white tiles
+   * the child had to read *again* to tell apart. That is the density that lost
+   * an ADHD reader in testing, arriving at the moment the reading is supposed
+   * to be over.
+   *
+   * Asking which one they are proudest of does three things instead. It cuts
+   * the tray to two items. It gives the child a decision of their own at the
+   * end of a session where the grown-up made every call. And it keeps the
+   * thread from the reading to the reward, which is the thing the word stickers
+   * are actually for - a character wearing a word you cracked today means
+   * something a plain sticker doesn't.
+   */
+  const [favourite, setFavourite] = useState<PaletteItem | null>(null);
+
+  const chooseFavourite = useCallback((word: string) => {
+    const dataUrl = renderTextSticker(word);
+    if (!dataUrl) return;
+    setFavourite({ id: `word-${word}`, label: word, dataUrl });
+    setHint(`"${word}" it is! Drag it on.`);
+  }, []);
 
   /** Words the child typed in themselves. */
   const [customItems, setCustomItems] = useState<PaletteItem[]>([]);
 
   const palette = useMemo(
-    () => [...basePalette, ...customItems],
-    [basePalette, customItems],
+    () => [...basePalette, ...(favourite ? [favourite] : []), ...customItems],
+    [basePalette, favourite, customItems],
   );
 
   // Build the scene once, then register palette images as they arrive.
@@ -112,7 +177,7 @@ export function StickerStudio({
     };
   }, []);
 
-  // Decode each palette image before handing it to three.js — an undecoded
+  // Decode each palette image before handing it to three.js - an undecoded
   // image registers as a zero-size texture and drops an invisible sticker.
   useEffect(() => {
     const scene = sceneRef.current;
@@ -219,7 +284,10 @@ export function StickerStudio({
     sceneRef.current?.setColor(hex);
   }, []);
 
-  const addWord = useCallback(() => {
+  // Not memoised: it changes on every keystroke anyway, since it closes over
+  // the input value, and it only ever feeds two event handlers. Wrapping it
+  // bought nothing and stopped the React compiler optimising this component.
+  const addWord = () => {
     const word = wordInput.trim();
     if (!word) return;
     const dataUrl = renderTextSticker(word);
@@ -229,7 +297,7 @@ export function StickerStudio({
       { id: `custom-${word}-${prev.length}`, label: word, dataUrl },
     ]);
     setWordInput('');
-  }, [wordInput]);
+  };
 
   const handleUndo = useCallback(() => {
     const scene = sceneRef.current;
@@ -264,18 +332,24 @@ export function StickerStudio({
           </button>
         </div>
 
-        {/* The object, floating in a sky.
-            A plain flat panel read as "object sitting on a page". A soft
-            vertical gradient gives it somewhere to be, without any of the busy
-            detail that lost a reader in testing — no clouds, no pattern, just
-            depth. */}
+        {/* The character, out in the open air.
+            Clouds sit down the sides and stay out of the middle third, so
+            nothing ever drifts behind the character's face or competes with a
+            sticker being aimed. They are CSS, not geometry: the WebGL canvas is
+            transparent and this shows through, which costs one composited layer
+            instead of more meshes in the scene. */}
         <div
-          className="flex-1 min-h-0 relative"
+          className="flex-1 min-h-0 relative overflow-hidden"
           style={{
             background:
-              'linear-gradient(180deg, #BFE3F5 0%, #DDF0FA 42%, #FBF3E2 100%)',
+              'linear-gradient(180deg, #7FC5EF 0%, #A9DBF5 38%, #DCF1FC 72%, #FDF4E4 100%)',
           }}
         >
+          <Cloud className="left-[2%] top-[12%]" scale={1} opacity={0.95} duration={26} />
+          <Cloud className="left-[8%] bottom-[14%]" scale={0.66} opacity={0.8} duration={34} delay={-8} />
+          <Cloud className="right-[3%] top-[22%]" scale={0.82} opacity={0.9} duration={30} delay={-14} />
+          <Cloud className="right-[9%] bottom-[10%]" scale={0.54} opacity={0.72} duration={38} delay={-4} />
+
           <canvas
             ref={canvasRef}
             onPointerDown={onCanvasPointerDown}
@@ -289,6 +363,28 @@ export function StickerStudio({
 
         {/* Sticker tray */}
         <div className="px-3 md:px-5 pt-3 border-t border-black/5">
+          {/* Asked once, and only while there is still a choice to make. Once
+              a word is picked the whole row disappears rather than staying on
+              as a settings panel - it was a question, and it's been answered. */}
+          {!favourite && sessionWords.length > 0 && (
+            <div className="pb-2.5">
+              <p className="text-[13px] font-bold text-[#8A8378] mb-1.5">
+                Which word are you proudest of today?
+              </p>
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                {sessionWords.slice(0, 8).map((word) => (
+                  <button
+                    key={word}
+                    onClick={() => chooseFavourite(word)}
+                    className="flex-shrink-0 px-3.5 py-1.5 rounded-full bg-white border-2 border-black/10 text-sm font-bold text-[#2B2A32] hover:border-[#F5851F] transition active:scale-95"
+                  >
+                    {word}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="flex items-center gap-2 overflow-x-auto pb-2">
             {palette.map((item) => (
               <button

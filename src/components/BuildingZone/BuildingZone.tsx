@@ -1,4 +1,5 @@
 import { useRef, useState, useCallback, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { DraggableObject } from './DraggableObject';
 import { PartsTray } from './PartsTray';
 import { PartControlBar } from './PartControlBar';
@@ -8,8 +9,8 @@ import { captureAndDownload, captureElement } from '../../utils/screenshot';
 /**
  * three.js is ~130KB gzipped and most sessions never open the studio, so it is
  * loaded only when a child actually unlocks it. Keeping it in the main bundle
- * would tax every reading session — including on the low-end family tablets
- * this app is most likely to run on — for a screen they may never see.
+ * would tax every reading session - including on the low-end family tablets
+ * this app is most likely to run on - for a screen they may never see.
  */
 const StickerStudio = lazy(() =>
   import('../StickerStudio/StickerStudio').then((m) => ({ default: m.StickerStudio }))
@@ -31,7 +32,7 @@ interface BuildingZoneProps {
   isSoundMuted: boolean;
   onToggleMute: (muted: boolean) => void;
   upcomingParts?: string[];
-  /** Words read this session — every word earns one. */
+  /** Words read this session - every word earns one. */
   stars?: number;
   /** Current run of words read without needing the compass. */
   streak?: number;
@@ -39,11 +40,11 @@ interface BuildingZoneProps {
   initialTransforms?: Record<string, PartTransform>;
   /** Reports transform changes upward so the build can be saved between sessions. */
   onTransformsChange?: (transforms: Record<string, PartTransform>) => void;
-  /** Unlocks the sticker studio — it's the end-of-session reward. */
+  /** Unlocks the sticker studio - it's the end-of-session reward. */
   isSessionComplete?: boolean;
   /** Used to name the saved photo. */
   childName?: string;
-  /** Words read this session — offered as ready-made stickers in the studio. */
+  /** Words read this session - offered as ready-made stickers in the studio. */
   sessionWords?: string[];
 }
 
@@ -452,14 +453,14 @@ export function BuildingZone({
         </div>
       )}
 
-      {/* Sticker studio — the end-of-session unlock.
+      {/* Sticker studio - the end-of-session unlock.
           Gated on the session being finished rather than on parts placed: it's
           the thing you get for reaching the end, and showing it mid-session
           would turn it into another button competing with reading.
 
           It appears even with an empty canvas, explaining what's missing rather
           than staying hidden. A button that isn't there reads as a feature that
-          doesn't exist — the first person to test this finished a session with
+          doesn't exist - the first person to test this finished a session with
           every part still in the tray and concluded the studio was broken. */}
       {isSessionComplete && (
         <button
@@ -475,22 +476,31 @@ export function BuildingZone({
             ? '✨ Drag a part onto the canvas to unlock'
             : isOpeningStudio
               ? '✨ Getting it ready…'
-              : '✨ Sticker studio — unlocked!'}
+              : '✨ Sticker studio - unlocked!'}
         </button>
       )}
 
-      {stickerDataUrl && (
-        <Suspense fallback={null}>
-          <StickerStudio
-            stickerDataUrl={stickerDataUrl}
-            childName={childName}
-            sessionWords={sessionWords}
-            onClose={() => setStickerDataUrl(null)}
-          />
-        </Suspense>
-      )}
+      {/* Portalled to <body>, not rendered in place.
+          The studio is a full-screen modal but it lives deep inside the
+          building panel, and an ancestor in here creates a stacking context -
+          so its z-50 was being scoped *inside* that context and the session's
+          Reading/Building tab bar (a much shallower z-40) painted straight over
+          the studio's own buttons. Raising the number cannot fix that; leaving
+          the subtree can. */}
+      {stickerDataUrl &&
+        createPortal(
+          <Suspense fallback={null}>
+            <StickerStudio
+              stickerDataUrl={stickerDataUrl}
+              childName={childName}
+              sessionWords={sessionWords}
+              onClose={() => setStickerDataUrl(null)}
+            />
+          </Suspense>,
+          document.body,
+        )}
 
-      {/* Progress bar — streak and stars, both real counts from the session */}
+      {/* Progress bar - streak and stars, both real counts from the session */}
       <div className="mt-2 md:mt-3 flex items-center gap-4 md:gap-6 px-4 py-2.5 md:py-3 rounded-2xl bg-white border border-black/5 shadow-[0_2px_10px_rgba(60,50,20,.06)]">
         <div className="flex items-center gap-1.5 text-sm">
           <span className="text-[#8A8378] font-medium">Streak</span>

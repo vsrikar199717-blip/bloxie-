@@ -13,7 +13,7 @@
   }
 }
 
-/* Dyslexia-friendly text defaults. Reading text is set in OpenDyslexic — the
+/* Dyslexia-friendly text defaults. Reading text is set in OpenDyslexic - the
    --font-display stack is declared below, after the @font-face rules. */
 .dyslexia-text {
   font-family: 'OpenDyslexic', 'Inter', system-ui, -apple-system, sans-serif;
@@ -22,7 +22,7 @@
   font-weight: 500;
 }
 
-/* OpenDyslexic — dyslexia-friendly font, self-hosted from /public/fonts */
+/* OpenDyslexic - dyslexia-friendly font, self-hosted from /public/fonts */
 @font-face {
   font-family: 'OpenDyslexic';
   font-style: normal;
@@ -38,7 +38,7 @@
   src: url('/fonts/opendyslexic-700.woff2') format('woff2');
 }
 
-/* Reset body styles — Inter for sub/context text, CTAs and general UI */
+/* Reset body styles - Inter for sub/context text, CTAs and general UI */
 body {
   margin: 0;
   padding: 0;
@@ -231,8 +231,27 @@ body {
   50% { transform: translateX(3px); }
 }
 
+/* Clouds drifting past the sticker studio.
+   Long, offset durations and `alternate` so they never line up into a visible
+   loop. Transform-only, so it composites on the GPU and costs nothing next to
+   the WebGL canvas it sits behind. */
+@keyframes cloud-drift {
+  from {
+    transform: translate3d(-8%, 0, 0);
+  }
+  to {
+    transform: translate3d(8%, -6%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    animation: none !important;
+  }
+}
+
 /* Bloxie crossing the panel to stand by the word when help mode opens.
-   He starts down and to the right — where his corner is — so the movement
+   He starts down and to the right - where his corner is - so the movement
    reads as him walking over rather than fading in from nowhere. */
 @keyframes bloxie-arrive {
   0% {
