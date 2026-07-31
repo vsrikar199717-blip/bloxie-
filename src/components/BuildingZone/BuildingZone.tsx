@@ -1,9 +1,19 @@
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, lazy, Suspense } from 'react';
 import { DraggableObject } from './DraggableObject';
 import { PartsTray } from './PartsTray';
 import { PartControlBar } from './PartControlBar';
 import { ThemeBackdrop } from './ThemeBackdrop';
-import { captureAndDownload } from '../../utils/screenshot';
+import { captureAndDownload, captureElement } from '../../utils/screenshot';
+
+/**
+ * three.js is ~130KB gzipped and most sessions never open the studio, so it is
+ * loaded only when a child actually unlocks it. Keeping it in the main bundle
+ * would tax every reading session — including on the low-end family tablets
+ * this app is most likely to run on — for a screen they may never see.
+ */
+const StickerStudio = lazy(() =>
+  import('../StickerStudio/StickerStudio').then((m) => ({ default: m.StickerStudio }))
+);
 import type { AwardedPart, PartTransform } from '../../hooks/usePartSystem';
 import { DEFAULT_TRANSFORM } from '../../hooks/usePartSystem';
 import type { Theme } from '../../types/profile';
@@ -29,6 +39,12 @@ interface BuildingZoneProps {
   initialTransforms?: Record<string, PartTransform>;
   /** Reports transform changes upward so the build can be saved between sessions. */
   onTransformsChange?: (transforms: Record<string, PartTransform>) => void;
+  /** Unlocks the sticker studio — it's the end-of-session reward. */
+  isSessionComplete?: boolean;
+  /** Used to name the saved photo. */
+  childName?: string;
+  /** Words read this session — offered as ready-made stickers in the studio. */
+  sessionWords?: string[];
 }
 
 /** Encouragement that reacts to how the session is actually going. */
@@ -55,11 +71,16 @@ export function BuildingZone({
   streak = 0,
   initialTransforms,
   onTransformsChange,
+  isSessionComplete = false,
+  childName = 'my',
+  sessionWords = [],
 }: BuildingZoneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const buildAreaRef = useRef<HTMLDivElement>(null);
   const trayRef = useRef<HTMLDivElement>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [stickerDataUrl, setStickerDataUrl] = useState<string | null>(null);
+  const [isOpeningStudio, setIsOpeningStudio] = useState(false);
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
   const [partTransforms, setPartTransforms] = useState<Map<string, PartTransform>>(
     () => new Map(Object.entries(initialTransforms ?? {})),
@@ -79,6 +100,27 @@ export function BuildingZone({
   );
   const [draggingFromTray, setDraggingFromTray] = useState<AwardedPart | null>(null);
   const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
+
+  /**
+   * Capture the build with a transparent background and hand it to the studio.
+   *
+   * Trimmed, so the sticker is the creature rather than the creature adrift in
+   * a rectangle of empty build area.
+   */
+  const openStudio = useCallback(async () => {
+    if (!buildAreaRef.current) return;
+    setIsOpeningStudio(true);
+    const dataUrl = await captureElement(buildAreaRef.current, {
+      background: null,
+      trim: true,
+      includeBackdrop: false,
+      // Stickers get stretched across a 3D surface and looked at closely, so
+      // they need much more detail than the on-screen build actually has.
+      scale: 5,
+    });
+    setIsOpeningStudio(false);
+    if (dataUrl) setStickerDataUrl(dataUrl);
+  }, []);
   const [isDancing, setIsDancing] = useState(false);
 
   const clampScale = useCallback((scale: number, centerX: number, centerY: number): number => {
@@ -408,6 +450,44 @@ export function BuildingZone({
             {isSaving ? '📸 Saving...' : '📸 Take photo!'}
           </button>
         </div>
+      )}
+
+      {/* Sticker studio — the end-of-session unlock.
+          Gated on the session being finished rather than on parts placed: it's
+          the thing you get for reaching the end, and showing it mid-session
+          would turn it into another button competing with reading.
+
+          It appears even with an empty canvas, explaining what's missing rather
+          than staying hidden. A button that isn't there reads as a feature that
+          doesn't exist — the first person to test this finished a session with
+          every part still in the tray and concluded the studio was broken. */}
+      {isSessionComplete && (
+        <button
+          onClick={openStudio}
+          disabled={isOpeningStudio || placedParts.length === 0}
+          className={`mt-1 md:mt-2 w-full py-2.5 px-3 md:py-3 md:px-4 rounded-xl font-bold text-base md:text-lg transition-all duration-300 ${
+            placedParts.length === 0
+              ? 'bg-[#EDE7FB] text-[#8A7FB0] cursor-not-allowed'
+              : 'bg-[#7C4DFF] text-white shadow-[0_6px_16px_rgba(124,77,255,0.32)] hover:bg-[#6b3ff0] active:scale-95 disabled:opacity-60'
+          }`}
+        >
+          {placedParts.length === 0
+            ? '✨ Drag a part onto the canvas to unlock'
+            : isOpeningStudio
+              ? '✨ Getting it ready…'
+              : '✨ Sticker studio — unlocked!'}
+        </button>
+      )}
+
+      {stickerDataUrl && (
+        <Suspense fallback={null}>
+          <StickerStudio
+            stickerDataUrl={stickerDataUrl}
+            childName={childName}
+            sessionWords={sessionWords}
+            onClose={() => setStickerDataUrl(null)}
+          />
+        </Suspense>
       )}
 
       {/* Progress bar — streak and stars, both real counts from the session */}
