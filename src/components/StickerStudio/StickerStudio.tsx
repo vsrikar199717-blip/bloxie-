@@ -6,21 +6,34 @@ import {
   type StickerScene,
 } from './stickerScene';
 import { renderTextSticker } from './textSticker';
+import {
+  CLOUD_BASE,
+  CLOUD_PUFFS,
+  CLOUDS,
+  composeStudioPhoto,
+  SKY_CSS,
+  type CloudSpec,
+} from './stage';
 import { downloadImage } from '../../utils/screenshot';
+import { addPhoto } from '../../utils/galleryPersistence';
+import { Gallery } from '../Gallery/Gallery';
 
 /**
  * Sticker Studio - the end-of-session reward.
  *
  * The child's creature becomes a sticker they can drag onto a 3D object, along
  * with their name and any words they read today. They pick the colour, spin it
- * around, and save a photo. Everything stays on the device: the only way
- * anything leaves is the grown-up saving a PNG.
+ * around, and save a photo. Everything stays on the device: saving keeps a copy
+ * in the child's own gallery, and the only thing that leaves is a file the
+ * grown-up deliberately downloads.
  */
 
 interface StickerStudioProps {
   /** The child's creation, already captured as a transparent PNG. */
   stickerDataUrl: string;
   childName: string;
+  /** Which child the photo belongs to. Galleries are per-child, like builds. */
+  profileId: string;
   /** Words read this session, offered as ready-made stickers. */
   sessionWords?: string[];
   onClose: () => void;
@@ -28,6 +41,10 @@ interface StickerStudioProps {
 
 /**
  * Body colours. Saturated and childish - these are characters, not appliances.
+ *
+ * The colour lives on the character, not on the chrome around it. The panel
+ * itself is deliberately quiet so these eight swatches are the only strong
+ * colour in the lower half of the screen.
  *
  * The first entry is the default the scene starts on, so the two must agree or
  * the swatch row shows one thing selected while the character is another.
@@ -52,40 +69,37 @@ interface PaletteItem {
 /**
  * One puffy cloud, built from four overlapping circles.
  *
- * Circles rather than a blurred blob: blur is the expensive filter on mobile
- * GPUs and this sits directly on top of a live WebGL canvas. Hard-edged white
- * shapes at slightly different opacities read as a cartoon cloud anyway, which
- * is the register everything else here is in.
+ * The shape and placement come from `stage.ts` rather than living here,
+ * because a saved photo has to paint the same sky onto a 2D canvas - the
+ * WebGL canvas is transparent and none of this is in the 3D scene.
  */
-function Cloud({
-  className = '',
-  scale = 1,
-  opacity = 0.9,
-  duration = 30,
-  delay = 0,
-}: {
-  className?: string;
-  scale?: number;
-  opacity?: number;
-  duration?: number;
-  delay?: number;
-}) {
+function Cloud({ spec }: { spec: CloudSpec }) {
   return (
     <div
       aria-hidden="true"
-      className={`cloud pointer-events-none absolute ${className}`}
+      className="cloud pointer-events-none absolute"
       style={{
-        width: 150 * scale,
-        height: 74 * scale,
-        opacity,
-        animation: `cloud-drift ${duration}s ease-in-out ${delay}s infinite alternate`,
+        width: CLOUD_BASE.width * spec.scale,
+        height: CLOUD_BASE.height * spec.scale,
+        opacity: spec.opacity,
+        [spec.fromRight ? 'right' : 'left']: `${spec.x * 100}%`,
+        [spec.fromBottom ? 'bottom' : 'top']: `${spec.y * 100}%`,
+        animation: `cloud-drift ${spec.duration}s ease-in-out ${spec.delay}s infinite alternate`,
       }}
     >
       <div className="relative w-full h-full">
-        <span className="absolute rounded-full bg-white" style={{ left: '0%', top: '46%', width: '58%', height: '54%' }} />
-        <span className="absolute rounded-full bg-white" style={{ left: '20%', top: '4%', width: '46%', height: '82%' }} />
-        <span className="absolute rounded-full bg-white" style={{ left: '46%', top: '22%', width: '40%', height: '64%' }} />
-        <span className="absolute rounded-full bg-white" style={{ left: '40%', top: '52%', width: '60%', height: '48%' }} />
+        {CLOUD_PUFFS.map((puff, i) => (
+          <span
+            key={i}
+            className="absolute rounded-full bg-white"
+            style={{
+              left: `${puff.left * 100}%`,
+              top: `${puff.top * 100}%`,
+              width: `${puff.width * 100}%`,
+              height: `${puff.height * 100}%`,
+            }}
+          />
+        ))}
       </div>
     </div>
   );
@@ -94,6 +108,7 @@ function Cloud({
 export function StickerStudio({
   stickerDataUrl,
   childName,
+  profileId,
   sessionWords = [],
   onClose,
 }: StickerStudioProps) {
@@ -306,27 +321,88 @@ export function StickerStudio({
     setCount(scene.stickerCount());
   }, []);
 
-  const handleSave = useCallback(() => {
+  /**
+   * Saving: the moment the session has been building towards.
+   *
+   * Three things happen, in this order. The photo is composed onto its sky
+   * (the WebGL canvas is transparent, so the raw snapshot is a character
+   * floating on nothing). It goes into the child's gallery, so the picture
+   * still exists tomorrow inside the app they made it in. And only then does a
+   * copy go to the device's downloads, which is the grown-up's errand, not the
+   * child's.
+   *
+   * The gallery write comes before the download on purpose: a download can be
+   * silently swallowed by a browser's popup or permission rules, and the copy
+   * the child cares about should not depend on that going well.
+   */
+  const [saved, setSaved] = useState<{ dataUrl: string; inGallery: boolean } | null>(null);
+  const [showGallery, setShowGallery] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const handleSave = useCallback(async () => {
     const scene = sceneRef.current;
-    if (!scene) return;
-    downloadImage(scene.snapshot(), `${childName.replace(/\s+/g, '-').toLowerCase()}-${kind}.png`);
-  }, [childName, kind]);
+    if (!scene || isSaving) return;
+
+    setIsSaving(true);
+    try {
+      const photo = await composeStudioPhoto(
+        scene.snapshot(),
+        canvasRef.current?.clientWidth ?? 0,
+      );
+      const words = [...(favourite ? [favourite.label] : []), ...customItems.map((i) => i.label)];
+      const objectLabel = OBJECT_KINDS.find((o) => o.kind === kind)?.label ?? kind;
+
+      // Whether it really landed decides what the next screen is allowed to
+      // promise. A full quota or private browsing is nobody's fault, but
+      // pointing a child at a gallery that doesn't have their picture in it is
+      // a worse outcome than saying so.
+      const { saved: inGallery } = addPhoto(profileId, {
+        dataUrl: photo,
+        object: kind,
+        objectLabel,
+        color,
+        words,
+      });
+
+      setSaved({ dataUrl: photo, inGallery });
+
+      downloadImage(photo, `${childName.replace(/\s+/g, '-').toLowerCase()}-${kind}.jpg`);
+    } finally {
+      setIsSaving(false);
+    }
+  }, [childName, kind, color, favourite, customItems, profileId, isSaving]);
+
+  /**
+   * Escape dismisses the congratulations card, not the studio underneath it.
+   *
+   * The gallery handles its own Escape, so this stays out of the way while it
+   * is open - otherwise one press would close both and dump the child back on
+   * the studio with no idea what happened.
+   */
+  useEffect(() => {
+    if (!saved || showGallery) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSaved(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [saved, showGallery]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#2B2A32]/70 flex items-center justify-center p-2 md:p-6">
-      <div className="font-display w-full max-w-[900px] h-full max-h-[94vh] bg-[#FFFDF3] rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,.35)] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#2B2A32]/60 flex items-center justify-center p-2 md:p-6">
+      <div className="font-display w-full max-w-[900px] h-full max-h-[94vh] bg-[#FFFDF3] rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,.25)] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-black/5">
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5">
           <div className="min-w-0">
-            <h2 className="text-lg md:text-2xl font-bold text-[#2B2A32] truncate">
+            <h2 className="text-base md:text-xl font-bold text-[#2B2A32] truncate">
               {childName}'s sticker studio
             </h2>
-            <p className="text-sm text-[#8A8594]">{hint}</p>
+            <p className="text-[13px] text-[#9A94A2] truncate">{hint}</p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex-shrink-0 w-10 h-10 rounded-full bg-white border-2 border-black/5 grid place-items-center text-lg hover:border-[#F5851F]/40 transition active:scale-95"
+            className="flex-shrink-0 w-9 h-9 rounded-full border border-black/10 grid place-items-center text-[#6B6675] hover:bg-black/[.04] transition active:scale-95"
           >
             ✕
           </button>
@@ -337,18 +413,15 @@ export function StickerStudio({
             nothing ever drifts behind the character's face or competes with a
             sticker being aimed. They are CSS, not geometry: the WebGL canvas is
             transparent and this shows through, which costs one composited layer
-            instead of more meshes in the scene. */}
-        <div
-          className="flex-1 min-h-0 relative overflow-hidden"
-          style={{
-            background:
-              'linear-gradient(180deg, #7FC5EF 0%, #A9DBF5 38%, #DCF1FC 72%, #FDF4E4 100%)',
-          }}
-        >
-          <Cloud className="left-[2%] top-[12%]" scale={1} opacity={0.95} duration={26} />
-          <Cloud className="left-[8%] bottom-[14%]" scale={0.66} opacity={0.8} duration={34} delay={-8} />
-          <Cloud className="right-[3%] top-[22%]" scale={0.82} opacity={0.9} duration={30} delay={-14} />
-          <Cloud className="right-[9%] bottom-[10%]" scale={0.54} opacity={0.72} duration={38} delay={-4} />
+            instead of more meshes in the scene.
+
+            This is the one loud thing left on the screen, and deliberately so -
+            it is the picture the child is making. The controls underneath went
+            quiet precisely so this could stay bright. */}
+        <div className="flex-1 min-h-0 relative overflow-hidden" style={{ background: SKY_CSS }}>
+          {CLOUDS.map((spec, i) => (
+            <Cloud key={i} spec={spec} />
+          ))}
 
           <canvas
             ref={canvasRef}
@@ -361,22 +434,27 @@ export function StickerStudio({
           />
         </div>
 
-        {/* Sticker tray */}
-        <div className="px-3 md:px-5 pt-3 border-t border-black/5">
+        {/* Everything the child touches, in one quiet panel.
+            Rows here wrap rather than scroll. `overflow-x-auto` on a short row
+            is a trap: it clips vertically too, which is what was shaving the
+            top off the selected colour swatch's ring and cropping the sticker
+            tiles. Nothing in these rows is long enough to need scrolling, so
+            the overflow comes off entirely (see CLAUDE.md rule 5). */}
+        <div className="px-4 md:px-5 pt-3.5 pb-3 md:pb-4 flex flex-col gap-3 border-t border-black/[.06]">
           {/* Asked once, and only while there is still a choice to make. Once
               a word is picked the whole row disappears rather than staying on
               as a settings panel - it was a question, and it's been answered. */}
           {!favourite && sessionWords.length > 0 && (
-            <div className="pb-2.5">
-              <p className="text-[13px] font-bold text-[#8A8378] mb-1.5">
+            <div>
+              <p className="text-[12px] text-[#9A94A2] mb-2">
                 Which word are you proudest of today?
               </p>
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {sessionWords.slice(0, 8).map((word) => (
                   <button
                     key={word}
                     onClick={() => chooseFavourite(word)}
-                    className="flex-shrink-0 px-3.5 py-1.5 rounded-full bg-white border-2 border-black/10 text-sm font-bold text-[#2B2A32] hover:border-[#F5851F] transition active:scale-95"
+                    className="px-3 py-1.5 rounded-full border border-black/10 text-[13px] font-semibold text-[#4A4652] hover:border-[#2B2A32]/40 hover:bg-black/[.02] transition active:scale-95"
                   >
                     {word}
                   </button>
@@ -385,7 +463,11 @@ export function StickerStudio({
             </div>
           )}
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-2">
+          {/* Sticker tray + the field for adding another word, on one line.
+              The tiles are a fixed square with the image constrained inside a
+              padded box - the artwork used to be sized against the tile's own
+              border box and bled over the corners. */}
+          <div className="flex flex-wrap items-center gap-2">
             {palette.map((item) => (
               <button
                 key={item.id}
@@ -393,100 +475,168 @@ export function StickerStudio({
                 onPointerMove={onTrayPointerMove}
                 onPointerUp={onTrayPointerUp}
                 title={`Drag ${item.label} onto the object`}
-                className="flex-shrink-0 w-[74px] h-[74px] rounded-2xl bg-white border-2 border-black/5 grid place-items-center p-1.5 hover:border-[#F5851F]/50 transition active:scale-95"
+                className="flex-shrink-0 w-[60px] h-[60px] rounded-xl bg-white border border-black/10 overflow-hidden p-2 hover:border-[#2B2A32]/30 transition active:scale-95"
                 style={{ touchAction: 'none', cursor: 'grab' }}
               >
                 <img
                   src={item.dataUrl}
                   alt={item.label}
                   draggable={false}
-                  className="max-w-full max-h-full object-contain pointer-events-none"
+                  className="w-full h-full object-contain pointer-events-none"
                 />
               </button>
             ))}
+
+            <div className="flex items-center gap-2 flex-1 min-w-[180px]">
+              <input
+                value={wordInput}
+                onChange={(e) => setWordInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') addWord();
+                }}
+                maxLength={16}
+                placeholder="Add a word…"
+                className="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-white border border-black/10 text-[13px] font-semibold text-[#2B2A32] placeholder:text-[#B8B2C0] focus:outline-none focus:border-[#2B2A32]/40"
+              />
+              <button
+                onClick={addWord}
+                disabled={!wordInput.trim()}
+                className="flex-shrink-0 px-3.5 py-2 rounded-full border border-black/10 text-[13px] font-semibold text-[#4A4652] transition hover:bg-black/[.03] active:scale-95 disabled:opacity-30"
+              >
+                Add
+              </button>
+            </div>
           </div>
 
-          {/* Add your own word */}
-          <div className="flex items-center gap-2 pb-2">
-            <input
-              value={wordInput}
-              onChange={(e) => setWordInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') addWord();
-              }}
-              maxLength={16}
-              placeholder="Add a word…"
-              className="flex-1 min-w-0 px-4 py-2 rounded-full bg-white border-2 border-black/5 text-sm font-semibold text-[#2B2A32] placeholder:text-[#B8B2C0] focus:outline-none focus:border-[#F5851F]/50"
-            />
-            <button
-              onClick={addWord}
-              disabled={!wordInput.trim()}
-              className="flex-shrink-0 px-4 py-2 rounded-full bg-[#2B2A32] text-white text-sm font-bold transition active:scale-95 disabled:opacity-30"
-            >
-              Add
-            </button>
-          </div>
-        </div>
-
-        {/* Controls */}
-        <div className="px-3 md:px-5 pb-3 md:pb-4 flex flex-col gap-2.5">
-          {/* Colours */}
-          <div className="flex items-center gap-1.5 overflow-x-auto">
+          {/* Colours. The selected ring sits *inside* the swatch as a white
+              gap plus a thin dark edge, so the indicator can never be clipped
+              by the row and never nudges its neighbours along. */}
+          <div className="flex flex-wrap items-center gap-2">
             {COLORS.map((c) => (
               <button
                 key={c}
                 onClick={() => pickColor(c)}
                 aria-label={`Colour ${c}`}
                 aria-pressed={color === c}
-                className={`flex-shrink-0 w-8 h-8 rounded-full transition active:scale-90 ${
-                  color === c
-                    ? 'ring-[3px] ring-offset-2 ring-[#2B2A32] ring-offset-[#FFFDF3]'
-                    : 'ring-1 ring-black/10'
-                }`}
-                style={{ background: c }}
+                className="flex-shrink-0 w-7 h-7 rounded-full transition active:scale-90"
+                style={{
+                  background: c,
+                  boxShadow:
+                    color === c
+                      ? 'inset 0 0 0 2px #FFFDF3, 0 0 0 2px #2B2A32'
+                      : 'inset 0 0 0 1px rgba(0,0,0,.12)',
+                }}
               />
             ))}
           </div>
 
-          {/* Objects */}
-          <div className="flex items-center gap-2">
+          {/* Objects. Six of these never fitted on one row on a phone - the
+              last label wrapped inside its own chip. A grid gives every chip
+              the same width and lets the row break cleanly instead. */}
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-1.5">
             {OBJECT_KINDS.map((o) => (
               <button
                 key={o.kind}
                 onClick={() => pickObject(o.kind)}
                 aria-pressed={kind === o.kind}
-                className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-2xl text-sm font-bold border-[2.5px] transition active:scale-95 ${
+                className={`px-2 py-2 rounded-xl text-[13px] font-semibold border transition active:scale-95 ${
                   kind === o.kind
-                    ? 'bg-[#F1E6A2] border-[#2B2A32] text-[#2B2A32] shadow-[0_3px_0_rgba(43,42,50,.5)]'
-                    : 'bg-white border-black/5 text-[#6B6675] hover:border-[#F5851F]/40'
+                    ? 'bg-[#2B2A32] border-[#2B2A32] text-white'
+                    : 'bg-white border-black/10 text-[#6B6675] hover:border-[#2B2A32]/30'
                 }`}
               >
-                <span>{o.emoji}</span>
                 {o.label}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 pt-0.5">
             <button
               onClick={handleUndo}
               disabled={count === 0}
-              className="px-4 py-2.5 rounded-full bg-white border-2 border-black/5 text-sm font-semibold text-[#6B6675] transition active:scale-95 disabled:opacity-40 disabled:active:scale-100"
+              className="px-4 py-2 rounded-full border border-black/10 text-[13px] font-semibold text-[#6B6675] transition hover:bg-black/[.03] active:scale-95 disabled:opacity-35 disabled:active:scale-100"
             >
-              ↩ Undo
+              Undo
             </button>
-            <span className="text-sm text-[#8A8594] flex-1 text-center">
+            <span className="text-[13px] text-[#9A94A2] flex-1 text-center">
               {count === 0 ? 'Nothing on yet' : `${count} on there`}
             </span>
             <button
               onClick={handleSave}
-              className="px-5 py-2.5 rounded-full bg-[#F5851F] text-white text-sm font-bold shadow-[0_6px_16px_rgba(245,133,31,.30)] transition hover:bg-[#e0761a] active:scale-95"
+              disabled={isSaving}
+              className="px-5 py-2 rounded-full bg-[#F5851F] text-white text-[13px] font-bold transition hover:bg-[#e0761a] active:scale-95 disabled:opacity-60"
             >
-              📸 Save photo
+              {isSaving ? 'Saving…' : 'Save photo'}
             </button>
           </div>
         </div>
       </div>
+
+      {/* The moment it's saved.
+          A file quietly appearing in a downloads folder is not a reward, and
+          it is invisible to the person who earned it. This says the thing out
+          loud, by name, and shows them the actual picture - then points at
+          where it now lives, so the gallery is something they are shown once
+          rather than a screen they have to discover. */}
+      {saved && !showGallery && (
+        <div className="fixed inset-0 z-[65] bg-[#2B2A32]/80 flex items-center justify-center p-4">
+          <div className="font-display w-full max-w-[420px] bg-[#FFFDF3] rounded-[24px] p-6 text-center shadow-[0_20px_50px_rgba(0,0,0,.35)]">
+            <div className="text-4xl mb-3" aria-hidden="true">
+              🎉
+            </div>
+            <h3 className="text-xl md:text-2xl font-bold text-[#2B2A32] leading-tight">
+              Hey {childName}, congratulations!
+            </h3>
+            <p className="text-sm text-[#8A8594] mt-1.5">
+              {saved.inGallery
+                ? 'You made this. It’s in your gallery now.'
+                : 'You made this. The photo has been saved to this device.'}
+            </p>
+
+            <img
+              src={saved.dataUrl}
+              alt="The picture you just made"
+              className="mt-4 w-full rounded-2xl border border-black/10"
+            />
+
+            <div className="mt-5 flex flex-col gap-2">
+              {saved.inGallery && (
+                <button
+                  onClick={() => setShowGallery(true)}
+                  className="w-full py-2.5 rounded-full bg-[#F5851F] text-white text-sm font-bold transition hover:bg-[#e0761a] active:scale-95"
+                >
+                  See my gallery
+                </button>
+              )}
+              <button
+                onClick={() => setSaved(null)}
+                className={`w-full py-2.5 rounded-full text-sm transition active:scale-95 ${
+                  saved.inGallery
+                    ? 'border border-black/10 font-semibold text-[#4A4652] hover:bg-black/[.03]'
+                    : 'bg-[#F5851F] text-white font-bold hover:bg-[#e0761a]'
+                }`}
+              >
+                Keep playing
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Opened in place rather than routed to: the studio sits inside a live
+          session, and navigating to /gallery from here would tear that session
+          down just to look at a picture. */}
+      {showGallery && (
+        <Gallery
+          profileId={profileId}
+          childName={childName}
+          overlay
+          onClose={() => {
+            setShowGallery(false);
+            setSaved(null);
+          }}
+        />
+      )}
 
       {/* The sticker following the finger. Fixed and non-interactive so it
           never eats the pointer events that are driving the drag. */}
@@ -494,7 +644,7 @@ export function StickerStudio({
         <img
           src={drag.item.dataUrl}
           alt=""
-          className="fixed pointer-events-none z-[60] w-24 h-24 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,.35)]"
+          className="fixed pointer-events-none z-[60] w-24 h-24 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,.22)]"
           style={{ left: drag.x - 48, top: drag.y - 48 }}
         />
       )}

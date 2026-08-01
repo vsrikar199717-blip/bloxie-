@@ -735,6 +735,7 @@ export function SessionScreen({
           onTransformsChange={setPartTransforms}
           isSessionComplete={isSessionComplete}
           childName={profileName}
+          profileId={profileId}
           sessionWords={stickerWords}
         />
       </div>

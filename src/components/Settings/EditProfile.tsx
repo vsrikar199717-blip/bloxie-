@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { OnboardingLayout } from '../Onboarding/OnboardingLayout';
+import { Gallery } from '../Gallery/Gallery';
+import { loadGallery } from '../../utils/galleryPersistence';
 import type { ChildProfile, YearGroup, PhonicsPhase } from '../../types/profile';
 import { YEAR_GROUP_LABELS, PHASE_INFO } from '../../types/profile';
 import './settings.css';
@@ -35,6 +37,17 @@ export function EditProfile({ profile, onSave, onDelete, onBack }: EditProfilePr
   const [includedPhases, setIncludedPhases] = useState<PhonicsPhase[]>(profile.includedPhases);
   const visualPhonemeMarking = profile.visualPhonemeMarking;
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+  /**
+   * The child's pictures, shown to the grown-up who might want copies off the
+   * device before anything here is changed or deleted.
+   *
+   * Opened as an overlay rather than routed to. This form holds unsaved edits -
+   * a half-typed name, a phase just ticked - and navigating to /gallery would
+   * throw all of it away to look at a photo.
+   */
+  const [photos, setPhotos] = useState(() => loadGallery(profile.id));
+  const [showGallery, setShowGallery] = useState(false);
 
   const canSave = name.trim().length > 0 && includedPhases.length > 0;
   const hasChanges =
@@ -172,10 +185,48 @@ export function EditProfile({ profile, onSave, onDelete, onBack }: EditProfilePr
         </section>
 
         <section className="settings-section">
+          <h2>Pictures</h2>
+
+          {photos.length === 0 ? (
+            <div className="settings-card">
+              <p className="settings-gallery-empty">
+                {profile.name} hasn't saved any pictures yet. They're made in the sticker
+                studio at the end of a reading session.
+              </p>
+            </div>
+          ) : (
+            <button onClick={() => setShowGallery(true)} className="settings-gallery">
+              <div className="settings-gallery-strip" aria-hidden="true">
+                {photos.slice(0, 4).map((photo) => (
+                  <img key={photo.id} src={photo.dataUrl} alt="" />
+                ))}
+              </div>
+              <div className="settings-gallery-content">
+                <p className="label font-display">
+                  {photos.length} {photos.length === 1 ? 'picture' : 'pictures'}
+                </p>
+                <p className="hint">View them, or save copies to this device</p>
+              </div>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          )}
+        </section>
+
+        <section className="settings-section">
           <div className="settings-card">
             {showDeleteConfirm ? (
               <div className="settings-confirm">
-                <p>Delete {profile.name}'s profile? This cannot be undone.</p>
+                {/* Says what actually goes. Deleting a profile takes the
+                    child's pictures with it, and a grown-up who wanted copies
+                    should find that out here rather than afterwards. */}
+                <p>
+                  Delete {profile.name}'s profile?
+                  {photos.length > 0 &&
+                    ` Their ${photos.length} ${photos.length === 1 ? 'picture goes' : 'pictures go'} too.`}{' '}
+                  This cannot be undone.
+                </p>
                 <div className="settings-confirm-row">
                   <button onClick={() => onDelete(profile.id)} className="settings-confirm-yes">
                     Yes, delete
@@ -193,6 +244,21 @@ export function EditProfile({ profile, onSave, onDelete, onBack }: EditProfilePr
           </div>
         </section>
       </div>
+
+      {showGallery && (
+        <Gallery
+          profileId={profile.id}
+          childName={profile.name}
+          overlay
+          onClose={() => {
+            setShowGallery(false);
+            // Photos can be deleted in there, so the count and the thumbnails
+            // behind it are re-read rather than left describing a gallery that
+            // no longer exists.
+            setPhotos(loadGallery(profile.id));
+          }}
+        />
+      )}
     </OnboardingLayout>
   );
 }

@@ -20,6 +20,7 @@ import { SessionScreen } from './components/SessionScreen';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ColorPicker } from './components/ColorPicker';
 import { LabSessionPreview } from './components/LabSessionPreview';
+import { Gallery } from './components/Gallery/Gallery';
 import type { ChildAge, Theme, YearGroup, PhonicsPhase } from './types/profile';
 
 function AppRoutes() {
@@ -123,6 +124,19 @@ function AppRoutes() {
   };
 
   const handleEditProfile = (id: string) => navigate(`/edit/${id}`);
+
+  /**
+   * Opening a child's gallery makes them the active child first.
+   *
+   * The gallery route reads the active profile rather than taking an id from
+   * the URL, so tapping Ada's pictures while Ben is active would otherwise
+   * show Ben's. Both updates land in the same render, so the screen never
+   * flashes the wrong child's work.
+   */
+  const handleOpenGallery = (id: string) => {
+    setActiveProfile(id);
+    navigate('/gallery');
+  };
 
   const handleSaveProfile = (
     id: string,
@@ -230,6 +244,7 @@ function AppRoutes() {
               onSelectProfile={handleSelectProfile}
               onAddChild={handleAddChildFromSettings}
               onOpenSettings={handleOpenSettings}
+              onOpenGallery={handleOpenGallery}
             />
           }
         />
@@ -302,6 +317,24 @@ function AppRoutes() {
               onDelete={handleDeleteProfile}
               onBack={() => navigate('/parent')}
             />
+          }
+        />
+
+        {/* Everything this child has made. Reached from their own card on
+            "Who's playing?", and opened in place by the sticker studio - which
+            is why the Gallery itself takes no router dependency. */}
+        <Route
+          path="/gallery"
+          element={
+            activeProfile ? (
+              <Gallery
+                profileId={activeProfile.id}
+                childName={activeProfile.name}
+                onClose={() => navigate('/who')}
+              />
+            ) : (
+              <Navigate to="/" replace />
+            )
           }
         />
 

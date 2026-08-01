@@ -44,6 +44,8 @@ interface BuildingZoneProps {
   isSessionComplete?: boolean;
   /** Used to name the saved photo. */
   childName?: string;
+  /** Which child's gallery a saved photo belongs to. */
+  profileId?: string;
   /** Words read this session - offered as ready-made stickers in the studio. */
   sessionWords?: string[];
 }
@@ -74,6 +76,7 @@ export function BuildingZone({
   onTransformsChange,
   isSessionComplete = false,
   childName = 'my',
+  profileId = 'default',
   sessionWords = [],
 }: BuildingZoneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -493,6 +496,7 @@ export function BuildingZone({
             <StickerStudio
               stickerDataUrl={stickerDataUrl}
               childName={childName}
+              profileId={profileId}
               sessionWords={sessionWords}
               onClose={() => setStickerDataUrl(null)}
             />
