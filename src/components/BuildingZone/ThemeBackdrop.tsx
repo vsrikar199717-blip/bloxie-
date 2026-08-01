@@ -12,7 +12,7 @@ const SCENES: Partial<Record<Theme, Scene>> = {
     src: '/assets/backdrops/robot.png',
     opacity: 0.9,
   },
-  // The mystical theme builds mythical creatures — the phoenix among them.
+  // The mystical theme builds mythical creatures - the phoenix among them.
   mystical: {
     src: '/assets/backdrops/mystical.png',
     opacity: 0.9,
@@ -28,7 +28,13 @@ export function ThemeBackdrop({ theme }: { theme: Theme }) {
   if (!scene) return null;
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none bg-white" aria-hidden="true">
+    // data-backdrop marks this as scenery, not something the child built, so a
+    // capture can leave it out. A sticker has to be the creature alone.
+    <div
+      data-backdrop="true"
+      className="absolute inset-0 overflow-hidden pointer-events-none bg-white"
+      aria-hidden="true"
+    >
       <img
         src={scene.src}
         alt=""

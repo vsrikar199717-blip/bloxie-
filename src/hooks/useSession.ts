@@ -151,7 +151,7 @@ function getCurrentWordData(wordSet: WordSet | undefined, wordIndex: number): {
       isBonus: false,
     };
   } else if (wordIndex === phonicsCount) {
-    // It's the bonus word (no segments — tricky words don't get marks)
+    // It's the bonus word (no segments - tricky words don't get marks)
     return {
       word: wordSet.bonusWord.word,
       teachingTip: wordSet.bonusWord.teachingTip,

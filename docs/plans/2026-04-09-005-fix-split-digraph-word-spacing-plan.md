@@ -11,7 +11,7 @@ date: 2026-04-09
 
 Words that contain a split-digraph phoneme annotation (e.g. "white", "make", "bike") are
 rendered with a visible gap between the segment preceding the split group and the split group
-itself. The word "white" appears as "wh ite" — a space-sized gap breaks the word visually.
+itself. The word "white" appears as "wh ite" - a space-sized gap breaks the word visually.
 This plan fixes the CSS layout conflict that causes the gap.
 
 ## Problem Frame
@@ -21,9 +21,9 @@ This plan fixes the CSS layout conflict that causes the gap.
 The `PhonemeMarkedWord` component renders a split-digraph group as a single
 `inline-flex` column containing two flex children:
 
-1. **`.phoneme-split-group > .phoneme-chars`** — `display: flex; flex-direction: row` — a
+1. **`.phoneme-split-group > .phoneme-chars`** - `display: flex; flex-direction: row` - a
    **block-level** flex row holding each sub-segment (vowel, consonant(s), silent-e).
-2. **`.phoneme-curve-container`** — `display: flex; width: 100%` — the U-shaped SVG curve.
+2. **`.phoneme-curve-container`** - `display: flex; width: 100%` - the U-shaped SVG curve.
 
 The critical problem is **display blockification inside a flex container**.
 
@@ -39,7 +39,7 @@ In the **inline** segments ("wh", single letters), characters flow with the natu
 letter-spacing on the last character of one box abuts the first character of the next box
 with no extra padding. In the **block-flex** split group, the same letter-spacing is
 applied inside a new block formatting context, but the outer boundary of the split group
-inline box has a different effective advance width — causing the visual gap to open up
+inline box has a different effective advance width - causing the visual gap to open up
 between the preceding segment ("wh") and the split group ("ite").
 
 The gap magnitude depends on font metrics, browser, and the number of sub-segments; it is
@@ -76,7 +76,7 @@ Non-split words (digraphs, trigraphs, singles) never use the `.phoneme-split-gro
 |------|----------------|
 | `robot-reading/src/components/ReadingZone/PhonemeMarkedWord.tsx` | `buildRenderUnits()`, split-group JSX branch (lines 39–74), `SplitCurve` component |
 | `robot-reading/src/components/ReadingZone/storyScreen.css` | `.phoneme-split-group`, `.phoneme-split-group > .phoneme-chars`, `.phoneme-split-sub`, `.phoneme-curve-container`, `.phoneme-curve-svg` |
-| `robot-reading/src/utils/constants.ts` | `CONSTANTS.phonemeMarks.word` and `.story` — `curveHeight`, `dotSize`, `underlineHeight` |
+| `robot-reading/src/utils/constants.ts` | `CONSTANTS.phonemeMarks.word` and `.story` - `curveHeight`, `dotSize`, `underlineHeight` |
 
 ### Existing Pattern to Follow
 
@@ -110,8 +110,8 @@ naturally. The fix aligns the split group to follow the same inline-flow pattern
 ### Resolved During Planning
 
 - *Do all split-digraph words have exactly one `phoneme-curve-container` per split group?*
-  Yes — the JSX always appends exactly one curve container after the sub-segments loop.
-- *Is the `padding-bottom` approach safe on mobile?* Yes — the split group is always
+  Yes - the JSX always appends exactly one curve container after the sub-segments loop.
+- *Is the `padding-bottom` approach safe on mobile?* Yes - the split group is always
   `inline-flex`, so padding-bottom is respected and does not create block-level line
   breaks.
 
@@ -130,7 +130,7 @@ naturally. The fix aligns the split group to follow the same inline-flow pattern
 > implementation specification. The implementing agent should treat it as context, not code
 > to reproduce.*
 
-### Before (current — causes gap)
+### Before (current - causes gap)
 
 ```
 phoneme-split-group  [inline-flex column, align-items: center]
@@ -148,7 +148,7 @@ phoneme-split-group  [inline-flex column, align-items: center]
     └── <svg> curve
 ```
 
-### After (proposed — inline flow)
+### After (proposed - inline flow)
 
 ```
 phoneme-split-group  [inline-flex column, position: relative,
@@ -170,7 +170,7 @@ phoneme-curve-container  [position: absolute, left:0, right:0, bottom:0, height:
 
 ## Implementation Units
 
-- [ ] **Unit 1: CSS — Switch split-group chars to inline flow and reposition curve**
+- [ ] **Unit 1: CSS - Switch split-group chars to inline flow and reposition curve**
 
 **Goal:** Eliminate the block-flex chars row and anchor the curve absolutely.
 
@@ -198,10 +198,10 @@ In `storyScreen.css`, make the following targeted changes to the split-group rul
 
 3. `.phoneme-curve-container`
    - Add `position: absolute; left: 0; right: 0; bottom: 0`
-   - Remove `margin-top: 2px` (no longer relevant — absolute positioning handles offset)
+   - Remove `margin-top: 2px` (no longer relevant - absolute positioning handles offset)
    - Keep `height` (set via inline style in JSX)
 
-4. `.phoneme-split-group` (already has `position: relative` — no change needed there)
+4. `.phoneme-split-group` (already has `position: relative` - no change needed there)
    - The padding-bottom that reserves space for the curve is set as an **inline style in
      the JSX** (Unit 2), not in the stylesheet, because it depends on the runtime `dims`
      value.
@@ -224,13 +224,13 @@ In `storyScreen.css`, make the following targeted changes to the split-group rul
 **Verification:**
 - Open the app in the ReadingZone word view with phoneme marks ON
 - Navigate to a word with a split digraph (e.g. "white", "make", "bike")
-- Characters should sit at even spacing — no visual word-break gap
+- Characters should sit at even spacing - no visual word-break gap
 - The U-curve should span from the first to last character of the split group with no clipping
 - Letter spacing within the split group should match letter spacing in adjacent segments
 
 ---
 
-- [ ] **Unit 2: JSX — Add `padding-bottom` inline style to split-group for curve clearance**
+- [ ] **Unit 2: JSX - Add `padding-bottom` inline style to split-group for curve clearance**
 
 **Goal:** Reserve vertical space below the split group's characters so the absolutely
 positioned curve does not overlap or clip the text.
@@ -255,7 +255,7 @@ This uses the existing `dims` object (already in scope) and applies correctly fo
 `size="word"` (44 px) and `size="story"` (28 px) without new constants.
 
 Remove the `style={{ height: dims.curveHeight }}` from the curve container span if it
-causes the absolute element to take up layout height — verify during implementation.
+causes the absolute element to take up layout height - verify during implementation.
 
 **Patterns to follow:**
 - Other inline styles in the same function: `style={{ height: dims.curveHeight }}`,
@@ -275,8 +275,8 @@ causes the absolute element to take up layout height — verify during implement
 - **Interaction graph:** Only `PhonemeMarkedWord` is modified. It is used in `WordDisplay`,
   `StoryWithRuler`, and `StoryDisplayLightbox`. All three will benefit from the fix without
   any change to their own code.
-- **Error propagation:** Pure layout change — no runtime errors introduced.
-- **State lifecycle risks:** None — purely presentational.
+- **Error propagation:** Pure layout change - no runtime errors introduced.
+- **State lifecycle risks:** None - purely presentational.
 - **API surface parity:** No API changes.
 - **Integration coverage:** The `.word-dim .phoneme-marks { display: none }` rule in
   `storyScreen.css` and the `emphasis="subtle"` path in `PhonemeMarkedWord` are unaffected

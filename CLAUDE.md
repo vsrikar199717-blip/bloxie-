@@ -1,4 +1,4 @@
-# CLAUDE.md — Robot Delysia App 开发规范
+# CLAUDE.md - Robot Delysia App 开发规范
 
 > 本文件记录项目约定、经验教训和代码规范。
 > 每次处理 UI 开发任务前必须先读取本文件，并严格遵循以下规则。
@@ -10,8 +10,8 @@
 - **技术栈**：React 19 + TypeScript + Vite + Tailwind CSS v4 beta
 - **主要屏幕**：PrivacyNotice → ProfileSetup → WhoIsPlaying → ThemeSelection → SessionScreen（ReadingZone + BuildingZone）→ ParentMode / EditProfile
 - **目标用户设备**：家庭设备（手机 375px+ / 平板 768px+ / 桌面 1024px+）
-- **主响应式断点**：`md`（768px）— 小屏竖向堆叠，大屏横向并排
-- **已记录的解决方案**：`docs/solutions/` — 历史 bug 修复与最佳实践，按类别组织，YAML frontmatter 含 `module`、`tags`、`problem_type`（当前：`ui-bugs/`）
+- **主响应式断点**：`md`（768px）- 小屏竖向堆叠，大屏横向并排
+- **已记录的解决方案**：`docs/solutions/` - 历史 bug 修复与最佳实践，按类别组织，YAML frontmatter 含 `module`、`tags`、`problem_type`（当前：`ui-bugs/`）
 
 ---
 
@@ -162,15 +162,15 @@ className="mt-1 md:mt-3"  // 大间距（如底部主按钮）
 本项目的 UI 层次和各层职责：
 
 ```
-App.tsx               — 路由/状态控制，无布局样式
+App.tsx               - 路由/状态控制，无布局样式
   ↓
-Screen 组件           — 占满全屏 (min-h-screen 或 h-screen)
+Screen 组件           - 占满全屏 (min-h-screen 或 h-screen)
   ↓
-Zone/Panel 组件       — 占分配空间 (h-full)，内部用 flex-col 垂直分区
+Zone/Panel 组件       - 占分配空间 (h-full)，内部用 flex-col 垂直分区
   ↓
-Content 组件          — flex-1 占剩余空间，p-4 md:p-8 内边距
+Content 组件          - flex-1 占剩余空间，p-4 md:p-8 内边距
   ↓
-UI 原子组件            — 固定尺寸或 w-full
+UI 原子组件            - 固定尺寸或 w-full
 ```
 
 **规则：每层只管自己的 flex 布局，不要跨层设定尺寸。**

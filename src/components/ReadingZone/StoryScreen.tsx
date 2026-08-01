@@ -81,7 +81,7 @@ export function StoryScreen({
   const [isPlaying, setIsPlaying] = useState(false);
 
   /**
-   * Sentence marking — Amy's request, and the gap it fills.
+   * Sentence marking - Amy's request, and the gap it fills.
    *
    * The app assessed isolated words and then simply showed the story, so it
    * was collecting data on the skill Jake already had and none on the one he
@@ -89,7 +89,7 @@ export function StoryScreen({
    *
    * Kept to a strip under the story rather than a screen of its own: stories
    * here run one to four sentences, and the grown-up is already sitting with
-   * the child. Marks live locally because a set's story is read once — moving
+   * the child. Marks live locally because a set's story is read once - moving
    * on unmounts this, and the marks are already persisted upward by then.
    */
   const sentences = useMemo(() => splitSentences(story), [story]);
@@ -157,8 +157,8 @@ export function StoryScreen({
         <p className="subtext">Read it together, then listen back.</p>
       </div>
 
-      {/* Outer: scroll container — min-h-0 lets flex-1 shrink, overflow-y-auto enables scrolling */}
-      {/* Inner: left-aligned wrapper — min-h-full so short stories stay vertically centred */}
+      {/* Outer: scroll container - min-h-0 lets flex-1 shrink, overflow-y-auto enables scrolling */}
+      {/* Inner: left-aligned wrapper - min-h-full so short stories stay vertically centred */}
       <div className="story-scroll flex-1 min-h-0 overflow-y-auto">
         <div className="flex items-center justify-start min-h-full py-2">
           {renderStoryDisplay()}
@@ -167,7 +167,7 @@ export function StoryScreen({
 
       {/* ---- How did the sentences go? ----
            Sits under the story, where the grown-up already is. One row per
-           sentence, and stories here run one to four — so this stays a strip
+           sentence, and stories here run one to four - so this stays a strip
            rather than becoming a screen. Icons only, because the wording is
            the same ladder as the word pills and repeating it three times per
            sentence would bury the story above it. */}
@@ -176,7 +176,7 @@ export function StoryScreen({
           How did {profileName} get on with each sentence?
         </p>
         {/* Frosted, not white. Flat white panels sat on the warm background as
-            hard rectangles competing with the story above them — the kind of
+            hard rectangles competing with the story above them - the kind of
             density that lost an ADHD reader in testing. A translucent blur lets
             the reading colour through, so the strip reads as part of the same
             screen rather than pasted onto it. */}
@@ -196,7 +196,7 @@ export function StoryScreen({
                       onClick={() => markSentence(i, status)}
                       aria-pressed={chosen}
                       title={markLabel(status, profileName)}
-                      aria-label={`${sentence} — ${markLabel(status, profileName)}`}
+                      aria-label={`${sentence} - ${markLabel(status, profileName)}`}
                       className={`w-9 h-9 rounded-full grid place-items-center text-base transition active:scale-90 ${
                         chosen
                           ? 'ring-[2.5px] ring-[#2B2A32] bg-[#F1E6A2]'
@@ -213,9 +213,9 @@ export function StoryScreen({
         </div>
       </div>
 
-      {/* Control bar — icon controls left, end session right. flex-shrink-0 keeps it always visible. */}
+      {/* Control bar - icon controls left, end session right. flex-shrink-0 keeps it always visible. */}
       <div className="flex items-center justify-between gap-3 flex-shrink-0 pt-2">
-        {/* The play control carries a label — three identical unlabelled circles
+        {/* The play control carries a label - three identical unlabelled circles
             gave no clue which was which. The arrows stay small and quiet so the
             listen action is clearly the main one, same shape as the word
             panel's "Sound it out". */}
@@ -257,7 +257,7 @@ export function StoryScreen({
 
         {/* Quieter than "Listen to the story" now that both are warm.
             Listening is the action this screen exists for; ending the session is
-            the way out, and two equally loud orange pills made them compete —
+            the way out, and two equally loud orange pills made them compete -
             with the destructive-ish one shouting hardest. Frosted to match the
             sentence strip. */}
         <button

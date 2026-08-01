@@ -9,6 +9,7 @@ import type {
   ReadingAge,
 } from '../types/profile';
 import { getDefaultReadingAids } from '../types/profile';
+import { clearAllGalleries, clearGallery } from '../utils/galleryPersistence';
 
 const STORAGE_KEY = 'robot-reading-data';
 
@@ -192,6 +193,10 @@ export function useStorage() {
   );
 
   const deleteProfile = useCallback((id: string) => {
+    // Photos are the one thing this app stores that is recognisably *of* a
+    // child, so they go with the profile rather than being left behind under a
+    // key nobody will ever look at again.
+    clearGallery(id);
     setStorage((prev) => {
       const newProfiles = prev.profiles.filter((p) => p.id !== id);
       return {
@@ -233,6 +238,7 @@ export function useStorage() {
 
   const deleteAllData = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY);
+    clearAllGalleries();
     setStorage(getDefaultStorage());
   }, []);
 

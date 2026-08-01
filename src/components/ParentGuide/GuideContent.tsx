@@ -46,7 +46,7 @@ const GUIDE_CARDS: GuideCard[] = [
       {
         icon: '🔊',
         name: 'Sound It Out',
-        description: 'Your child can tap this to hear the word spoken aloud — great when you\'re not sure of the pronunciation!',
+        description: 'Your child can tap this to hear the word spoken aloud - great when you\'re not sure of the pronunciation!',
       },
       {
         icon: '⏭️',
@@ -183,7 +183,7 @@ export function GuideContent({ mode, onComplete }: GuideContentProps) {
                     <span className="guide-feature-icon">{feature.icon}</span>
                     <p className="guide-feature-text">
                       <span className="guide-feature-name">{feature.name}</span>
-                      {' — '}
+                      {' - '}
                       {feature.description}
                     </p>
                   </div>

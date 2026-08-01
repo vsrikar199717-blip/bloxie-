@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 /**
- * WordBuildGame — the core game loop, standalone.
+ * WordBuildGame - the core game loop, standalone.
  *
  * Kids read a word; reading it (or skipping) awards one building part into the
  * tray. Tapping a tray part drops it onto the character canvas, where it can be
@@ -134,7 +134,7 @@ export function WordBuildGame() {
             {/* Tray of earned-but-unplaced parts */}
             <div className="mt-6 w-full max-w-[360px]">
               <p className="text-[#999] text-xs font-semibold mb-2 text-center">
-                Your parts — tap to add
+                Your parts - tap to add
               </p>
               <div className="min-h-[86px] flex flex-wrap gap-3 justify-center p-3 rounded-2xl bg-[#fafafa] border border-[#eee]">
                 {tray.length === 0 && <span className="text-[#bbb] text-sm self-center">no parts yet</span>}

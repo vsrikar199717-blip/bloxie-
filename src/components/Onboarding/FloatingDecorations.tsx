@@ -24,11 +24,11 @@ type Deco = {
 };
 
 const DECORATIONS: Deco[] = [
-  { src: `${BASE}/d5.svg`, className: 'top-4 left-4', width: 62, duration: 5, delay: 0.8 },            // UFO — top-left
-  { src: `${BASE}/d3.svg`, className: 'top-3 left-1/2 -translate-x-1/2', width: 40, duration: 3.2, delay: 0.2 }, // star — top-centre (high)
-  { src: `${BASE}/d1.svg`, className: 'top-4 right-5', width: 54, duration: 4.2, delay: 0.6, rotate: -6 },       // bow — top-right
-  { src: `${BASE}/d4.svg`, className: 'bottom-5 left-6', width: 48, duration: 3.8, delay: 1.1 },       // kite — bottom-left
-  { src: `${BASE}/d2.svg`, className: 'bottom-6 right-6', width: 56, duration: 4.6, delay: 0.4 },      // ornament — bottom-right
+  { src: `${BASE}/d5.svg`, className: 'top-4 left-4', width: 62, duration: 5, delay: 0.8 },            // UFO - top-left
+  { src: `${BASE}/d3.svg`, className: 'top-3 left-1/2 -translate-x-1/2', width: 40, duration: 3.2, delay: 0.2 }, // star - top-centre (high)
+  { src: `${BASE}/d1.svg`, className: 'top-4 right-5', width: 54, duration: 4.2, delay: 0.6, rotate: -6 },       // bow - top-right
+  { src: `${BASE}/d4.svg`, className: 'bottom-5 left-6', width: 48, duration: 3.8, delay: 1.1 },       // kite - bottom-left
+  { src: `${BASE}/d2.svg`, className: 'bottom-6 right-6', width: 56, duration: 4.6, delay: 0.4 },      // ornament - bottom-right
 ];
 
 export function FloatingDecorations() {

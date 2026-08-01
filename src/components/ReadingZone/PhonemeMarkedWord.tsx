@@ -37,7 +37,7 @@ export function PhonemeMarkedWord({
    * CSS letter-spacing adds its gap after *every* character, including the
    * last one, so a segment's box is one gap wider on the right than the
    * glyphs inside it. The marks are centred on that box and the underline is
-   * width:100% of it — so every dot sat half a gap right of its grapheme, and
+   * width:100% of it - so every dot sat half a gap right of its grapheme, and
    * every underline ran a full gap long. Small, systematic, and exactly the
    * "not completely in the right place" a parent noticed.
    *
@@ -83,7 +83,7 @@ export function PhonemeMarkedWord({
                           style={{ height: dims.underlineHeight }}
                         />
                       )}
-                      {/* 'none' for split vowel/e — no individual mark, curve covers it */}
+                      {/* 'none' for split vowel/e - no individual mark, curve covers it */}
                     </span>
                   </span>
                 ))}
@@ -127,7 +127,7 @@ interface SplitSubSegment {
   markType: 'dot' | 'underline' | 'none';
 }
 
-/** A renderable unit — either a regular segment or a split digraph group */
+/** A renderable unit - either a regular segment or a split digraph group */
 interface RenderUnit {
   chars: string;
   type: 'single' | 'digraph' | 'trigraph' | 'split-group';
@@ -157,7 +157,7 @@ function buildRenderUnits(word: string, segments: WordSegment[]): RenderUnit[] {
         // Build sub-segments: the split vowel, intervening consonants, and silent e
         const subSegments: SplitSubSegment[] = [];
 
-        // First split vowel — no individual mark (curve covers it)
+        // First split vowel - no individual mark (curve covers it)
         subSegments.push({ chars: seg.chars, markType: 'none' });
 
         // Process intervening segments and the closing split 'e'
@@ -166,12 +166,12 @@ function buildRenderUnits(word: string, segments: WordSegment[]): RenderUnit[] {
           const next = segments[j];
           if (next.type === 'split' && next.positions &&
               next.positions[0] === startPos && next.positions[1] === endPos) {
-            // This is the silent 'e' — no individual mark
+            // This is the silent 'e' - no individual mark
             subSegments.push({ chars: next.chars, markType: 'none' });
             i = j;
             break;
           }
-          // Intervening consonant — gets its own dot or underline
+          // Intervening consonant - gets its own dot or underline
           const mark = (next.type === 'digraph' || next.type === 'trigraph') ? 'underline' : 'dot';
           subSegments.push({ chars: next.chars, markType: mark });
           j++;
@@ -203,14 +203,14 @@ function buildRenderUnits(word: string, segments: WordSegment[]): RenderUnit[] {
  *
  * The endpoints used to be derived from the *number* of sub-segments, on the
  * assumption that each one is the same width. That holds for "gate" (a·t·e)
- * and breaks the moment a sub-segment is more than one letter — in "change"
+ * and breaks the moment a sub-segment is more than one letter - in "change"
  * the group is a·ng·e, four letters across three sub-segments, so the arch
  * landed short of the 'a' and past the 'e'. This is the misalignment Harriet
  * reported.
  *
  * Positions now come from character counts, so a two-letter sub-segment takes
- * twice the space of a one-letter one. Still an approximation — real glyphs
- * differ in width — but it is right for the common case instead of wrong for
+ * twice the space of a one-letter one. Still an approximation - real glyphs
+ * differ in width - but it is right for the common case instead of wrong for
  * every word with a digraph inside the split.
  */
 function SplitCurve({

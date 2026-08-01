@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 /**
- * Inline bonus intro — a brief card shown in the reading panel (same background)
+ * Inline bonus intro - a brief card shown in the reading panel (same background)
  * instead of a separate full-screen transition, so it doesn't break the flow.
  * Auto-continues to the bonus word after a short beat.
  */

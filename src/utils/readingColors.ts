@@ -1,5 +1,5 @@
 /**
- * The reading-background palette — one source of truth.
+ * The reading-background palette - one source of truth.
  *
  * Coloured backgrounds are a research-backed reading aid (they cut glare and
  * visual stress). This list is shared by the pick-a-colour screen shown once
@@ -8,7 +8,7 @@
  *
  * WARM ONLY. The cool options (Mint, Sky, Lavender) were removed: children
  * consistently reach past them, and it matches the decision already recorded
- * against the reading guide in `constants.ts` — *"warm aids only, blue raises
+ * against the reading guide in `constants.ts` - *"warm aids only, blue raises
  * visual stress"*. Cream stays because a low-glare neutral is the one
  * non-warm option with evidence behind it, and it reads as paper, not as a
  * colour choice.
@@ -35,7 +35,7 @@ export const READING_COLORS: ReadingColor[] = [
   { name: 'Cream', hex: '#FBF3E8', tag: 'NEUTRAL', desc: 'low-glare & neutral' },
 ];
 
-/** Peach — the default offered first, and the fallback everywhere. */
+/** Peach - the default offered first, and the fallback everywhere. */
 export const DEFAULT_READING_COLOR = READING_COLORS[1].hex;
 
 /** Name for a stored hex, for labelling a swatch that's already chosen. */

@@ -155,7 +155,7 @@ export function usePartSystem(theme: Theme = 'robot', restored?: RestoredParts) 
   const [awardedParts, setAwardedParts] = useState<AwardedPart[]>(() => restored?.awardedParts ?? []);
   const [nextZIndex, setNextZIndex] = useState(() => restored?.nextZIndex ?? 0);
 
-  // Reset when the theme changes — but not on the very first render, which
+  // Reset when the theme changes - but not on the very first render, which
   // would throw away a restored build (and, before restore existed, silently
   // re-rolled the random family chosen by the initialiser).
   const isFirstRender = useRef(true);
@@ -348,7 +348,7 @@ export function usePartSystem(theme: Theme = 'robot', restored?: RestoredParts) 
   }, [theme, familyPath, getNextAccessory, getNextBodyPart, getNextJoint]);
 
   /**
-   * `count` is how many parts this word is worth — see CONSTANTS.session.
+   * `count` is how many parts this word is worth - see CONSTANTS.session.
    * partsByStatus. It has to loop *inside* here rather than the caller calling
    * awardParts() n times: each call reads `partsState` from its closure, so n
    * calls in a row would all start from the same state, hand out the same part

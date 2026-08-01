@@ -18,7 +18,7 @@ interface ErrorBoundaryState {
  *
  * "Try again" re-mounts the tree, which recovers from transient faults. If the
  * fault is deterministic it will throw straight back, so "Start over" does a
- * full reload to the first screen — profiles live in localStorage, so nothing
+ * full reload to the first screen - profiles live in localStorage, so nothing
  * a family has set up is lost by reloading.
  */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -80,7 +80,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <h1 className="font-display">Bloxie needs a moment</h1>
           <p className="subtext">
             Something went wrong on our side, not yours. Nothing your child has
-            done has been lost — their profile and progress are safe.
+            done has been lost - their profile and progress are safe.
           </p>
 
           <div className="error-actions">
@@ -96,7 +96,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <summary>Something to report? Show the details</summary>
             <pre className="error-details">{this.buildReport()}</pre>
             <button className="error-copy" onClick={this.handleCopy}>
-              {copied ? 'Copied — paste this to us' : 'Copy report'}
+              {copied ? 'Copied - paste this to us' : 'Copy report'}
             </button>
           </details>
         </div>

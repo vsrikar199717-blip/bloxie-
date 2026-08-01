@@ -95,7 +95,7 @@ def resolve_phoneme(chars, seg_type, word, pattern, word_segments, seg_index):
     # Split digraph handling
     if seg_type == 'split':
         if chars_lower == 'e' and seg_index > 0:
-            # The trailing 'e' in a split digraph — silent/magic-e
+            # The trailing 'e' in a split digraph - silent/magic-e
             return 'magic-e'
         elif chars_lower in SPLIT_VOWEL_PHONEMES:
             # The vowel part of the split digraph
@@ -108,21 +108,21 @@ def resolve_phoneme(chars, seg_type, word, pattern, word_segments, seg_index):
     if chars_lower in DIRECT_MAP:
         return DIRECT_MAP[chars_lower]
 
-    # Ambiguous: 'th' — voiced vs unvoiced
+    # Ambiguous: 'th' - voiced vs unvoiced
     if chars_lower == 'th':
         word_lower = word.lower()
         if word_lower in VOICED_TH_WORDS:
             return 'dh'
         return 'th'
 
-    # Ambiguous: 'oo' — long vs short
+    # Ambiguous: 'oo' - long vs short
     if chars_lower == 'oo':
         pattern_lower = pattern.lower()
         if 'short' in pattern_lower:
             return 'uu'
         return 'oo'  # default to long
 
-    # Ambiguous: 'ow' — /ow/ (cow) vs /oa/ (snow)
+    # Ambiguous: 'ow' - /ow/ (cow) vs /oa/ (snow)
     if chars_lower == 'ow':
         pattern_lower = pattern.lower()
         if 'slow' in pattern_lower:

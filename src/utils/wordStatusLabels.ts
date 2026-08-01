@@ -5,15 +5,15 @@ type AttemptStatus = WordAttempt['status'];
 /**
  * How a word went. Two voices, deliberately:
  *
- *  · `label`      — what the grown-up taps right after the word, spoken about
+ *  · `label`      - what the grown-up taps right after the word, spoken about
  *                   the child by name. `{name}` is substituted by markLabel().
- *  · `recapLabel` — a name-free category heading for the end-of-session recap,
+ *  · `recapLabel` - a name-free category heading for the end-of-session recap,
  *                   where "{name} did it!" would read oddly as a group title.
  *
  * Nothing here is a failure: needing a little help is not getting it wrong.
  * That's why there's no red.
  *
- * Single source of truth — the live pills, the recap and the practice round all
+ * Single source of truth - the live pills, the recap and the practice round all
  * read from this, so the wording cannot drift apart.
  */
 export const STATUS_LABELS: Record<
@@ -22,7 +22,7 @@ export const STATUS_LABELS: Record<
 > = {
   independent: {
     // Icons carry the energy the words can't. A rocket for going it alone, a
-    // star for getting there in the end, hands up for doing it as a pair —
+    // star for getting there in the end, hands up for doing it as a pair -
     // three kinds of win rather than a scale from good to less good.
     icon: '🚀',
     label: '{name} did it!',

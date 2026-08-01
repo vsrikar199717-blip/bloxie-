@@ -12,9 +12,9 @@ focus: tracking user performance over time using assessment buttons to track wor
 - **App purpose**: UK phonics reading app (Reception–Year 2). Parent sits with child; child reads words; parent taps one of three assessment buttons ("read on their own" / "with support" / "needs more practice")
 - **Critical finding**: `WordStatus = 'independent' | 'support' | 'practice'` is fully typed but dead code at runtime. `handleCorrect` in `SessionScreen.tsx` hardcodes `markWord('independent')`, and both visible buttons in `WordDisplay.tsx` call the same `onCorrect` callback with no status argument. The parent's judgment is asked for and immediately discarded.
 - **Data gap**: `MARK_WORD` reducer in `useSession.ts` accepts `status` but only increments aggregate counters (`correctWordsThisSession`, `totalWordsAttempted`). Word identity and status are lost. `ChildProfile.progress` only stores `completedSetIds[]`.
-- **No parent-facing progress**: `ParentMode.tsx` (146 lines) shows only profile names, edit buttons, and "delete all data" — zero progress visibility.
+- **No parent-facing progress**: `ParentMode.tsx` (146 lines) shows only profile names, edit buttons, and "delete all data" - zero progress visibility.
 - **No export/share capability** exists anywhere in the codebase.
-- **Existing infrastructure**: `WordSet.pattern`, `targetGrapheme`, `getGraphemesForPhases()`, `PHASE_INFO`, `screenshot.ts` — metadata and utilities that support tracking features.
+- **Existing infrastructure**: `WordSet.pattern`, `targetGrapheme`, `getGraphemesForPhases()`, `PHASE_INFO`, `screenshot.ts` - metadata and utilities that support tracking features.
 - **Past learnings**: No documented solutions exist for tracking/reporting (all 3 existing solutions are UI bug fixes).
 
 ## Ranked Ideas
@@ -29,7 +29,7 @@ focus: tracking user performance over time using assessment buttons to track wor
 
 ### 2. Session Summary Screen with Word-Level Breakdown
 **Description:** Replace the current minimal "Amazing job! You read N words!" ending with a recap screen showing each word color-coded by status (green/amber/red). Include a "practice these again" button for micro-sessions with only `practice` words. Allow parents to correct mis-taps before data commits.
-**Rationale:** Tightest possible feedback loop — parents see results while the session is fresh. Also a data-quality safeguard for the mastery ledger (mis-taps during fast-paced sessions with young children are inevitable). The "practice again" button creates a natural remediation loop.
+**Rationale:** Tightest possible feedback loop - parents see results while the session is fresh. Also a data-quality safeguard for the mastery ledger (mis-taps during fast-paced sessions with young children are inevitable). The "practice again" button creates a natural remediation loop.
 **Downsides:** Adds a step between reading and the building reward, which could frustrate children eager to build their robot.
 **Confidence:** 85%
 **Complexity:** Low-Medium
@@ -61,7 +61,7 @@ focus: tracking user performance over time using assessment buttons to track wor
 
 ### 6. Independent-Only Celebration Mode
 **Description:** Add a session mode toggle that only presents words previously marked `independent` at least N times. A confidence-building "victory lap" for before school assessments, low-motivation days, or showing off to grandparents.
-**Rationale:** The app assumes every session should challenge the child, but children who only experience struggle sessions lose motivation. This mode costs almost nothing once mastery data exists — it's just a filter on `buildSessionSets`. Children earn this mode through practice.
+**Rationale:** The app assumes every session should challenge the child, but children who only experience struggle sessions lose motivation. This mode costs almost nothing once mastery data exists - it's just a filter on `buildSessionSets`. Children earn this mode through practice.
 **Downsides:** Needs enough `independent` words to form a viable session. New users can't use it. Risk of parents only using celebration mode.
 **Confidence:** 70%
 **Complexity:** Low (once idea 1 exists)
@@ -93,8 +93,8 @@ Ideas 2-7 all depend on #1 (the data pipeline fix). Ideas 4, 6, and 7 additional
 ## Notes
 
 ### localStorage Growth (Accepted for MVP)
-`wordHistory` grows unbounded (~100 bytes per attempt). At typical usage (~10 words/session × 3 sessions/week × 40 weeks) this is ~120KB per child per year — well within the 5MB localStorage limit for MVP. A compaction/retention strategy is not needed until multi-profile households with sustained multi-year usage. Revisit if the app scales beyond single-family use.
+`wordHistory` grows unbounded (~100 bytes per attempt). At typical usage (~10 words/session × 3 sessions/week × 40 weeks) this is ~120KB per child per year - well within the 5MB localStorage limit for MVP. A compaction/retention strategy is not needed until multi-profile households with sustained multi-year usage. Revisit if the app scales beyond single-family use.
 
 ## Session Log
-- 2026-05-01: Initial ideation — 40 raw ideas generated across 5 agents, deduped to 13, 7 survived adversarial filtering
+- 2026-05-01: Initial ideation - 40 raw ideas generated across 5 agents, deduped to 13, 7 survived adversarial filtering
 - 2026-05-05: Idea #1 implemented. Assessment pipeline fixed end-to-end: three buttons now pass distinct statuses (`independent`, `support`, `practice`); skip flags words as `skipped`. `WordAttempt` records persist to `wordHistory[]` on `ChildProfile` in localStorage.

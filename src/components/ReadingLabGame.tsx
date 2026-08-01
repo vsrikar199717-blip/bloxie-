@@ -3,11 +3,11 @@ import { BuildingZone } from './BuildingZone/BuildingZone';
 import { usePartSystem } from '../hooks/usePartSystem';
 
 /**
- * ReadingLabGame — prototype of the "Reading Lab" approach.
+ * ReadingLabGame - prototype of the "Reading Lab" approach.
  *
  * LEFT  = new reading panel, ported from the HTML mockup (3-tier kind marking +
  *         animated sound-it-out + high-contrast word).
- * RIGHT = the REAL BuildingZone, unchanged, driven by the real usePartSystem —
+ * RIGHT = the REAL BuildingZone, unchanged, driven by the real usePartSystem -
  *         so "nailed"/"a little help" award actual character parts to drag in.
  *
  * View it at /#lab (wired in App.tsx) without disturbing the normal flow.
@@ -67,7 +67,7 @@ export function ReadingLabGame() {
 
   const onMark = (mark: 'retry' | 'help' | 'nailed') => {
     if (mark === 'retry') {
-      showToast("No worries — let's read it again together 💛");
+      showToast("No worries - let's read it again together 💛");
       soundOut();
       return;
     }

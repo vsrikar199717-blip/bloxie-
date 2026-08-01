@@ -2,7 +2,7 @@ export const CONSTANTS = {
   // Colours
   colors: {
     background: '#FFFFCC', // Pale yellow
-    readingGuide: '#F5851F', // Orange — warm aids only, blue raises visual stress
+    readingGuide: '#F5851F', // Orange - warm aids only, blue raises visual stress
     buttonPrimary: '#22C55E', // Green
     buttonSecondary: '#F97316', // Orange
     buildingZoneInactive: 'rgba(156, 163, 175, 0.3)', // Grey
@@ -38,8 +38,8 @@ export const CONSTANTS = {
      * What each mark is worth, in building parts.
      *
      * Ahmed's premise: if every outcome pays the same, there is no reason to
-     * reach for the unaided read. His proposed instrument — pay *nothing* for a
-     * helped read — was not built. A child who gets no part has been told they
+     * reach for the unaided read. His proposed instrument - pay *nothing* for a
+     * helped read - was not built. A child who gets no part has been told they
      * failed without anyone using the word "wrong", and this app has no failure
      * state by design. Harriet's finding sharpens it: Henry already finds
      * needing help embarrassing, and paying him less would make that materially
@@ -49,7 +49,7 @@ export const CONSTANTS = {
      * comes away with nothing, and the comeback bonus still sits on top.
      *
      * These are only trustworthy because the marks are now *earned by the path
-     * taken* rather than freely chosen — see the help-mode flow in
+     * taken* rather than freely chosen - see the help-mode flow in
      * LabWordPanel. Tiering a reward on a judgement the grown-up makes alone
      * would give them a reason to over-report.
      */

@@ -35,7 +35,7 @@ export interface WordAttempt {
  *
  * Amy's observation: Jake reads individual words fine but "finds it hard when
  * they're in a sentence". Until now the app only ever assessed isolated words
- * and simply displayed the story — so it was measuring the skill he already
+ * and simply displayed the story - so it was measuring the skill he already
  * had and recording nothing about the one he was struggling with.
  *
  * Same three marks as words, deliberately. A child reading in context is doing
@@ -57,7 +57,7 @@ export interface ChildProfile {
 
   /**
    * Age in years, as given by the grown-up at setup. Used to suggest a year
-   * group — it can't decide one, because UK year groups overlap by age.
+   * group - it can't decide one, because UK year groups overlap by age.
    * Optional: profiles created before this was asked for won't have it.
    */
   age?: ChildAge;
@@ -85,7 +85,7 @@ export interface ChildProfile {
   // Word-level assessment history
   wordHistory?: WordAttempt[];
 
-  /** Sentence-level assessment — how the same words went in context. */
+  /** Sentence-level assessment - how the same words went in context. */
   sentenceHistory?: SentenceAttempt[];
 
   // WORKSTREAM A: Reading aids
@@ -131,7 +131,7 @@ export function recommendYearGroupForAge(age: ChildAge): YearGroup {
 export const PHASE_INFO: Record<PhonicsPhase, { title: string; description: string }> = {
   2: { title: 'Starting sounds', description: 'First letter sounds: s, a, t, p, i, n...' },
   3: { title: 'More sounds', description: 'Two letters, one sound: ch, sh, ai, ee, igh...' },
-  4: { title: 'Blending words', description: 'No new sounds — words like: spot, crash, jump...' },
+  4: { title: 'Blending words', description: 'No new sounds - words like: spot, crash, jump...' },
   5: { title: 'Spelling patterns', description: 'New ways to spell known sounds: a-e, i-e, ay, ea...' },
 };
 

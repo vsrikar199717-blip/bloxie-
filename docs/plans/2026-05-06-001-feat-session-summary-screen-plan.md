@@ -24,13 +24,13 @@ When a session ends, parents see only a total word count with no breakdown. They
 - R4. Mis-tap correction via tap-to-cycle: independent → support → practice → skipped → independent. Updates the WordAttempt record in-place
 - R5. "Practice these again" button shown when any word has status `practice` or `skipped`
 - R6. Micro-session returns to summary with updated statuses. New attempts appended to wordHistory (originals preserved)
-- R7. Explicit "Let's build!" exit button — no auto-switch
-- R8. Celebration tone preserved — positive, encouraging feel
+- R7. Explicit "Let's build!" exit button - no auto-switch
+- R8. Celebration tone preserved - positive, encouraging feel
 
 ## Scope Boundaries
 
 - **Out of scope:** Cross-session history, trend lines (that's the Parent Dashboard)
-- **Out of scope:** Changing when wordHistory persists — keep immediate-persist-on-tap
+- **Out of scope:** Changing when wordHistory persists - keep immediate-persist-on-tap
 - **Out of scope:** Sound effects or animations on the summary screen
 - **Out of scope:** Spaced repetition or smart word selection (idea #4)
 
@@ -38,28 +38,28 @@ When a session ends, parents see only a total word count with no breakdown. They
 
 ### Relevant Code and Patterns
 
-- **Session completion**: `isSessionComplete` computed in `useSession.ts:210-213` — true when `currentSetIndex >= wordSets.length && !isShowingStory`
-- **Current completion UI**: `ReadingZone.tsx:98-106` — simple inline celebration message, the exact insertion point
+- **Session completion**: `isSessionComplete` computed in `useSession.ts:210-213` - true when `currentSetIndex >= wordSets.length && !isShowingStory`
+- **Current completion UI**: `ReadingZone.tsx:98-106` - simple inline celebration message, the exact insertion point
 - **Conditional rendering chain**: ReadingZone uses a priority chain: preBonusBreak → bonusTransition → sessionComplete → story → wordDisplay → loading
 - **Component layout pattern**: `h-full flex flex-col p-4 md:p-8` with `flex-1 min-h-0` scrollable content and `flex-shrink-0` action buttons (StoryScreen, WordDisplay)
 - **Tab switching**: `SessionScreen` manages `activeTab` state; switching to building is `setActiveTab('building')`. ReadingZone currently has no tab-switching prop
 - **Storage updates**: `updateProfile` does shallow merge. Updating a specific `wordHistory` entry requires reading the full array, mapping, and writing back
-- **WordAttempt**: Has no `id` field currently — uses `word + setId + timestamp`
-- **persistAttempt helper**: `SessionScreen.tsx:242-254` — creates and appends WordAttempt via `onUpdateProfile`
+- **WordAttempt**: Has no `id` field currently - uses `word + setId + timestamp`
+- **persistAttempt helper**: `SessionScreen.tsx:242-254` - creates and appends WordAttempt via `onUpdateProfile`
 
 ### Institutional Learnings
 
-- **StoryScreen flex/scroll layout fix** (`docs/solutions/ui-bugs/story-screen-layout-flex-scroll-overflow-2026-04-09.md`): Never combine `overflow-y-auto` with `items-center` on the same flex element — use nested div pattern (outer scrolls, inner centers with `min-h-full`). Scrollable content + fixed bottom bar requires `flex-1 min-h-0` on content, `overflow-y-auto` on content, `flex-shrink-0` on bottom bar.
+- **StoryScreen flex/scroll layout fix** (`docs/solutions/ui-bugs/story-screen-layout-flex-scroll-overflow-2026-04-09.md`): Never combine `overflow-y-auto` with `items-center` on the same flex element - use nested div pattern (outer scrolls, inner centers with `min-h-full`). Scrollable content + fixed bottom bar requires `flex-1 min-h-0` on content, `overflow-y-auto` on content, `flex-shrink-0` on bottom bar.
 
 ## Key Technical Decisions
 
-- **Add `id` field to WordAttempt** over word+timestamp composite key: `crypto.randomUUID()` provides a reliable, unique identifier for in-place updates. Composite keys are fragile — the same word can appear in multiple sets, and timestamp collisions are theoretically possible with rapid taps. The `id` enables clean array lookups for R4 corrections.
+- **Add `id` field to WordAttempt** over word+timestamp composite key: `crypto.randomUUID()` provides a reliable, unique identifier for in-place updates. Composite keys are fragile - the same word can appear in multiple sets, and timestamp collisions are theoretically possible with rapid taps. The `id` enables clean array lookups for R4 corrections.
 
 - **Lightweight micro-session via local component state** over reusing the session reducer: The session reducer is tightly coupled to `WordSet` structure (phonicsWords array + bonus word, set-level completion, story transitions). A micro-session only needs to cycle through a flat list of individual words. Using local state in the summary component (`currentPracticeIndex`, `isPracticing`) keeps the implementation simple and avoids fighting the reducer's assumptions. WordDisplay is reused for the actual word presentation.
 
 - **SessionSummary as a new component in ReadingZone's conditional chain** over rendering from SessionScreen: Follows the established pattern (BonusTransition, StoryScreen are all conditionally rendered inside ReadingZone). The summary replaces the current `isSessionComplete` block at `ReadingZone.tsx:98-106`.
 
-- **Session-scoped attempt tracking** via filtering wordHistory by timestamp range: The summary needs to know which words were assessed in *this* session, not all historical attempts. Filter `activeProfile.wordHistory` for entries with timestamps after the session start time. This avoids adding a `sessionId` field — the session start timestamp is a natural boundary.
+- **Session-scoped attempt tracking** via filtering wordHistory by timestamp range: The summary needs to know which words were assessed in *this* session, not all historical attempts. Filter `activeProfile.wordHistory` for entries with timestamps after the session start time. This avoids adding a `sessionId` field - the session start timestamp is a natural boundary.
 
 - **Pass `onSwitchToBuilding` prop** from SessionScreen to ReadingZone: ReadingZone currently has no tab-switching capability. Add a new callback prop that calls `setActiveTab('building')` in SessionScreen. This follows the existing "data down, callbacks up" pattern.
 
@@ -119,9 +119,9 @@ Data flow for tap-to-cycle correction (R4):
   **Dependencies:** None
 
   **Files:**
-  - Modify: `src/types/profile.ts` — add `id: string` to WordAttempt interface
-  - Modify: `src/components/SessionScreen.tsx` — add `id: crypto.randomUUID()` in `persistAttempt`
-  - Modify: `src/hooks/useStorage.ts` — add `id` fallback in migration for existing records without IDs
+  - Modify: `src/types/profile.ts` - add `id: string` to WordAttempt interface
+  - Modify: `src/components/SessionScreen.tsx` - add `id: crypto.randomUUID()` in `persistAttempt`
+  - Modify: `src/hooks/useStorage.ts` - add `id` fallback in migration for existing records without IDs
 
   **Approach:**
   - Add `id: string` as a required field on `WordAttempt`
@@ -153,7 +153,7 @@ Data flow for tap-to-cycle correction (R4):
 
   **Files:**
   - Create: `src/components/ReadingZone/SessionSummary.tsx`
-  - Modify: `src/components/ReadingZone/ReadingZone.tsx` — replace completion block with SessionSummary
+  - Modify: `src/components/ReadingZone/ReadingZone.tsx` - replace completion block with SessionSummary
 
   **Approach:**
   - New component receives: `wordHistory` (filtered to current session), `onSwitchToBuilding`, `onUpdateWordStatus`, `onStartPractice`, `profileName`
@@ -192,9 +192,9 @@ Data flow for tap-to-cycle correction (R4):
   **Dependencies:** Unit 1, Unit 2
 
   **Files:**
-  - Modify: `src/components/ReadingZone/SessionSummary.tsx` — add tap handler to word chips
-  - Modify: `src/components/ReadingZone/ReadingZone.tsx` — wire `onUpdateWordStatus` callback
-  - Modify: `src/components/SessionScreen.tsx` — add handler that updates a specific WordAttempt by `id`
+  - Modify: `src/components/ReadingZone/SessionSummary.tsx` - add tap handler to word chips
+  - Modify: `src/components/ReadingZone/ReadingZone.tsx` - wire `onUpdateWordStatus` callback
+  - Modify: `src/components/SessionScreen.tsx` - add handler that updates a specific WordAttempt by `id`
 
   **Approach:**
   - Define cycle order: `independent → support → practice → skipped → independent`
@@ -216,7 +216,7 @@ Data flow for tap-to-cycle correction (R4):
 
   **Verification:**
   - Tap a word, see it change colour and move sections
-  - Reload app, check wordHistory — the corrected status persists
+  - Reload app, check wordHistory - the corrected status persists
 
 ---
 
@@ -229,20 +229,20 @@ Data flow for tap-to-cycle correction (R4):
   **Dependencies:** Unit 2, Unit 3
 
   **Files:**
-  - Modify: `src/components/ReadingZone/SessionSummary.tsx` — add practice mode with local state
-  - Modify: `src/components/ReadingZone/ReadingZone.tsx` — pass speech and word data props needed for WordDisplay reuse
+  - Modify: `src/components/ReadingZone/SessionSummary.tsx` - add practice mode with local state
+  - Modify: `src/components/ReadingZone/ReadingZone.tsx` - pass speech and word data props needed for WordDisplay reuse
 
   **Approach:**
   - "Practice these again" button visible when any word has status `practice` or `skipped`
   - On tap, set local state: `isPracticing = true`, populate `practiceWords` array from current practice/skipped words
   - Render `WordDisplay` for each practice word in sequence, using `practiceWordIndex` local state
   - Each assessment calls the same `onCorrect`/`onSkip` callbacks which persist new WordAttempt records (appended, not replacing originals)
-  - When all practice words assessed, set `isPracticing = false` — summary re-renders
+  - When all practice words assessed, set `isPracticing = false` - summary re-renders
   - Summary derives word groups from the *latest* attempt per word (by timestamp), so updated statuses from the micro-session are reflected
   - No parts/objects awarded during micro-session practice (this is remediation, not the main session reward loop)
 
   **Patterns to follow:**
-  - WordDisplay component reuse — same props interface as normal session
+  - WordDisplay component reuse - same props interface as normal session
   - `persistAttempt` for recording new attempts
   - ReadingZone's prop-passing pattern for speech callbacks (`onSpeak`)
 
@@ -257,7 +257,7 @@ Data flow for tap-to-cycle correction (R4):
   **Verification:**
   - Tap "Practice these again", see only the struggling words
   - Assess each word, return to summary with updated colours
-  - Check wordHistory — both original and practice attempts present
+  - Check wordHistory - both original and practice attempts present
 
 ---
 
@@ -270,8 +270,8 @@ Data flow for tap-to-cycle correction (R4):
   **Dependencies:** Unit 2
 
   **Files:**
-  - Modify: `src/components/ReadingZone/ReadingZone.tsx` — add `onSwitchToBuilding` prop
-  - Modify: `src/components/SessionScreen.tsx` — pass `onSwitchToBuilding={() => setActiveTab('building')}` to ReadingZone
+  - Modify: `src/components/ReadingZone/ReadingZone.tsx` - add `onSwitchToBuilding` prop
+  - Modify: `src/components/SessionScreen.tsx` - pass `onSwitchToBuilding={() => setActiveTab('building')}` to ReadingZone
 
   **Approach:**
   - Add `onSwitchToBuilding: () => void` to `ReadingZoneProps`
@@ -296,13 +296,13 @@ Data flow for tap-to-cycle correction (R4):
 ## System-Wide Impact
 
 - **Interaction graph:** SessionScreen → ReadingZone → SessionSummary. New `onSwitchToBuilding` and `onUpdateWordStatus` callbacks flow down. `onUpdateProfile` flows up for wordHistory mutations.
-- **State lifecycle risks:** Tap-to-cycle reads `activeProfile.wordHistory` from the current render. Same stale-closure risk as the existing `persistAttempt` pattern (P1 from earlier review). Acceptable for MVP — corrections are low-frequency single taps, not rapid-fire.
+- **State lifecycle risks:** Tap-to-cycle reads `activeProfile.wordHistory` from the current render. Same stale-closure risk as the existing `persistAttempt` pattern (P1 from earlier review). Acceptable for MVP - corrections are low-frequency single taps, not rapid-fire.
 - **API surface parity:** No external APIs affected. The `WordAttempt.id` field addition is backward-compatible via migration.
 - **Integration coverage:** The micro-session reuses `WordDisplay` which already handles all three assessment buttons and skip. No new button wiring needed inside WordDisplay.
 
 ## Risks & Dependencies
 
-- **Risk: WordDisplay prop mismatch in micro-session context**: WordDisplay expects `wordNumber`, `totalWords`, `pattern`, `teachingTip`, `segments` — some of these may not be available when re-presenting individual words outside a WordSet context. Mitigation: pass reasonable defaults (wordNumber=practiceIndex+1, totalWords=practiceWords.length) and skip teaching tip / segments if not available.
+- **Risk: WordDisplay prop mismatch in micro-session context**: WordDisplay expects `wordNumber`, `totalWords`, `pattern`, `teachingTip`, `segments` - some of these may not be available when re-presenting individual words outside a WordSet context. Mitigation: pass reasonable defaults (wordNumber=practiceIndex+1, totalWords=practiceWords.length) and skip teaching tip / segments if not available.
 - **Risk: "Latest attempt per word" derivation could show wrong status if same word appears in multiple sets**: Mitigation: filter by `setId` as well as `word` when deriving latest status, or use the `id` field to track which specific attempt to show.
 - **Dependency:** Unit 1 (WordAttempt `id` field) must land before Unit 3 (tap-to-cycle) can work reliably.
 

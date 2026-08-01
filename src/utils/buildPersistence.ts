@@ -5,7 +5,7 @@ import type { Theme } from '../types/profile';
  * The child's creation, kept between sessions.
  *
  * This is deliberately separate from sessionPersistence. A session snapshot
- * answers "were you interrupted mid-read?" — it expires after a day and is
+ * answers "were you interrupted mid-read?" - it expires after a day and is
  * thrown away the moment a session ends. Harriet asked for something quite
  * different: "like in Minecraft", log back in and your build is still there.
  *
@@ -21,14 +21,14 @@ export const BUILD_VERSION = 1;
 
 export interface StoredBuild {
   version: number;
-  /** Which character world the build belongs to — parts are theme-specific. */
+  /** Which character world the build belongs to - parts are theme-specific. */
   theme: Theme;
   parts: RestoredParts;
   /**
    * How each part was turned, sized and flipped, keyed by part id.
    *
    * These lived only in the building zone's local state, so nothing had ever
-   * persisted them — not even the mid-session snapshot. Without them a
+   * persisted them - not even the mid-session snapshot. Without them a
    * restored build comes back with every part straightened and resized, which
    * is not the thing the child made.
    */
@@ -79,7 +79,7 @@ export function saveBuild(
 /**
  * The saved build for this child, or null when there is nothing to restore.
  *
- * A build with no parts awarded yet is not worth restoring — it would just
+ * A build with no parts awarded yet is not worth restoring - it would just
  * re-seat an empty canvas and pin the character family for no reason.
  */
 export function loadBuild(profileId: string): StoredBuild | null {

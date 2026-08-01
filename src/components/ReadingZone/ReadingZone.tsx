@@ -24,12 +24,12 @@ interface ReadingZoneProps {
   onCorrect: (status: WordStatus) => void;
   onSkip: () => void;
   onGoBack: () => void;
-  /** Finish early — hands over to the parent recap. Lives in the reading panel. */
+  /** Finish early - hands over to the parent recap. Lives in the reading panel. */
   onEndSession: () => void;
   onCompleteStory: () => void;
   onEndPreBonusBreak: () => void;
   onDismissBonusTransition: () => void;
-  /** Record how a sentence went — assessment in context, not just isolated words. */
+  /** Record how a sentence went - assessment in context, not just isolated words. */
   onMarkSentence: (sentence: string, status: WordStatus) => void;
   onSpeak: (text: string) => void;
   onSpeakStoryWithHighlight: (
@@ -41,7 +41,7 @@ interface ReadingZoneProps {
   profileName: string;
   // Session summary props
   sessionAttempts: WordAttempt[];
-  /** Sentence marks from this session — reported apart from the word counts. */
+  /** Sentence marks from this session - reported apart from the word counts. */
   sessionSentences: SentenceAttempt[];
   wordSets: WordSet[];
   onExitSession: () => void;
@@ -119,12 +119,12 @@ export function ReadingZone({
     );
   }
 
-  // Bonus intro — inline card in the reading panel (not a separate screen)
+  // Bonus intro - inline card in the reading panel (not a separate screen)
   if (isShowingBonusTransition) {
     return <LabBonusCard onComplete={onDismissBonusTransition} bgColor={bgColor} />;
   }
 
-  // Session complete state — show summary with word-level breakdown
+  // Session complete state - show summary with word-level breakdown
   if (isSessionComplete) {
     return (
       <SessionSummary

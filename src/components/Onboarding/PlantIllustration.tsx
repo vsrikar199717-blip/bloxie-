@@ -7,7 +7,7 @@ export function PlantIllustration({
   stage?: 'small' | 'medium' | 'tall';
 }) {
   if (stage === 'small') {
-    // Seedling — short stem, two small leaves
+    // Seedling - short stem, two small leaves
     return (
       <svg width={size} height={size * 1.1} viewBox="0 0 60 66" fill="none">
         {/* Pot */}
@@ -28,7 +28,7 @@ export function PlantIllustration({
   }
 
   if (stage === 'tall') {
-    // Tall — long stem, multiple leaves, bushy top
+    // Tall - long stem, multiple leaves, bushy top
     return (
       <svg width={size} height={size * 1.1} viewBox="0 0 60 66" fill="none">
         {/* Pot */}
@@ -55,7 +55,7 @@ export function PlantIllustration({
     );
   }
 
-  // Medium (default) — standard plant
+  // Medium (default) - standard plant
   return (
     <svg width={size} height={size * 1.1} viewBox="0 0 60 66" fill="none">
       {/* Pot */}

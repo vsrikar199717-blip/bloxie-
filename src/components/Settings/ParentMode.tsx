@@ -16,7 +16,7 @@ interface ParentModeProps {
 
 /**
  * The plant that already stands for each year group on the onboarding cards,
- * reused here as the child's avatar — so a child is recognised by the same
+ * reused here as the child's avatar - so a child is recognised by the same
  * illustration everywhere in the app.
  */
 const YEAR_PLANT: Record<YearGroup, string> = {

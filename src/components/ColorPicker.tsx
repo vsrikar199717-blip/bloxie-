@@ -7,7 +7,7 @@ import { READING_COLORS } from '../utils/readingColors';
  * colour becomes the reading panel background.
  *
  * The palette lives in `utils/readingColors.ts`, shared with the swatches in
- * Bloxie's help menu — the colour can be changed mid-session from there, which
+ * Bloxie's help menu - the colour can be changed mid-session from there, which
  * is what "you can change it any time" below promises.
  */
 
@@ -20,7 +20,7 @@ export function ColorPicker({ onChoose }: { onChoose: (hex: string) => void }) {
       <div className="w-full max-w-[760px] my-auto">
         <h1 className="font-display text-3xl md:text-4xl text-[#111] mb-1">Pick a reading colour</h1>
         <p className="text-[#666] mb-6">
-          Choose the background that feels easiest to read — you can change it any time.
+          Choose the background that feels easiest to read - you can change it any time.
         </p>
 
         {/* Swatches */}
@@ -52,7 +52,7 @@ export function ColorPicker({ onChoose }: { onChoose: (hex: string) => void }) {
             sit here told a grown-up choosing a background for a 5-year-old
             nothing they could act on. */}
         <div className="mt-3 text-[#555]">
-          <b>{c.name}</b> — {c.desc}
+          <b>{c.name}</b> - {c.desc}
         </div>
 
         <button

@@ -38,6 +38,15 @@
   margin-bottom: 22px;
 }
 
+/* A child and their things: the card that starts a session, and the way to
+   what they have already made. Kept as separate rows so the card's hover lift
+   stays its own, rather than dragging the gallery link up with it. */
+.who-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .who-card {
   display: flex;
   align-items: center;
@@ -100,6 +109,57 @@
 .who-card:focus-visible .who-card-chevron {
   color: #111;
   transform: translateX(3px);
+}
+
+/* ===== A child's gallery ===== */
+/* Quieter than the card above it on purpose. Starting a session is the job of
+   this screen; looking at old pictures is the side trip. */
+.who-gallery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-left: 22px;
+  padding: 8px 14px;
+  border: 2px solid #ececec;
+  border-radius: 999px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.who-gallery:hover,
+.who-gallery:focus-visible {
+  border-color: #111;
+  outline: none;
+}
+
+.who-gallery:active {
+  transform: scale(0.98);
+}
+
+.who-gallery-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #3a3a3a;
+}
+
+.who-gallery-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #111;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .who-gallery {
+    margin-left: 18px;
+  }
 }
 
 /* ===== Add another child ===== */

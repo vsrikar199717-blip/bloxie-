@@ -77,7 +77,7 @@ export function ThemeSelection({ onSelectTheme, onOpenSettings }: ThemeSelection
               })}
             </div>
 
-            {/* CTA — desktop position (under the cards) */}
+            {/* CTA - desktop position (under the cards) */}
             <button
               onClick={() => onSelectTheme(selected)}
               className="hidden md:inline-flex mt-14 px-14 py-4 rounded-full bg-[#111] text-white font-bold text-lg transition-all hover:bg-black hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)] active:scale-[0.98]"
@@ -119,7 +119,7 @@ export function ThemeSelection({ onSelectTheme, onOpenSettings }: ThemeSelection
             </div>
           </div>
 
-          {/* CTA — mobile position (below the preview) */}
+          {/* CTA - mobile position (below the preview) */}
           <button
             onClick={() => onSelectTheme(selected)}
             className="order-3 md:hidden px-14 py-4 rounded-full bg-[#111] text-white font-bold text-lg transition-all active:scale-[0.98]"

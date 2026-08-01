@@ -3,7 +3,7 @@
  *
  * Rule (from the Letters and Sounds progression): a word is decodable only if every
  * grapheme in it has been taught by that phase. This checks the `phonicsWords`
- * (the words the child is asked to read) — NOT the story prose, which the parent
+ * (the words the child is asked to read) - NOT the story prose, which the parent
  * reads aloud and is allowed to contain anything.
  */
 const wordSets = require('../src/data/wordSets.json').wordSets;
@@ -12,7 +12,7 @@ const wordSets = require('../src/data/wordSets.json').wordSets;
 const PHASE_GRAPHEMES = {
   2: ['s','a','t','p','i','n','m','d','g','o','c','k','ck','e','u','r','h','b','f','ff','l','ll','ss'],
   3: ['j','v','w','x','y','z','zz','qu','ch','sh','th','ng','ai','ee','igh','oa','oo','ar','or','ur','ow','oi','ear','air','ure','er'],
-  4: [], // no new graphemes — adjacent consonants only
+  4: [], // no new graphemes - adjacent consonants only
   5: ['ay','ou','ie','ea','oy','ir','ue','aw','wh','ph','ew','oe','au','ey','a-e','e-e','i-e','o-e','u-e','tch','ck'],
 };
 
@@ -40,7 +40,7 @@ for (const set of wordSets) {
   for (const w of set.phonicsWords || []) {
     total++;
     const segs = segmentsOf(w);
-    // split digraph e.g. a-e may appear as 'a_e' / 'a-e' — normalise
+    // split digraph e.g. a-e may appear as 'a_e' / 'a-e' - normalise
     const unknown = segs.filter((g) => {
       if (!g) return false;
       const n = g.replace(/_/g, '-'); // split digraphs may be a_e or a-e
@@ -66,4 +66,4 @@ for (const [phase, items] of Object.entries(report).sort()) {
   if (uniq.length > 12) console.log(`  …and ${uniq.length - 12} more`);
   console.log('');
 }
-if (!bad) console.log('No issues — every word is decodable at its phase.');
+if (!bad) console.log('No issues - every word is decodable at its phase.');
