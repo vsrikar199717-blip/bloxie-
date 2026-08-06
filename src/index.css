@@ -293,3 +293,89 @@ body {
 .animate-joint-spin {
   animation: joint-spin 0.6s ease-in-out infinite;
 }
+
+/* ---------------------------------------------------------------------------
+   First-run cue on the marking pills.
+
+   The session stops dead until a grown-up marks the word, but nothing on screen
+   said so - the first person to use this sat looking at a word with no idea the
+   two pills in the corner were the way forward. The pills look like labels, not
+   controls, which is exactly the problem: they are the only thing that moves the
+   session on.
+
+   So they demonstrate themselves. The button presses as if tapped and a ring
+   spreads from it like a fingertip landing, "Nailed it!" first and "Let's team
+   up!" a beat later, so both read as choices rather than one being the answer.
+
+   This runs ONLY until the grown-up taps either pill for the first time, ever -
+   then it never appears again. Everything else in this panel deliberately avoids
+   motion near a child who is decoding, and that rule is right; this earns its
+   exception by being the thing that teaches the interface and then leaving. The
+   cycle is mostly stillness (a press every three seconds) rather than a pulse,
+   for the same reason.
+   --------------------------------------------------------------------------- */
+@keyframes mark-nudge {
+  0%   { transform: translateY(0);   box-shadow: 0 3px 0 var(--mark-shadow); }
+  5%   { transform: translateY(3px); box-shadow: 0 0 0 var(--mark-shadow); }
+  11%  { transform: translateY(0);   box-shadow: 0 3px 0 var(--mark-shadow); }
+  100% { transform: translateY(0);   box-shadow: 0 3px 0 var(--mark-shadow); }
+}
+
+/* The fingertip: a soft disc that lands small, spreads and fades. Timed to the
+   same cycle as the press, so ring and button move together. */
+@keyframes mark-tap {
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(0.3); }
+  4%   { opacity: 0.45; }
+  18%  { opacity: 0;   transform: translate(-50%, -50%) scale(1.6); }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.6); }
+}
+
+.mark-cue {
+  position: relative;
+  animation: mark-nudge 3s ease-in-out infinite;
+}
+
+/* A ring rather than a filled disc: ::after paints above the button's own text,
+   so a solid circle would wash the label out every three seconds on the one
+   control we are trying to make legible. The ring leaves the middle clear. */
+.mark-cue::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  border: 3px solid rgba(43, 42, 50, 0.55);
+  pointer-events: none;
+  animation: mark-tap 3s ease-out infinite;
+}
+
+/* The second pill follows the first, so the pair reads as "either of these". */
+.mark-cue-late,
+.mark-cue-late::after {
+  animation-delay: 0.5s;
+}
+
+/* The caption that names what the pills are for. */
+@keyframes mark-hint-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mark-hint {
+  animation: mark-hint-in 0.4s ease-out both;
+}
+
+/* Reduced motion keeps the caption - which carries the actual instruction - and
+   drops every moving part of the cue. The explanation survives without them. */
+@media (prefers-reduced-motion: reduce) {
+  .mark-cue,
+  .mark-cue::after,
+  .mark-hint {
+    animation: none;
+  }
+  .mark-cue::after {
+    display: none;
+  }
+}

@@ -218,7 +218,7 @@ export function StoryScreen({
         {/* The play control carries a label - three identical unlabelled circles
             gave no clue which was which. The arrows stay small and quiet so the
             listen action is clearly the main one, same shape as the word
-            panel's "Sound it out". */}
+            panel's "Say the word". */}
         <div className="flex items-center gap-3">
           <IconButton onClick={() => { onStopStory(); onGoBack(); }} label="Back to the last word">
             <svg {...iconProps}>
