@@ -3,6 +3,7 @@ import { ReadingGuide } from '../ui/ReadingGuide';
 import { BloxieCharacter } from '../ui/BloxieCharacter';
 import { STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
 import { READING_COLORS } from '../../utils/readingColors';
+import { getBritishVoice } from '../../utils/phonemeSpeech';
 import type { WordSegment, WordStatus } from '../../types';
 import type { ReadingAids, Theme } from '../../types/profile';
 
@@ -44,6 +45,38 @@ interface LabWordPanelProps {
 
 const THEMES: Theme[] = ['robot', 'mystical', 'monster'];
 
+/**
+ * Whether this device has ever marked a word, which is how we know to stop
+ * demonstrating the marking pills.
+ *
+ * Deliberately per-device rather than per-profile: it is the GROWN-UP who needs
+ * teaching here, and the same grown-up marks for every child in the house. A
+ * parent who has learnt the interface with one child should not be shown the
+ * cue again when a sibling starts.
+ *
+ * Wrapped in try/catch because localStorage throws outright in Safari private
+ * browsing, and a first-run hint is never worth taking the reading session down
+ * with it. Failing to read is treated as "never marked": showing the cue twice
+ * is harmless, hiding it from someone who needs it is not.
+ */
+const MARK_CUE_KEY = 'robotreading.hasMarkedAWord';
+
+function hasMarkedBefore(): boolean {
+  try {
+    return window.localStorage.getItem(MARK_CUE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function rememberMarked(): void {
+  try {
+    window.localStorage.setItem(MARK_CUE_KEY, 'true');
+  } catch {
+    /* Cue shows again next time; the session carries on regardless. */
+  }
+}
+
 export function LabWordPanel({
   word,
   teachingTip,
@@ -67,8 +100,17 @@ export function LabWordPanel({
   onPause,
   bgColor = '#FBF1BE',
 }: LabWordPanelProps) {
-  const [lit, setLit] = useState<number | null>(null);
   const [bubble, setBubble] = useState(`Hey ${profileName}!`);
+
+  /** Demonstrate the marking pills until the grown-up taps one - then stop. */
+  const [showMarkCue, setShowMarkCue] = useState(() => !hasMarkedBefore());
+
+  const dismissMarkCue = useCallback(() => {
+    setShowMarkCue((wasShowing) => {
+      if (wasShowing) rememberMarked();
+      return false;
+    });
+  }, []);
 
   /**
    * Help mode.
@@ -220,40 +262,39 @@ export function LabWordPanel({
   }, [graphemeKey]);
 
   /**
-   * Say each grapheme in turn, then the whole word.
+   * Say the whole word, slowly.
    *
-   * The speech queue does the sequencing for us: cancel ONCE, then queue every
-   * utterance. The old version called cancel() before every grapheme on a 650ms
-   * timer, so each sound killed the one before it - Chrome reliably gets stuck
-   * in that cancel/speak race and goes silent. Highlighting rides the real
-   * onstart/onend events rather than guessed timings, so the letters light up
-   * in time with the audio however fast the voice actually speaks.
+   * This used to walk the word sound by sound before saying it whole. That is
+   * dropped: the speech engine cannot be trusted to say a single grapheme as a
+   * SOUND rather than a letter name, and the respellings needed to force it
+   * ("sss" for s) only work per-voice and per-device. Worse, the sounds it
+   * produced came from the word data, which is wrong often enough to matter -
+   * "undo" is segmented u/n/d/o, so it sounded out as "uh-nnn-duh-oh", which
+   * does not blend into the word the child is looking at.
+   *
+   * A wrong sound taught confidently is worse than no sound at all. Hearing the
+   * whole word is something the engine does reliably, so that is what this does
+   * until the sounds can come from recordings rather than a synthesiser.
    */
-  const soundOut = useCallback(() => {
+  const sayWord = useCallback(() => {
     const synth = window.speechSynthesis;
     if (!synth) return;
 
     synth.cancel();
 
+    const voice = getBritishVoice();
+
     // Chrome drops an utterance queued in the same tick as cancel()
     window.setTimeout(() => {
-      graphemes.forEach((g, i) => {
-        const u = new SpeechSynthesisUtterance(g);
-        u.lang = 'en-GB';
-        u.rate = 0.6;
-        u.onstart = () => setLit(i);
-        synth.speak(u);
-      });
-
-      // …then the whole word, so they hear the blend
       const whole = new SpeechSynthesisUtterance(word);
       whole.lang = 'en-GB';
-      whole.rate = 0.75;
-      whole.onstart = () => setLit(null);
-      whole.onend = () => setLit(null);
+      if (voice) whole.voice = voice;
+      // Slower than conversation, so a child can hear the word's shape and
+      // copy it, but not so slow that it distorts into something else.
+      whole.rate = 0.7;
       synth.speak(whole);
     }, 60);
-  }, [graphemes, word]);
+  }, [word]);
 
   const mark = (status: WordStatus) => {
     setBubble(
@@ -264,6 +305,7 @@ export function LabWordPanel({
           : 'You got there! ⭐'
     );
     setHelpingWord(null);
+    dismissMarkCue();
     onCorrect(status);
   };
 
@@ -468,23 +510,12 @@ export function LabWordPanel({
               : undefined,
           }}
         >
+          {/* Still split per grapheme rather than rendered as one string: the
+              sound marks underneath measure these boxes to line themselves up.
+              The lit-letter highlight that used to ride the per-sound audio is
+              gone with it - nothing lights up when the whole word is spoken. */}
           {graphemes.map((g, i) => (
-            <span
-              key={i}
-              className="shrink-0 rounded-xl transition-all duration-200"
-              style={
-                lit === i
-                  ? {
-                      // Orange outline rather than a solid fill: the letter stays
-                      // readable underneath, and warm reads easier than the old teal.
-                      boxShadow: 'inset 0 0 0 3px #F5851F',
-                      background: 'rgba(245,133,31,0.12)',
-                      transform: 'translateY(-6px)',
-                      padding: '0 0.04em',
-                    }
-                  : { padding: '0 0.04em' }
-              }
-            >
+            <span key={i} className="shrink-0" style={{ padding: '0 0.04em' }}>
               {g}
             </span>
           ))}
@@ -497,14 +528,15 @@ export function LabWordPanel({
             {wordBox.marks.map((m, i) => (
               <span
                 key={i}
-                className="absolute top-0 h-2 rounded-md transition-all duration-200"
+                className="absolute top-0 h-2 rounded-md"
                 style={{
                   left: m.left,
                   width: m.width,
                   // Warm tones only: blue/teal raise visual stress for dyslexic
                   // readers, so the sound marks use the panel's orange.
-                  background: lit === i ? '#F5851F' : '#F0B37E',
-                  transform: lit === i ? 'scaleY(1.7)' : 'none',
+                  // No lit state any more - the marks show how the word splits,
+                  // they no longer track audio that plays sound by sound.
+                  background: '#F0B37E',
                 }}
               />
             ))}
@@ -518,7 +550,7 @@ export function LabWordPanel({
         )}
 
         {/* The two things to reach for when the reading stalls, side by side.
-            The ‹ › word-nav circles that used to flank "Sound it out" are gone -
+            The ‹ › word-nav circles that used to flank "Say the word" are gone -
             the "how did it go" pills are what move the session along.
 
             One row rather than a stack: stacking them left a band of dead space
@@ -527,7 +559,7 @@ export function LabWordPanel({
             vertical order, so nothing is lost by sitting them together. */}
         <div className="mt-7 md:mt-9 flex flex-row flex-wrap items-center justify-center gap-3 md:gap-4">
           <button
-            onClick={soundOut}
+            onClick={sayWord}
             data-tour="soundout"
             className={`flex items-center gap-2 rounded-full bg-[#F5851F] text-white px-6 py-3 text-sm md:text-base font-semibold shadow-[0_8px_20px_rgba(245,133,31,.32)] transition hover:bg-[#e0761a] active:scale-95 ${
               // In help mode this is the thing to reach for, so it grows a ring
@@ -537,7 +569,7 @@ export function LabWordPanel({
             }`}
           >
             <SpeakerIcon className="w-4 h-4" />
-            Sound it out
+            Say the word
           </button>
 
           {/* Move on without this word.
@@ -545,9 +577,9 @@ export function LabWordPanel({
               the evaluated build there was no way to pass on a word at all -
               the feedback that it "wasn't very obvious" was generous.
 
-              Sits to the right of "Sound it out" and stays deliberately quieter
-              than it: passing is the second thing to reach for, after trying the
-              sounds. The wording is the shared one, so a word skipped here
+              Sits to the right of "Say the word" and stays deliberately quieter
+              than it: passing is the second thing to reach for, after hearing
+              the word. The wording is the shared one, so a word skipped here
               appears in the recap under exactly the same heading. */}
           <button
             onClick={onSkip}
@@ -599,11 +631,29 @@ export function LabWordPanel({
               outcome is never a choice, because it isn't one - it's whichever
               road you took. Two at a time is also two fewer things on screen
               than the old permanent row of pills. */}
+          {/* Names what the pills are for.
+              The animation shows they can be tapped; this says who taps them
+              and why, which the movement alone cannot. Goes when the cue goes.
+
+              "How did they do?" rather than naming the reader. Any label -
+              "parent", "grown-up" - either excludes someone (the first person
+              to test this was the child's grandmother) or reads as jargon. The
+              "they" does the work instead: it can only mean the child, so the
+              question can only be addressed to whoever is sitting with them,
+              whoever that is. */}
+          {showMarkCue && !helping && (
+            <p className="mark-hint text-[12px] font-bold text-[#6B6675] flex items-center gap-1.5">
+              <span aria-hidden="true">👇</span>
+              How did they do?
+            </p>
+          )}
+
           {!helping ? (
             <>
               <MarkButton
                 icon={STATUS_LABELS.independent.icon}
                 label="Nailed it!"
+                cue={showMarkCue}
                 onClick={() => mark('independent')}
               />
               {/* Never "needs help". The wording never says anything is lacking
@@ -615,7 +665,12 @@ export function LabWordPanel({
                 icon="🤝"
                 label="Let's team up!"
                 quiet
-                onClick={() => setHelpingWord(word)}
+                cue={showMarkCue}
+                cueLate
+                onClick={() => {
+                  dismissMarkCue();
+                  setHelpingWord(word);
+                }}
               />
             </>
           ) : (
@@ -810,20 +865,32 @@ function MarkButton({
   label,
   onClick,
   quiet = false,
+  cue = false,
+  cueLate = false,
 }: {
   icon: string;
   label: string;
   onClick: () => void;
   quiet?: boolean;
+  /** Demonstrate itself being tapped - first run only, see index.css. */
+  cue?: boolean;
+  /** Press a beat after the first pill, so the two read as a pair of choices. */
+  cueLate?: boolean;
 }) {
+  /* The cue animation collapses the button's drop shadow on the press, so it
+     needs the shadow's colour - which differs between the two variants. Passing
+     it as a custom property keeps one set of keyframes serving both. */
+  const shadow = quiet ? 'rgba(43,42,50,.18)' : 'rgba(43,42,50,.5)';
+
   return (
     <button
       onClick={onClick}
+      style={{ '--mark-shadow': shadow } as React.CSSProperties}
       className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl border-[2.5px] text-sm font-bold transition active:translate-y-0.5 active:shadow-none ${
         quiet
           ? 'bg-white/70 backdrop-blur-sm border-[#2B2A32]/35 text-[#5F5A68] shadow-[0_3px_0_rgba(43,42,50,.18)]'
           : 'bg-[#F1E6A2] border-[#2B2A32] text-[#2B2A32] shadow-[0_3px_0_rgba(43,42,50,.5)]'
-      }`}
+      } ${cue ? 'mark-cue' : ''} ${cue && cueLate ? 'mark-cue-late' : ''}`}
     >
       <span className="text-base">{icon}</span>
       {label}
