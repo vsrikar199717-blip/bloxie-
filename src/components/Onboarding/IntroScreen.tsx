@@ -22,7 +22,7 @@ const MESSAGES = [
     This app saves your child’s name and reading level on{' '}
     <strong className="font-bold text-[#111]">this device only</strong>
   </>,
-  <>We never see or store any of your child’s data.</>,
+  <>We never see your child’s data – it stays right here.</>,
 ];
 
 const BLANK_MS = 2000; // nothing on screen
@@ -72,7 +72,7 @@ export function IntroScreen({ onAccept }: IntroScreenProps) {
       >
         <h1 className="font-display text-[clamp(34px,7vw,60px)] font-bold text-[#111]">Hey there!</h1>
         <p className="mt-3 text-[#666] text-base md:text-lg max-w-[420px] mx-auto">
-          I’m Bloxie - I’ll be guiding you and your child along the way.
+          I’m Bloxie – I’ll be guiding you and your child along the way.
         </p>
       </div>
 
@@ -122,7 +122,7 @@ export function IntroScreen({ onAccept }: IntroScreenProps) {
           onClick={onAccept}
           className="mt-7 px-12 py-3.5 rounded-full bg-[#111] text-white font-semibold text-lg transition-all hover:bg-black hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)] active:scale-[0.98]"
         >
-          Lets begin
+          Let’s begin
         </button>
       </div>
     </div>

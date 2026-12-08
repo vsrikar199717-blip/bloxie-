@@ -11,7 +11,7 @@ const MESSAGES = [
     This app saves your child’s name and reading level on{' '}
     <strong className="font-bold text-[#111]">this device only</strong>
   </>,
-  <>We never see or store any of your child’s data.</>,
+  <>We never see your child’s data – it stays right here.</>,
 ];
 
 const SPEAK_MS = 3000;
@@ -54,7 +54,7 @@ export function PrivacyNotice({ onAccept }: PrivacyNoticeProps) {
         onClick={onAccept}
         className="mt-7 px-12 py-3.5 rounded-full bg-[#111] text-white font-semibold text-lg transition-all hover:bg-black hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)] active:scale-[0.98]"
       >
-        Lets begin
+        Let’s begin
       </button>
     </div>
   );

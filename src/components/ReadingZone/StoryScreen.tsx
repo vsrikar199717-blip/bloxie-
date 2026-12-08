@@ -31,6 +31,17 @@ interface StoryScreenProps {
   bgColor?: string;
 }
 
+/**
+ * One-word versions of the marks, for the sentence rows. Same ladder and
+ * same icons as the word pills and the recap - just short enough that three
+ * fit beside a sentence.
+ */
+const SENTENCE_MARK_SHORT: Record<(typeof MARK_ORDER)[number], string> = {
+  independent: 'Alone',
+  practice: 'A little help',
+  support: 'Together',
+};
+
 /** Black circular control, sized to stay a comfortable touch target. */
 function IconButton({
   onClick,
@@ -168,12 +179,14 @@ export function StoryScreen({
       {/* ---- How did the sentences go? ----
            Sits under the story, where the grown-up already is. One row per
            sentence, and stories here run one to four - so this stays a strip
-           rather than becoming a screen. Icons only, because the wording is
-           the same ladder as the word pills and repeating it three times per
-           sentence would bury the story above it. */}
-      <div className="flex-shrink-0 pt-2">
-        <p className="text-[13px] font-bold text-[#8A8378] mb-1.5">
-          How did {profileName} get on with each sentence?
+           rather than becoming a screen. Each mark carries a one-word label:
+           icons alone meant nothing until you hovered, and nobody hovers on a
+           tablet. */}
+      {/* A container, so rows lay out by the panel's width, not the
+          screen's: on a tablet the reading panel is only half the screen. */}
+      <div className="@container flex-shrink-0 pt-2">
+        <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#8A6A4A] mb-1.5">
+          Grown-up: how did {profileName} get on with each sentence?
         </p>
         {/* Frosted, not white. Flat white panels sat on the warm background as
             hard rectangles competing with the story above them - the kind of
@@ -181,35 +194,53 @@ export function StoryScreen({
             the reading colour through, so the strip reads as part of the same
             screen rather than pasted onto it. */}
         <div className="flex flex-col gap-1.5">
-          {sentences.map((sentence, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-2 rounded-xl bg-white/40 backdrop-blur-md border border-white/50 shadow-[0_1px_3px_rgba(90,70,40,.06)] px-3 py-1.5"
-            >
-              <span className="flex-1 min-w-0 truncate text-sm text-[#2B2A32]">{sentence}</span>
-              <div className="flex items-center gap-1 flex-shrink-0">
-                {MARK_ORDER.map((status) => {
-                  const chosen = sentenceMarks[i] === status;
-                  return (
-                    <button
-                      key={status}
-                      onClick={() => markSentence(i, status)}
-                      aria-pressed={chosen}
-                      title={markLabel(status, profileName)}
-                      aria-label={`${sentence} - ${markLabel(status, profileName)}`}
-                      className={`w-9 h-9 rounded-full grid place-items-center text-base transition active:scale-90 ${
-                        chosen
-                          ? 'ring-[2.5px] ring-[#2B2A32] bg-[#F1E6A2]'
-                          : 'bg-white/55 backdrop-blur-sm border border-white/60 hover:border-[#F5851F]/50'
-                      }`}
-                    >
-                      <span aria-hidden="true">{STATUS_LABELS[status].icon}</span>
-                    </button>
-                  );
-                })}
+          {sentences.map((sentence, i) => {
+            const mark = sentenceMarks[i];
+            return (
+              <div
+                key={i}
+                className="flex flex-col @xl:flex-row @xl:items-center gap-1.5 @xl:gap-2 rounded-2xl bg-white/40 backdrop-blur-md border border-white/50 shadow-[0_1px_3px_rgba(90,70,40,.06)] px-3 py-2 transition-colors duration-300"
+                // Once marked, the row takes on the mark's colour along its
+                // edge, so a glance down the list shows what's done.
+                style={mark ? { boxShadow: `inset 4px 0 0 ${STATUS_LABELS[mark].color}` } : undefined}
+              >
+                <span className="flex-1 min-w-0 text-sm text-[#2B2A32] @xl:truncate">{sentence}</span>
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  {MARK_ORDER.map((status) => {
+                    const chosen = mark === status;
+                    const { icon, color } = STATUS_LABELS[status];
+                    return (
+                      <button
+                        key={status}
+                        onClick={() => markSentence(i, status)}
+                        aria-pressed={chosen}
+                        title={markLabel(status, profileName)}
+                        aria-label={`${sentence} – ${markLabel(status, profileName)}`}
+                        className={`flex items-center gap-1.5 h-9 pl-2 pr-3 rounded-full text-[13px] font-bold border-2 transition-all duration-200 active:scale-95 ${
+                          chosen
+                            ? 'text-[#2B2A32] shadow-[0_4px_10px_-4px_rgba(0,0,0,0.25)]'
+                            : mark
+                              ? 'bg-white/40 border-transparent text-[#8A8378] opacity-70 hover:opacity-100'
+                              : 'bg-white/70 border-white/80 text-[#5A5560] hover:border-[#F5851F]/40'
+                        }`}
+                        style={chosen ? { background: `${color}26`, borderColor: color } : undefined}
+                      >
+                        <span
+                          // Re-mounts on choosing, so the icon pops once.
+                          key={chosen ? 'on' : 'off'}
+                          aria-hidden="true"
+                          className={`text-base leading-none ${chosen ? 'motion-safe:animate-[partPop_0.45s_cubic-bezier(0.34,1.56,0.64,1)]' : ''}`}
+                        >
+                          {icon}
+                        </span>
+                        {SENTENCE_MARK_SHORT[status]}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

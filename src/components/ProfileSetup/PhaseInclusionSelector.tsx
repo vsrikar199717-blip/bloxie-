@@ -85,7 +85,7 @@ export function PhaseInclusionSelector({
 
         <div style={{ flex: 1 }}>
           <h3 className="font-display">Starting at Phase 5</h3>
-          <p className="helper">Common spelling patterns, eg 'a-e' (cake), 'i-e' (bike)</p>
+          <p className="helper">Common spelling patterns, e.g. 'a-e' (cake), 'i-e' (bike)</p>
         </div>
       </div>
 
@@ -93,7 +93,7 @@ export function PhaseInclusionSelector({
       <div className={`toggle-panel ${showEarlier ? 'expanded' : ''}`}>
         <div className="toggle-panel-header">
           <div>
-            <h3>Include easier sounds for extra practise?</h3>
+            <h3>Include easier sounds for extra practice?</h3>
             <p className="helper">This builds confidence and helps learning stick</p>
           </div>
           <div className="toggle-pills">

@@ -4,6 +4,7 @@ import { ReceptionPhaseSelector } from './ReceptionPhaseSelector';
 import { PhaseInclusionSelector } from './PhaseInclusionSelector';
 import { SettingsCog } from '../ui/SettingsCog';
 import { OnboardingLayout } from '../Onboarding/OnboardingLayout';
+import { BloxieSays } from '../ui/BloxieSays';
 import type { ChildAge, YearGroup, PhonicsPhase } from '../../types/profile';
 import { AGE_OPTIONS, recommendYearGroupForAge } from '../../types/profile';
 import './profileSetup.css';
@@ -111,10 +112,10 @@ export function ProfileSetup({
             <span>Let's set this up</span>
             <span>for your child</span>
           </h1>
-          <p className="subtext">
-            3 quick questions, about a minute. This helps us pick words and pace
-            that match your child, nothing else.
-          </p>
+          <BloxieSays size="sm" className="mx-auto mb-5 max-w-[460px] text-left">
+            Three quick questions and we’re off! I only use them to pick the right
+            words for your child.
+          </BloxieSays>
           <input
             type="text"
             value={name}
@@ -153,7 +154,7 @@ export function ProfileSetup({
             disabled={!canProceed()}
             className="begin-button"
           >
-            Let's Begin
+            Next
           </button>
         </div>
       )}

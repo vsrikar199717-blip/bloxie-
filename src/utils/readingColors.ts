@@ -28,8 +28,8 @@ export type ReadingColor = {
 };
 
 export const READING_COLORS: ReadingColor[] = [
-  { name: 'Butter', hex: '#FBF1BE', tag: 'WARM · RESEARCH-BACKED', desc: 'warm & cheerful' },
-  { name: 'Peach', hex: '#FFE0CC', tag: 'WARM · RESEARCH-BACKED', desc: 'gentle, playful, very readable' },
+  { name: 'Butter', hex: '#FBF1BE', tag: 'WARM', desc: 'warm & cheerful' },
+  { name: 'Peach', hex: '#FFE0CC', tag: 'WARM', desc: 'gentle, playful, very readable' },
   { name: 'Apricot', hex: '#FCE7C7', tag: 'WARM', desc: 'soft & warm' },
   { name: 'Blush', hex: '#FCE0E8', tag: 'SOFT', desc: 'calm & friendly' },
   { name: 'Cream', hex: '#FBF3E8', tag: 'NEUTRAL', desc: 'low-glare & neutral' },

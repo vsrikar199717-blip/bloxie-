@@ -83,7 +83,7 @@ export function PauseOverlay({
 
         <h2 className="font-display">Paused</h2>
         <p className="subtext">
-          Take all the time you need. {profileName}'s reading is saved - you can
+          Take all the time you need. {profileName}'s reading is saved – you can
           close the app and pick this session up later.
         </p>
 

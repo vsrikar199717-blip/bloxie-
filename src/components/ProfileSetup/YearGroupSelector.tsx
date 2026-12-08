@@ -55,8 +55,8 @@ export function YearGroupSelector({
         </h1>
         <p className="subtext">
           {age
-            ? `Most ${age}-year-olds are in the year we've marked, but it depends on their birthday. Pick whichever matches - you can change it later.`
-            : 'Not sure? Pick the closest age, you can adjust later.'}
+            ? `Most ${age}-year-olds are in the year we've marked, but it depends on their birthday. Pick whichever matches – you can change it later.`
+            : 'Not sure? Pick the closest age – you can change it later.'}
         </p>
       </div>
 

@@ -48,7 +48,7 @@ export const STATUS_LABELS: Record<
     label: 'We did it together!',
     recapLabel: 'Did it together',
     color: '#F97316',
-    empty: 'Nothing here.',
+    empty: 'Nothing here yet.',
   },
   skipped: {
     icon: '⏭️',

@@ -24,11 +24,13 @@ function TrayItem({ part, onDragStart }: TrayItemProps) {
     onDragStart(part, e.clientX, e.clientY);
   };
 
+  // Mounts the moment the part is earned (it replaces a silhouette), so the
+  // pop plays exactly once: when it arrives.
   return (
-    <div className="w-full aspect-square flex items-center justify-center">
+    <div className="w-full aspect-square flex items-center justify-center motion-safe:animate-[partPop_0.55s_cubic-bezier(0.34,1.56,0.64,1)]">
       <img
         src={part.path}
-        alt="Part"
+        alt="Building part – drag it onto your creature"
         className="w-full h-full object-contain cursor-grab active:cursor-grabbing touch-none select-none p-1"
         style={{
           WebkitTouchCallout: 'none',
@@ -109,6 +111,30 @@ export const PartsTray = forwardRef<HTMLDivElement, PartsTrayProps>(
     // Unplaced awarded parts (still in tray)
     const trayParts = parts.filter(p => !p.isPlaced);
 
+    // Glow the tray for a moment whenever new parts land in it, so the eye is
+    // pulled from the word to the reward that just arrived.
+    const awardedCount = parts.length;
+    const [glowing, setGlowing] = useState(false);
+    const lastAwarded = useRef(awardedCount);
+    useEffect(() => {
+      const isNew = awardedCount > lastAwarded.current;
+      lastAwarded.current = awardedCount;
+      if (!isNew) return;
+      // Off for a frame, then on, so back-to-back awards restart the glow
+      // instead of being swallowed by the one still playing.
+      let on = 0;
+      const reset = requestAnimationFrame(() => {
+        setGlowing(false);
+        on = requestAnimationFrame(() => setGlowing(true));
+      });
+      const off = window.setTimeout(() => setGlowing(false), 1300);
+      return () => {
+        cancelAnimationFrame(reset);
+        cancelAnimationFrame(on);
+        window.clearTimeout(off);
+      };
+    }, [awardedCount]);
+
     // Build the combined view: for each upcoming slot, show the real part if awarded, or silhouette
     // upcomingParts is the full ordered list for this family from current position
     // trayParts are the ones already awarded but not placed
@@ -139,7 +165,9 @@ export const PartsTray = forwardRef<HTMLDivElement, PartsTrayProps>(
     return (
       <div
         ref={ref}
-        className="w-20 md:w-24 bg-gray-100 rounded-xl p-1.5 flex flex-col gap-1 flex-shrink-0"
+        className={`w-20 md:w-24 bg-gray-100 rounded-xl p-1.5 flex flex-col gap-1 flex-shrink-0 ${
+          glowing ? 'motion-safe:animate-[trayGlow_1.2s_ease-out]' : ''
+        }`}
       >
         <p className="text-[10px] text-gray-500 text-center font-medium shrink-0">Parts</p>
         {canScrollUp && <ScrollArrow direction="up" onClick={() => scroll('up')} />}

@@ -98,6 +98,13 @@ export interface ChildProfile {
 
   // Parent guide
   hasSeenParentGuide: boolean;
+
+  /**
+   * Whether Bloxie's in-session tour has run. Separate from hasSeenParentGuide
+   * on purpose: "How to play" used to set that flag on its way out, so the tour
+   * that explains the actual buttons never got to show.
+   */
+  hasSeenSessionTour?: boolean;
 }
 
 export interface AppStorage {
@@ -128,11 +135,29 @@ export function recommendYearGroupForAge(age: ChildAge): YearGroup {
   return 'Year2';
 }
 
+/** The phases a Reception class works through across the school year. */
+export type ReceptionPhase = 2 | 3 | 4;
+
+/**
+ * Suggests which phase a Reception class is most likely on right now.
+ *
+ * Reception works through the phases across the year: Phase 2 in the autumn
+ * term, Phase 3 in spring, Phase 4 in summer. Like the year-group suggestion,
+ * this is a hint, never a rule - schools pace it differently, so the grown-up
+ * still picks.
+ */
+export function recommendReceptionPhase(date: Date = new Date()): ReceptionPhase {
+  const month = date.getMonth(); // 0 = January
+  if (month >= 8) return 2; // September–December: autumn term
+  if (month <= 2) return 3; // January–March: spring term
+  return 4; // April–August: summer term
+}
+
 export const PHASE_INFO: Record<PhonicsPhase, { title: string; description: string }> = {
-  2: { title: 'Starting sounds', description: 'First letter sounds: s, a, t, p, i, n...' },
-  3: { title: 'More sounds', description: 'Two letters, one sound: ch, sh, ai, ee, igh...' },
-  4: { title: 'Blending words', description: 'No new sounds - words like: spot, crash, jump...' },
-  5: { title: 'Spelling patterns', description: 'New ways to spell known sounds: a-e, i-e, ay, ea...' },
+  2: { title: 'Starting sounds', description: 'First letter sounds: s, a, t, p, i, n…' },
+  3: { title: 'More sounds', description: 'Two letters, one sound: ch, sh, ai, ee, igh…' },
+  4: { title: 'Blending words', description: 'No new sounds – words like: spot, crash, jump…' },
+  5: { title: 'Spelling patterns', description: 'New ways to spell known sounds: a-e, i-e, ay, ea…' },
 };
 
 export const THEME_LABELS: Record<Theme, { label: string; emoji: string }> = {

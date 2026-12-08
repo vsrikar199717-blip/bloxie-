@@ -293,3 +293,50 @@ body {
 .animate-joint-spin {
   animation: joint-spin 0.6s ease-in-out infinite;
 }
+
+/* ---- Feedback motion: Bloxie talking, parts arriving ----
+   Short, springy and one-shot. Nothing here loops beside the word a child is
+   decoding; it plays once when something new happens, then stops. Callers use
+   Tailwind's motion-safe: prefix, so reduced-motion users get none of it. */
+
+/* Bloxie hops as he starts a new line in the tour */
+@keyframes bloxieHop {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-10px) scale(0.96, 1.04); }
+  60% { transform: translateY(0) scale(1.05, 0.95); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* A speech bubble pops out of its tail */
+@keyframes bubblePop {
+  from { opacity: 0; transform: scale(0.85) translateY(6px); transform-origin: left bottom; }
+  to { opacity: 1; transform: scale(1) translateY(0); transform-origin: left bottom; }
+}
+
+/* A newly earned part bounces into the tray */
+@keyframes partPop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+  60% { opacity: 1; transform: scale(1.15) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* The tray glows for a moment when parts arrive */
+@keyframes trayGlow {
+  0% { box-shadow: 0 0 0 0 rgba(245, 133, 31, 0); }
+  30% { box-shadow: 0 0 0 4px rgba(245, 133, 31, 0.55), 0 0 22px rgba(245, 133, 31, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 133, 31, 0); }
+}
+
+/* The Building tab's "new parts" badge */
+@keyframes badgeBounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  75% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* A gentle nudge for the next thing to tap - three pulses, then still */
+@keyframes nudge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}

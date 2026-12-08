@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { SettingsCog } from '../ui/SettingsCog';
 import type { Theme } from '../../types/profile';
+import { THEME_LABELS } from '../../types/profile';
+import { BloxieSays } from '../ui/BloxieSays';
 
 interface ThemeSelectionProps {
   childName: string;
@@ -47,18 +49,23 @@ export function ThemeSelection({ onSelectTheme, onOpenSettings }: ThemeSelection
           {/* Heading + cards (+ CTA on desktop) */}
           <div className="order-1 flex flex-col items-center md:items-start md:w-[46%]">
             <h1 className="font-display text-[#111] font-bold leading-[1.15] text-center md:text-left text-[clamp(28px,4.4vw,50px)]">
-              <span className="block whitespace-nowrap">what do you want</span>
-              <span className="block whitespace-nowrap">to build today?</span>
+              <span className="block md:whitespace-nowrap">What do you want</span>
+              <span className="block md:whitespace-nowrap">to build today?</span>
             </h1>
 
-            <div className="flex gap-4 md:gap-5 mt-8 md:mt-10">
+            <BloxieSays size="sm" className="mt-4 max-w-[400px]">
+              Every word you read earns a part. Pick what you’d like to build with them!
+            </BloxieSays>
+
+            <div className="flex gap-4 md:gap-5 mt-6 md:mt-8">
               {THEMES.map((theme) => {
                 const isSelected = selected === theme;
                 return (
+                  <div key={theme} className="flex flex-col items-center gap-2">
                   <button
-                    key={theme}
                     onClick={() => handlePick(theme)}
                     aria-pressed={isSelected}
+                    aria-label={THEME_LABELS[theme].label}
                     className={`flex items-center justify-center rounded-[20px] overflow-hidden border-2 transition-all duration-200
                       w-[104px] h-[104px] md:w-[128px] md:h-[128px]
                       ${
@@ -69,10 +76,16 @@ export function ThemeSelection({ onSelectTheme, onOpenSettings }: ThemeSelection
                   >
                     <img
                       src={THEME_IMAGES[theme]}
-                      alt={theme}
+                      alt=""
                       className="w-[86px] h-[86px] md:w-[104px] md:h-[104px] object-contain"
                     />
                   </button>
+                  {/* Named, so a child who can't read yet hears it from the
+                      grown-up, and a grown-up knows what they're choosing. */}
+                  <span className={`text-sm font-bold ${isSelected ? 'text-[#111]' : 'text-[#8A8378]'}`}>
+                    {THEME_LABELS[theme].label}
+                  </span>
+                  </div>
                 );
               })}
             </div>
@@ -82,7 +95,7 @@ export function ThemeSelection({ onSelectTheme, onOpenSettings }: ThemeSelection
               onClick={() => onSelectTheme(selected)}
               className="hidden md:inline-flex mt-14 px-14 py-4 rounded-full bg-[#111] text-white font-bold text-lg transition-all hover:bg-black hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)] active:scale-[0.98]"
             >
-              Lets begin
+              Let’s go!
             </button>
           </div>
 
@@ -124,7 +137,7 @@ export function ThemeSelection({ onSelectTheme, onOpenSettings }: ThemeSelection
             onClick={() => onSelectTheme(selected)}
             className="order-3 md:hidden px-14 py-4 rounded-full bg-[#111] text-white font-bold text-lg transition-all active:scale-[0.98]"
           >
-            Lets begin
+            Let’s go!
           </button>
         </div>
       </div>
