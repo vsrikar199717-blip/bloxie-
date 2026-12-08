@@ -208,7 +208,7 @@ export function ReadingZone({
   // Loading/empty state
   return (
     <div className="h-full flex items-center justify-center">
-      <div className="text-2xl text-gray-500">Loading...</div>
+      <div className="text-2xl text-gray-500">Loading…</div>
     </div>
   );
 }

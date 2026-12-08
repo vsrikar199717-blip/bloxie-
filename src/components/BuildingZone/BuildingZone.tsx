@@ -353,9 +353,21 @@ export function BuildingZone({
           {/* Empty state */}
           {!hasPlacedParts && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <p className="px-4 py-2 rounded-full bg-white/70 text-gray-600 text-sm md:text-lg text-center">
-                Drag parts here to build!
-              </p>
+              {/* Says what to do next, which changes once there's something
+                  to do it with: before the first part, reading is the way in;
+                  after, the tray is. */}
+              {trayParts.length === 0 ? (
+                <p className="px-4 py-2 rounded-full bg-white/80 text-[#5A5560] text-sm md:text-lg text-center">
+                  Read a word to earn your first part!
+                </p>
+              ) : (
+                <p
+                  key="has-parts"
+                  className="px-4 py-2 rounded-full bg-white/90 text-[#2B2A32] font-semibold text-sm md:text-lg text-center shadow-[0_6px_16px_rgba(0,0,0,0.15)] motion-safe:animate-[bubblePop_0.4s_cubic-bezier(0.34,1.56,0.64,1)]"
+                >
+                  Drag a part from the tray onto here <span aria-hidden="true">→</span>
+                </p>
+              )}
             </div>
           )}
 
@@ -451,7 +463,7 @@ export function BuildingZone({
               }
             `}
           >
-            {isSaving ? '📸 Saving...' : '📸 Take photo!'}
+            {isSaving ? '📸 Saving…' : '📸 Take photo!'}
           </button>
         </div>
       )}
@@ -472,14 +484,16 @@ export function BuildingZone({
           className={`mt-1 md:mt-2 w-full py-2.5 px-3 md:py-3 md:px-4 rounded-xl font-bold text-base md:text-lg transition-all duration-300 ${
             placedParts.length === 0
               ? 'bg-[#EDE7FB] text-[#8A7FB0] cursor-not-allowed'
-              : 'bg-[#7C4DFF] text-white shadow-[0_6px_16px_rgba(124,77,255,0.32)] hover:bg-[#6b3ff0] active:scale-95 disabled:opacity-60'
+              : // Three gentle pulses, then still: the session is over, so
+                // nothing else is competing for attention now.
+                'bg-[#7C4DFF] text-white shadow-[0_6px_16px_rgba(124,77,255,0.32)] hover:bg-[#6b3ff0] active:scale-95 disabled:opacity-60 motion-safe:animate-[nudge_1.1s_ease-in-out_3]'
           }`}
         >
           {placedParts.length === 0
-            ? '✨ Drag a part onto the canvas to unlock'
+            ? '✨ Add a part to your creature to open the sticker studio'
             : isOpeningStudio
               ? '✨ Getting it ready…'
-              : '✨ Sticker studio - unlocked!'}
+              : '✨ Open the sticker studio!'}
         </button>
       )}
 

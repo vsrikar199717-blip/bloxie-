@@ -40,16 +40,45 @@ interface SessionScreenProps {
   bgColor?: string;
 }
 
-/** First-run walkthrough, shown over the real dashboard. */
-const TOUR_STEPS: TourStep[] = [
-  { target: 'word', title: 'The word', body: 'Your child reads this out loud. Sounds are underlined so tricky pairs like “sh” stay together.' },
-  { target: 'hear', title: 'Hear it', body: 'Not sure how it sounds? Tap the speaker to hear the whole word.' },
-  { target: 'soundout', title: 'Sound it out', body: 'Lights up and says each sound in turn - perfect when your child gets stuck.' },
-  { target: 'skip', title: 'Come back to it later', body: 'Some words are for another day. Tap this to move on - it still counts as reading, and the word comes back in the practice round.' },
-  { target: 'bloxie', title: 'Ask Bloxie', body: 'Tap Bloxie whenever you need a hand - he breaks the word down for grown-ups, switches worlds, pauses, and opens settings.' },
-  { target: 'marks', title: 'How did it go?', body: 'Grown-up: tap one after each word. Every word earns a building part - nothing is ever “wrong”.' },
-  { target: 'build', title: 'Build your character!', body: 'Parts you earn appear in the tray on the right. Drag them here to build - that’s the reward for reading.' },
-];
+/**
+ * First-run tour over the real dashboard, told by Bloxie.
+ *
+ * Ordered as the loop actually runs - the child reads, the grown-up marks,
+ * the part arrives, it goes on the creature - so the tour *is* the
+ * explanation of the game, not a tour of the buttons. Help comes after the
+ * loop, because it's what you reach for when the loop gets stuck.
+ */
+function tourSteps(name: string, isSmallScreen: boolean): TourStep[] {
+  return [
+    {
+      target: 'word',
+      title: `${name} reads the word`,
+      body: 'Out loud, one word at a time. The lines underneath show each sound – “sh” is one sound, so it gets one line.',
+    },
+    {
+      target: 'marks',
+      title: 'Grown-up, this bit’s yours',
+      body: 'After each word, tap how it went. Need to help? Tap “Let’s team up!” first – nothing here is ever “wrong”.',
+    },
+    {
+      target: isSmallScreen ? 'tab-building' : 'build',
+      title: 'Every read earns parts',
+      body: isSmallScreen
+        ? 'New parts wait in the Building tab. Pop over any time and drag them onto your creature!'
+        : 'New parts land in the tray. Drag them onto your creature – reading and building, side by side!',
+    },
+    {
+      target: 'soundout',
+      title: 'Stuck on a word?',
+      body: 'Tap the speaker to hear it, or “Sound it out” to hear each sound in turn. “Come back to it later” moves on, no fuss.',
+    },
+    {
+      target: 'bloxie',
+      title: 'And I’m always here',
+      body: 'Tap me for tips on the word, the reading ruler, colours or a break. Ready? Let’s read!',
+    },
+  ];
+}
 
 // Shuffle array helper
 function shuffleArray<T>(array: T[]): T[] {
@@ -275,12 +304,25 @@ export function SessionScreen({
     partsSnapshot,
   } = usePartSystem(currentTheme, snapshot?.parts ?? storedBuild?.parts);
 
+  // Phones show reading and building as tabs, so a part earned while reading
+  // lands somewhere the child can't see. The Building tab counts what's
+  // arrived since they last looked. Derived, not stored: it can't drift.
+  const [seenPartCount, setSeenPartCount] = useState(() => awardedParts.length);
+  const unseenParts = activeTab === 'reading' ? Math.max(0, awardedParts.length - seenPartCount) : 0;
+  const openBuildingTab = useCallback(() => {
+    setActiveTab('building');
+    setSeenPartCount(awardedParts.length);
+  }, [awardedParts.length]);
+
   // First-run walkthrough over the real dashboard (replaces the old guide screen)
   const [tourDone, setTourDone] = useState(false);
-  const showTour = !!activeProfile && !activeProfile.hasSeenParentGuide && !tourDone;
+  // Phones get the Building tab instead of a side-by-side tray, so the tour
+  // points at a different place. Read once: the tour is a one-off.
+  const [isSmallScreen] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const showTour = !!activeProfile && !activeProfile.hasSeenSessionTour && !tourDone;
   const finishTour = useCallback(() => {
     setTourDone(true);
-    if (activeProfile) onUpdateProfile(activeProfile.id, { hasSeenParentGuide: true });
+    if (activeProfile) onUpdateProfile(activeProfile.id, { hasSeenSessionTour: true });
   }, [activeProfile, onUpdateProfile]);
 
   const [isSoundMuted, setIsSoundMuted] = useState(false);
@@ -576,13 +618,14 @@ export function SessionScreen({
   // Light gamification, derived from real attempts - never invented numbers.
   //  · Stars  = every word read this session. Nothing is ever "wrong", so every
   //             attempt earns one, including the ones still finding the way.
-  //  · Streak = the current run of words read without needing the compass.
-  //             Broken by 'practice' or 'skipped', so it means something.
+  //  · Streak = the current run of words read, helped or not. Only "come back
+  //             to it later" pauses it. Getting help used to reset it to 0,
+  //             which made having help a loss - a failure state by another
+  //             name, and a reason for a grown-up to avoid offering it.
   const gameStats = useMemo(() => {
     let streak = 0;
     for (let i = sessionAttempts.length - 1; i >= 0; i--) {
-      const { status } = sessionAttempts[i];
-      if (status !== 'independent' && status !== 'support') break;
+      if (sessionAttempts[i].status === 'skipped') break;
       streak++;
     }
     return { stars: sessionAttempts.length, streak };
@@ -760,7 +803,9 @@ export function SessionScreen({
       )}
 
       {/* First-run walkthrough on the real dashboard */}
-      {showTour && <Walkthrough steps={TOUR_STEPS} onDone={finishTour} />}
+      {showTour && !showResumePrompt && (
+        <Walkthrough steps={tourSteps(profileName, isSmallScreen)} onDone={finishTour} />
+      )}
 
       {/* Parent Guide Modal */}
       {showGuideModal && (
@@ -808,7 +853,8 @@ export function SessionScreen({
           </button>
 
           <button
-            onClick={() => setActiveTab('building')}
+            data-tour="tab-building"
+            onClick={openBuildingTab}
             aria-pressed={activeTab === 'building'}
             className="relative z-10 flex-1 h-14 flex flex-col items-center justify-center gap-0.5 rounded-full"
           >
@@ -826,6 +872,15 @@ export function SessionScreen({
             >
               Building
             </span>
+            {unseenParts > 0 && (
+              <span
+                key={unseenParts}
+                aria-label={`${unseenParts} new ${unseenParts === 1 ? 'part' : 'parts'}`}
+                className="absolute top-0.5 right-[18%] min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#F5851F] text-white text-[12px] font-bold grid place-items-center border-2 border-white shadow-[0_3px_8px_rgba(245,133,31,.45)] motion-safe:animate-[badgeBounce_0.45s_ease]"
+              >
+                +{unseenParts}
+              </span>
+            )}
           </button>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { READING_COLORS } from '../utils/readingColors';
+import { BloxieSays } from './ui/BloxieSays';
 
 /**
- * Reading-colour picker shown before the game starts. Coloured backgrounds are
- * a research-backed reading aid (reduce visual stress / glare). The chosen
- * colour becomes the reading panel background.
+ * Reading-colour picker shown before the game starts. Some readers find a
+ * tinted background easier on the eyes than bright white - it's offered as a
+ * comfort choice, not as a proven treatment. The chosen colour becomes the
+ * reading panel background.
  *
  * The palette lives in `utils/readingColors.ts`, shared with the swatches in
  * Bloxie's help menu - the colour can be changed mid-session from there, which
@@ -19,9 +21,10 @@ export function ColorPicker({ onChoose }: { onChoose: (hex: string) => void }) {
     <div className="h-screen w-full bg-white flex items-center justify-center p-6 overflow-y-auto">
       <div className="w-full max-w-[760px] my-auto">
         <h1 className="font-display text-3xl md:text-4xl text-[#111] mb-1">Pick a reading colour</h1>
-        <p className="text-[#666] mb-6">
-          Choose the background that feels easiest to read - you can change it any time.
-        </p>
+        <p className="text-[#7A7480] mb-6">Tap a few and see – you can change it any time.</p>
+
+        {/* Bloxie keeps out of the way here: the colours are the point. */}
+        <BloxieSays placement="corner">Which one feels easiest on your eyes?</BloxieSays>
 
         {/* Swatches */}
         <div className="flex gap-3 flex-wrap mb-7">
@@ -52,14 +55,14 @@ export function ColorPicker({ onChoose }: { onChoose: (hex: string) => void }) {
             sit here told a grown-up choosing a background for a 5-year-old
             nothing they could act on. */}
         <div className="mt-3 text-[#555]">
-          <b>{c.name}</b> - {c.desc}
+          <b>{c.name}</b> – {c.desc}
         </div>
 
         <button
           onClick={() => onChoose(c.hex)}
           className="mt-6 px-12 py-4 rounded-full bg-[#111] text-white font-bold text-lg active:scale-[.98] transition"
         >
-          Let's read!
+          Let’s read!
         </button>
       </div>
     </div>

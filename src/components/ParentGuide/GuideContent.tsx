@@ -40,13 +40,13 @@ const GUIDE_CARDS: GuideCard[] = [
     features: [
       {
         icon: '💬',
-        name: 'Tips for Grownups',
+        name: 'Tips for grown-ups',
         description: 'Tap Bloxie, then "Break it down", to see how to help your child sound out the current word.',
       },
       {
         icon: '🔊',
         name: 'Sound It Out',
-        description: 'Your child can tap this to hear the word spoken aloud - great when you\'re not sure of the pronunciation!',
+        description: 'Your child can tap this to hear the word spoken aloud – great when you\'re not sure of the pronunciation!',
       },
       {
         icon: '⏭️',

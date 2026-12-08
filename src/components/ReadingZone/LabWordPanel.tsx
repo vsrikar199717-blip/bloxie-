@@ -3,6 +3,7 @@ import { ReadingGuide } from '../ui/ReadingGuide';
 import { BloxieCharacter } from '../ui/BloxieCharacter';
 import { STATUS_LABELS, markLabel } from '../../utils/wordStatusLabels';
 import { READING_COLORS } from '../../utils/readingColors';
+import { CONSTANTS } from '../../utils/constants';
 import type { WordSegment, WordStatus } from '../../types';
 import type { ReadingAids, Theme } from '../../types/profile';
 
@@ -68,7 +69,9 @@ export function LabWordPanel({
   bgColor = '#FBF1BE',
 }: LabWordPanelProps) {
   const [lit, setLit] = useState<number | null>(null);
-  const [bubble, setBubble] = useState(`Hey ${profileName}!`);
+  const [bubble, setBubble] = useState(`Hi ${profileName}! Ready to read?`);
+  // Bumped on every new line so the bubble pops again, even if the words repeat.
+  const [bubbleKey, setBubbleKey] = useState(0);
 
   /**
    * Help mode.
@@ -256,13 +259,17 @@ export function LabWordPanel({
   }, [graphemes, word]);
 
   const mark = (status: WordStatus) => {
-    setBubble(
+    // Cheer, then say what it earned - the link between reading a word and
+    // getting a part has to be said out loud, or it's only a tray filling up.
+    const parts = CONSTANTS.session.partsByStatus[status] ?? 1;
+    const cheer =
       status === 'independent'
         ? 'Blast off! 🚀'
         : status === 'support'
           ? 'Brilliant teamwork! 🙌'
-          : 'You got there! ⭐'
-    );
+          : 'You got there! ⭐';
+    setBubble(`${cheer} +${parts} ${parts === 1 ? 'part' : 'parts'}!`);
+    setBubbleKey((k) => k + 1);
     setHelpingWord(null);
     onCorrect(status);
   };
@@ -599,6 +606,11 @@ export function LabWordPanel({
               outcome is never a choice, because it isn't one - it's whichever
               road you took. Two at a time is also two fewer things on screen
               than the old permanent row of pills. */}
+          {/* Says whose buttons these are. Without it, nothing on the screen
+              tells a family that the child reads and the grown-up marks. */}
+          <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#8A6A4A]">
+            {helping ? 'Grown-up: after your help…' : `Grown-up: how did ${profileName} do?`}
+          </p>
           {!helping ? (
             <>
               <MarkButton
@@ -658,10 +670,21 @@ export function LabWordPanel({
           {/* Bloxie, with his bubble stacked above him so it reads as speech
               rather than a label sitting next to him. */}
           <div className="relative flex flex-col items-center">
-            {/* Idle encouragement, only while he's not being asked for help */}
+            {/* Idle encouragement, only while he's not being asked for help.
+                Floated above him rather than stacked: a longer line ("+3
+                parts!") would otherwise widen his column and squeeze the
+                grown-up's buttons onto two lines on a phone. */}
             {bubble && !helpOpen && !helping && (
-              <div className="mb-2 bg-white rounded-2xl px-3 py-2 text-sm font-semibold shadow-[0_6px_16px_rgba(60,50,20,.14)] whitespace-nowrap animate-[fadeIn_0.3s_ease]">
+              <div
+                key={bubbleKey}
+                className="absolute z-30 bottom-full right-0 mb-2.5 w-max max-w-[200px] md:max-w-none md:whitespace-nowrap bg-white rounded-2xl px-3 py-2 text-sm font-semibold text-center shadow-[0_6px_16px_rgba(60,50,20,.14)] motion-safe:animate-[bubblePop_0.35s_cubic-bezier(0.34,1.56,0.64,1)]"
+              >
                 {bubble}
+                {/* Tail down to Bloxie, so it reads as him talking */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1.5 right-[42px] w-3 h-3 rotate-45 bg-white"
+                />
               </div>
             )}
 

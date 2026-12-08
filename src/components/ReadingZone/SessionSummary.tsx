@@ -185,7 +185,7 @@ export function SessionSummary({
           </p>
           {showComeback && (
             <p className="practice-comeback">
-              ⭐ You came back and got it - bonus parts!
+              ⭐ You came back and got it – bonus parts!
             </p>
           )}
         </div>
@@ -357,10 +357,17 @@ export function SessionSummary({
       <div className="recap-header">
         <h2 className="font-display">Great reading, {profileName}!</h2>
         <p className="recap-headline">
-          <strong>{counts.independent}</strong> of <strong>{totalWords}</strong>{' '}
-          {totalWords === 1 ? 'word' : 'words'} read all on their own
+          {/* Lead with everything they read, not with what they didn't do
+              alone: "0 of 4 read on their own" is a verdict, and this app has
+              no failure state. */}
+          <strong>{totalWords}</strong> {totalWords === 1 ? 'word' : 'words'} read today
+          {counts.independent > 0 && (
+            <>
+              {' '}– <strong>{counts.independent}</strong> all on their own!
+            </>
+          )}
         </p>
-        <p className="recap-hint">Drag any word to move it between groups</p>
+        <p className="recap-hint">Grown-ups: drag a word to another group to change it</p>
       </div>
 
       <div className="recap-groups">
@@ -433,6 +440,14 @@ export function SessionSummary({
           </div>
         </div>
       )}
+
+      {/* The last step of the loop, said out loud. The studio button lives on
+          the building side, and families were tapping "Save and finish"
+          without ever seeing it. */}
+      <p className="recap-next">
+        <span aria-hidden="true">✨</span> Before you go: put your parts on your creature, then open the
+        sticker studio to decorate it!
+      </p>
 
       <div className="recap-actions">
         {hasPracticeWords && (

@@ -307,3 +307,15 @@
   font-weight: 700;
   color: #D96B0D;
 }
+
+/* ===== Next step: the sticker studio ===== */
+.recap-next {
+  margin: 12px 0 0 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #F1ECFF;
+  color: #4B3A8C;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}

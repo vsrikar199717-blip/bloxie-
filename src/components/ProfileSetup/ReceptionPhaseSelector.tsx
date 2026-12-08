@@ -1,5 +1,5 @@
-import type { PhonicsPhase } from '../../types/profile';
-import { PHASE_INFO } from '../../types/profile';
+import type { PhonicsPhase, ReceptionPhase } from '../../types/profile';
+import { PHASE_INFO, recommendReceptionPhase } from '../../types/profile';
 
 interface ReceptionPhaseSelectorProps {
   childName: string;
@@ -7,13 +7,35 @@ interface ReceptionPhaseSelectorProps {
   onTogglePhase: (phase: PhonicsPhase) => void;
 }
 
-const RECEPTION_PHASES: PhonicsPhase[] = [2, 3, 4];
+const RECEPTION_PHASES: ReceptionPhase[] = [2, 3, 4];
+
+const TERM_LABEL: Record<ReceptionPhase, string> = {
+  2: 'the autumn term',
+  3: 'the spring term',
+  4: 'the summer term',
+};
+
+function RecommendedBadge() {
+  return (
+    <div className="recommended-badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <polygon
+          points="6,1 7.5,4.2 11,4.6 8.5,7 9.1,10.5 6,8.8 2.9,10.5 3.5,7 1,4.6 4.5,4.2"
+          fill="white"
+        />
+      </svg>
+      Recommended
+    </div>
+  );
+}
 
 export function ReceptionPhaseSelector({
   childName,
   selectedPhases,
   onTogglePhase,
 }: ReceptionPhaseSelectorProps) {
+  const recommended = recommendReceptionPhase();
+
   const handleToggle = (phase: PhonicsPhase) => {
     // Prevent unchecking if it's the only selected phase
     if (selectedPhases.length === 1 && selectedPhases.includes(phase)) {
@@ -25,9 +47,10 @@ export function ReceptionPhaseSelector({
   return (
     <div>
       <div className="reception-phase-heading">
-        <h1 className="font-display">Which phases should {childName} practise?</h1>
+        <h1 className="font-display">Which sounds is {childName || 'your child'} learning?</h1>
         <p className="subtext">
-          Select {childName}'s current phase and any earlier phases for revision
+          Most Reception classes are on Phase {recommended} during {TERM_LABEL[recommended]}.
+          Tick the one they’re on, plus any earlier phases to revise – you can change this later.
         </p>
       </div>
 
@@ -41,7 +64,9 @@ export function ReceptionPhaseSelector({
               key={phase}
               onClick={() => handleToggle(phase)}
               className={`reception-phase-card ${isSelected ? 'selected' : ''}`}
+              aria-pressed={isSelected}
             >
+              {phase === recommended && <RecommendedBadge />}
               <div className="phase-row-badge">Phase {phase}</div>
               <div style={{ flex: 1, textAlign: 'left' }}>
                 <h3>{title}</h3>

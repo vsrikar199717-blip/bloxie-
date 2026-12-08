@@ -155,15 +155,17 @@ export function usePartSystem(theme: Theme = 'robot', restored?: RestoredParts) 
   const [awardedParts, setAwardedParts] = useState<AwardedPart[]>(() => restored?.awardedParts ?? []);
   const [nextZIndex, setNextZIndex] = useState(() => restored?.nextZIndex ?? 0);
 
-  // Reset when the theme changes - but not on the very first render, which
-  // would throw away a restored build (and, before restore existed, silently
-  // re-rolled the random family chosen by the initialiser).
-  const isFirstRender = useRef(true);
+  // Reset when the theme actually changes - never on mount, which would throw
+  // away a restored build.
+  //
+  // Compared against the last theme seen rather than a "first render" flag:
+  // React runs mount effects twice in development, and the second run looked
+  // like a theme change, wiping every resumed build - the tray came back as
+  // silhouettes of a different, re-rolled family.
+  const lastTheme = useRef(theme);
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+    if (lastTheme.current === theme) return;
+    lastTheme.current = theme;
     setPartsState(initialiseSessionParts(theme));
     setAwardedParts([]);
     setNextZIndex(0);
