@@ -135,6 +135,33 @@ export function LabWordPanel({
 
   const graphemeKey = graphemes.join('\u0000');
 
+  // Which kind of sound button each grapheme gets (see the marks row below).
+  const markTypes: WordSegment['type'][] =
+    segments && segments.length > 0 ? segments.map((s) => s.type) : graphemes.map(() => 'single');
+
+  // Pair up the two halves of each split digraph (they share `positions`).
+  const splitArcs: [number, number][] = [];
+  if (segments) {
+    const open = new Map<string, number>();
+    segments.forEach((s, i) => {
+      if (s.type !== 'split') return;
+      const key = String(s.positions ?? '');
+      const start = open.get(key);
+      if (start === undefined) open.set(key, i);
+      else {
+        splitArcs.push([start, i]);
+        open.delete(key);
+      }
+    });
+  }
+
+  // Mark sizes follow the word's font size, so they read the same whether the
+  // word is 48px on a phone or 120px on a desktop.
+  const dotSize = Math.round(Math.min(16, Math.max(8, wordFontSize * 0.11)));
+  const lineHeight = Math.round(Math.min(9, Math.max(5, wordFontSize * 0.065)));
+  const markRowHeight = dotSize * 1.6;
+  const arcHeight = Math.round(Math.min(40, Math.max(18, wordFontSize * 0.3)));
+
   // Start at the normal fluid size, then shrink only when the rendered word
   // is wider than the reading stage. Measuring the actual OpenDyslexic glyphs
   // is more reliable than guessing from character count (wide letters and
@@ -459,6 +486,39 @@ export function LabWordPanel({
           <SpeakerIcon className="w-5 h-5 md:w-6 md:h-6" />
         </button>
 
+        {/* The ∩ arch over a split digraph (a_e in "make"): it lands on the
+            two letters that make one sound together. Sits in its own row so
+            the word never moves when it appears. */}
+        {visualPhonemeMarking && splitArcs.length > 0 && wordBox.marks.length === graphemes.length && (
+          <svg
+            aria-hidden="true"
+            className="block overflow-visible"
+            width={wordBox.width}
+            height={arcHeight}
+            style={{ marginBottom: arcHeight * 0.1 }}
+          >
+            {splitArcs.map(([a, b]) => {
+              const ma = wordBox.marks[a];
+              const mb = wordBox.marks[b];
+              const x1 = ma.left + ma.width / 2;
+              const x2 = mb.left + mb.width / 2;
+              const on = lit === a || lit === b;
+              const sw = on ? lineHeight * 1.3 : lineHeight;
+              return (
+                <path
+                  key={`${a}-${b}`}
+                  d={`M ${x1} ${arcHeight - sw / 2} Q ${(x1 + x2) / 2} ${-arcHeight * 0.85} ${x2} ${arcHeight - sw / 2}`}
+                  fill="none"
+                  stroke={on ? '#F5851F' : '#F0B37E'}
+                  strokeWidth={sw}
+                  strokeLinecap="round"
+                  className="transition-all duration-200"
+                />
+              );
+            })}
+          </svg>
+        )}
+
         <div
           ref={wordRef}
           data-tour="word"
@@ -497,24 +557,52 @@ export function LabWordPanel({
           ))}
         </div>
 
-        {/* One bar per grapheme, sitting under the grapheme it belongs to and
-            exactly as wide - so the marks span the whole word. */}
+        {/* Sound buttons, as in the first version: a dot under each one-letter
+            sound, a line under each two- or three-letter sound, and nothing
+            under the two halves of a split digraph - the arch above links them
+            instead. Positions come from the measured grapheme boxes, so they
+            stay aligned at every font size.
+            Warm tones only: blue/teal raise visual stress for dyslexic readers,
+            so the marks use the panel's orange. */}
         {visualPhonemeMarking && (
-          <div className="relative mt-3 h-2" style={{ width: wordBox.width }}>
-            {wordBox.marks.map((m, i) => (
-              <span
-                key={i}
-                className="absolute top-0 h-2 rounded-md transition-all duration-200"
-                style={{
-                  left: m.left,
-                  width: m.width,
-                  // Warm tones only: blue/teal raise visual stress for dyslexic
-                  // readers, so the sound marks use the panel's orange.
-                  background: lit === i ? '#F5851F' : '#F0B37E',
-                  transform: lit === i ? 'scaleY(1.7)' : 'none',
-                }}
-              />
-            ))}
+          <div className="relative mt-3" style={{ width: wordBox.width, height: markRowHeight }}>
+            {wordBox.marks.map((m, i) => {
+              const type = markTypes[i];
+              if (type === 'split') return null;
+              const on = lit === i;
+              const colour = on ? '#F5851F' : '#F0B37E';
+              if (type === 'single') {
+                const d = on ? dotSize * 1.35 : dotSize;
+                return (
+                  <span
+                    key={i}
+                    className="absolute rounded-full transition-all duration-200"
+                    style={{
+                      left: m.left + m.width / 2 - d / 2,
+                      top: (markRowHeight - d) / 2,
+                      width: d,
+                      height: d,
+                      background: colour,
+                    }}
+                  />
+                );
+              }
+              const inset = m.width * 0.08;
+              return (
+                <span
+                  key={i}
+                  className="absolute rounded-full transition-all duration-200"
+                  style={{
+                    left: m.left + inset,
+                    width: m.width - inset * 2,
+                    top: (markRowHeight - lineHeight) / 2,
+                    height: lineHeight,
+                    background: colour,
+                    transform: on ? 'scaleY(1.6)' : 'none',
+                  }}
+                />
+              );
+            })}
           </div>
         )}
 
