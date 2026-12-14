@@ -340,3 +340,43 @@ body {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.04); }
 }
+
+
+/* --- Build-world backdrops (ThemeBackdrop.tsx) ------------------------------
+   Slow, ambient motion only. Timing comes from --d / --delay set per element.
+   transform-box: fill-box makes each SVG shape spin/scale around itself. */
+.bd-spin, .bd-spin-rev, .bd-twinkle, .bd-blink, .bd-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bd-sway, .bd-wobble { transform-box: view-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The drift path is long enough to cross a wide desktop panel, so its
+     time is stretched to keep clouds at a lazy, toddler-paced crawl. */
+  .bd-drift   { animation: bdDrift calc(var(--d, 60s) * 2.2) linear calc(var(--delay, 0s) * 2.2) infinite; }
+  .bd-spin    { animation: bdSpin var(--d, 24s) linear infinite; }
+  .bd-spin-rev{ animation: bdSpin var(--d, 24s) linear infinite reverse; }
+  .bd-twinkle { animation: bdTwinkle var(--d, 3s) ease-in-out var(--delay, 0s) infinite; }
+  .bd-float   { animation: bdFloat var(--d, 5s) ease-in-out var(--delay, 0s) infinite; }
+  .bd-rise    { animation: bdRise var(--d, 9s) linear var(--delay, 0s) infinite; }
+  .bd-blink   { animation: bdBlink var(--d, 5s) ease-in-out var(--delay, 0s) infinite; }
+  .bd-glow    { animation: bdGlow var(--d, 6s) ease-in-out infinite; }
+  .bd-sway    { animation: bdSway var(--d, 2.4s) ease-in-out infinite; }
+  .bd-wobble  { animation: bdWobble var(--d, 7s) ease-in-out infinite; }
+}
+
+@keyframes bdDrift   { from { transform: translateX(-700px); } to { transform: translateX(1100px); } }
+@keyframes bdSpin    { to { transform: rotate(360deg); } }
+@keyframes bdTwinkle { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes bdFloat   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bdRise    {
+  0%   { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: .9; }
+  100% { transform: translateY(-520px); opacity: 0; }
+}
+@keyframes bdBlink   { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+@keyframes bdGlow    { 0%, 100% { opacity: .7; } 50% { opacity: .95; } }
+@keyframes bdSway    { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes bdWobble  { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, .97); } }
